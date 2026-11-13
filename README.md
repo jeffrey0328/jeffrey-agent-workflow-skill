@@ -1,0 +1,24 @@
+# agent-workflow（Agent 工作流）
+
+Jeffrey 的共用 **Agent 工作流** skill。仓库已初始化，正文稍后补。
+
+- Skill id / frontmatter `name`：`agent-workflow`
+- 显示名：Agent 工作流
+- 仓库：https://github.com/jeffrey0328/jeffrey-agent-workflow-skill（私有）
+
+不是任务台 skill，也不是 `bot-workflow`。任务台流程仍走 `stride-workbench`。
+
+## 安装路径（预定）
+
+| 端 | 路径 |
+| --- | --- |
+| Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
+| Codex | `~/.codex/skills/jeffrey-agent-workflow` |
+| Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow` |
+
+## 目录
+
+- `SKILL.md` — 入口（当前为占位）
+- `references/` — 分节正文（待补）
+- `scripts/` — 可选脚本（暂无）
+- `local.example.md` → 各机器上的 `local.md`
