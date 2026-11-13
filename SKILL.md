@@ -3,9 +3,8 @@ name: agent-workflow
 description: >-
   ALWAYS load this skill at the start of every conversation. Do not wait
   to be asked. Jeffrey's shared agent operating workflow (agent-workflow).
-  Required default for Cursor Cloud, desktop, and other agents. Stub —
-  operating rules to be filled. Not a product skill (not Stride task-board
-  process, not bot-workflow).
+  When Jeffrey says 工作流程 skill / 工作流 skill / workflow skill, he means
+  this skill. Required default. Not stride-workbench, not bot-workflow.
 ---
 
 # Agent workflow
@@ -13,6 +12,8 @@ description: >-
 Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop, and others). Canonical home for how an agent should run work once a task is claimed.
 
 **Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/agent-workflow`. Later turns in the same conversation keep following it and do not attach it again.
+
+**Name.** When Jeffrey says **工作流程 skill**, **工作流 skill**, or **workflow skill**, he means **this** skill (`agent-workflow`, repo `jeffrey-agent-workflow-skill`). He does not mean `stride-workbench` or `bot-workflow`.
 
 **Status:** default-required; first operating rules below. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
 

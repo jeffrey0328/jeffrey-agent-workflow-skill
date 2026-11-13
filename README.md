@@ -8,6 +8,7 @@ Jeffrey 的共用 **Agent 工作流** skill。仓库已初始化，正文稍后�
 
 - Skill id / frontmatter `name`：`agent-workflow`
 - 显示名：Agent 工作流
+- 口语：**工作流程 skill** / **工作流 skill** 就是指这个，不是任务台 skill，也不是 `bot-workflow`
 - 仓库：https://github.com/jeffrey0328/jeffrey-agent-workflow-skill（私有）
 
 不是任务台 skill，也不是 `bot-workflow`。任务台流程仍走 `stride-workbench`。
