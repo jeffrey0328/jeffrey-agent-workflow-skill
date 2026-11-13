@@ -1,10 +1,12 @@
-# agent-workflow（Agent 工作流）
+# 工作流程 / agent-workflow
 
 Jeffrey 的共用 **Agent 工作流** skill。仓库已初始化，正文稍后补。
 
 **默认必载**：每次对话第一轮必须调用，不等点名。
 
-**有 GitHub 仓的 skill**：每次改完必须立刻推送到 GitHub，不能只留在本地。
+**有 GitHub 仓的 skill**：先查原文，已有内容就改原文、不要往文末堆；改完必须立刻推送到 GitHub，不能只留在本地。
+
+**所有 skill**：YAML `description` 和全部标题必须中英双语，避免只说中文时挂不上。
 
 - Skill id / frontmatter `name`：`agent-workflow`
 - 显示名：Agent 工作流
@@ -13,7 +15,7 @@ Jeffrey 的共用 **Agent 工作流** skill。仓库已初始化，正文稍后�
 
 不是任务台 skill，也不是 `bot-workflow`。任务台流程仍走 `stride-workbench`。
 
-## 安装路径（预定）
+## 安装路径 / Install paths
 
 | 端 | 路径 |
 | --- | --- |
@@ -21,7 +23,7 @@ Jeffrey 的共用 **Agent 工作流** skill。仓库已初始化，正文稍后�
 | Codex | `~/.codex/skills/jeffrey-agent-workflow` |
 | Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow` |
 
-## 目录
+## 目录 / Layout
 
 - `SKILL.md` — 入口（当前为占位）
 - `references/` — 分节正文（待补）
