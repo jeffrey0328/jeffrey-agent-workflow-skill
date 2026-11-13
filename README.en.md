@@ -6,7 +6,7 @@ Jeffrey's shared agent operating-workflow skill. Repo is initialized; remaining 
 
 **Default required:** load on the first turn of every conversation; do not wait to be named.
 
-**Every skill update must be pushed to GitHub** on the same turn. Read the current text first; if the topic exists, edit it in place (do not append). Do not leave updates only local. A skill lives on GitHub. If there is no repo yet: first try to create it; if that fails, remind Jeffrey to create it (give the intended name/URL).
+**Every skill update must be pushed to GitHub** on the same turn. Read the current text first; if the topic exists, edit it in place (do not append). Do not leave updates only local. A skill lives on GitHub. Same on every machine: if there is no repo yet, create it when that is possible; remind Jeffrey only when create actually failed (give the intended name/URL).
 
 **Creating a skill** (do every block): ask Jeffrey for 叫法 first (write them in that skill's `SKILL.md`; do not invent; do not copy into `.mdc`) → Chinese `README.md` and English `README.en.md` with a language switch → English everywhere else → push to GitHub the same turn.
 

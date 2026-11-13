@@ -7,7 +7,7 @@ This skill is **default required**. Agents must attach `/agent-workflow` on the 
 Spoken names for this skill live in `SKILL.md` (`## Names` and YAML `description`). Do not duplicate them here.
 
 - Put operating workflow in `SKILL.md` and `references/`. Do not invent process beyond what Jeffrey supplied.
-- After any skill update: read the current text first; if the topic exists, edit it in place (do not append); then commit and push to GitHub on the same turn. Every skill lives on GitHub. Local-only updates are not done. If there is no repo yet: first try to create it; if that fails, remind Jeffrey (give the intended name/URL).
+- After any skill update: read the current text first; if the topic exists, edit it in place (do not append); then commit and push to GitHub on the same turn. Every skill lives on GitHub. Local-only updates are not done. Same on every machine: if there is no repo yet, create it when that is possible; remind Jeffrey only when create actually failed (give the intended name/URL).
 - On that same turn, read `README.md` and `README.en.md` and update any missing or outdated claims. Jeffrey only reads README. Keep the two files in sync, with a language switch at the top of each.
 - When creating a skill, follow **Creating and writing a skill** in `SKILL.md`: ask Jeffrey for 叫法 first, write Chinese `README.md` + English `README.en.md`, English everywhere else, push to GitHub the same turn. Every later update must check whether README needs to change.
 - Inside the skill, write English wherever possible. Each skill keeps its spoken names in its own `SKILL.md` so Cursor can match on `description`. Do not copy names into `.mdc`.
