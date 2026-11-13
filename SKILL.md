@@ -14,7 +14,18 @@ Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop,
 
 **Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/agent-workflow`. Later turns in the same conversation keep following it and do not attach it again.
 
-**Status: initialized. Body TBD — Jeffrey will supply the content. Do not invent process here.**
+**Status:** default-required; first operating rules below. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
+
+## Skills that have a GitHub repo
+
+If a skill has its own GitHub repository, **every update must be pushed to GitHub on the same turn**. Do not wait for Jeffrey to say push.
+
+1. Edit the **canonical git repo** of that skill (the GitHub checkout), not only a copy under `~/.cursor/skills` or a product tree.
+2. Commit the change in that skill repo.
+3. `git push` to GitHub before the turn ends. Local-only or symlink-only updates are not done.
+4. If `~/.cursor/skills/<name>` is a symlink, commit and push the repo it points to.
+
+This applies to `agent-workflow` (`https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`) and to every other skill that has a backing GitHub repo.
 
 ## Not this skill
 

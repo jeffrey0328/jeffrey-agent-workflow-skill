@@ -4,6 +4,8 @@ Jeffrey 的共用 **Agent 工作流** skill。仓库已初始化，正文稍后�
 
 **默认必载**：每次对话第一轮必须调用，不等点名。
 
+**有 GitHub 仓的 skill**：每次改完必须立刻推送到 GitHub，不能只留在本地。
+
 - Skill id / frontmatter `name`：`agent-workflow`
 - 显示名：Agent 工作流
 - 仓库：https://github.com/jeffrey0328/jeffrey-agent-workflow-skill（私有）
