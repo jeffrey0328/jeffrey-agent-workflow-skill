@@ -1,15 +1,18 @@
 ---
 name: agent-workflow
 description: >-
-  Jeffrey's shared agent workflow (agent-workflow). Stub — operating rules
-  to be filled. Use when an agent needs the fleet operating workflow for how
-  to start, dispatch, run, and close work. Not a product skill (not Stride
-  task-board process, not bot-workflow).
+  ALWAYS load this skill at the start of every conversation. Do not wait
+  to be asked. Jeffrey's shared agent operating workflow (agent-workflow).
+  Required default for Cursor Cloud, desktop, and other agents. Stub —
+  operating rules to be filled. Not a product skill (not Stride task-board
+  process, not bot-workflow).
 ---
 
 # Agent workflow
 
 Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop, and others). Canonical home for how an agent should run work once a task is claimed.
+
+**Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/agent-workflow`. Later turns in the same conversation keep following it and do not attach it again.
 
 **Status: initialized. Body TBD — Jeffrey will supply the content. Do not invent process here.**
 
@@ -36,7 +39,7 @@ Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop,
 
 | Fleet | Path |
 | --- | --- |
-| Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
+| Cursor | `~/.cursor/skills/agent-workflow` |
 | Codex | `~/.codex/skills/jeffrey-agent-workflow` |
 | Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow` |
 

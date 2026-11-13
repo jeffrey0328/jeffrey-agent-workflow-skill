@@ -2,6 +2,8 @@
 
 Jeffrey 的共用 **Agent 工作流** skill。仓库已初始化，正文稍后补。
 
+**默认必载**：每次对话第一轮必须调用，不等点名。
+
 - Skill id / frontmatter `name`：`agent-workflow`
 - 显示名：Agent 工作流
 - 仓库：https://github.com/jeffrey0328/jeffrey-agent-workflow-skill（私有）
@@ -12,7 +14,7 @@ Jeffrey 的共用 **Agent 工作流** skill。仓库已初始化，正文稍后�
 
 | 端 | 路径 |
 | --- | --- |
-| Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
+| Cursor | `~/.cursor/skills/agent-workflow` |
 | Codex | `~/.codex/skills/jeffrey-agent-workflow` |
 | Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow` |
 
