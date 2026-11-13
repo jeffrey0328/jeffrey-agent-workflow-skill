@@ -12,6 +12,8 @@ Jeffrey's shared agent operating-workflow skill. Repo is initialized; remaining 
 
 **Every update: check README.** Jeffrey only reads README. After any skill change, read both README files and update them if incomplete or outdated. Do not skip this.
 
+**Product / project repos** (not skills): Chinese `README.md` says what the project is for; Chinese `DEVLOG.md` (开发日志) records how far it has gotten; everything else is English. Check both on every update. Do not add an English README unless Jeffrey asks.
+
 - Skill id / frontmatter `name`: `agent-workflow`
 - Spoken names: see `## Names` in this repo's `SKILL.md`
 - Repo: https://github.com/jeffrey0328/jeffrey-agent-workflow-skill (private)

@@ -90,3 +90,14 @@ When creating a **new** skill, do these blocks. Do not skip. This applies to eve
 5. **Every update: check README.** After any skill change, read `README.md` and `README.en.md` and update them if incomplete or outdated. Jeffrey only reads README. Do not skip this.
 
 Speak to Jeffrey in his language. On later updates: check README, edit in place, push. Do not ship a skill change whose README is stale.
+
+## Projects
+
+A **product / project** repo (not a skill) has two Chinese files Jeffrey reads. Everything else in that repo is English.
+
+1. **README.md** (Chinese). Introduce what the project is for. Not a progress dump — that belongs in 开发日志.
+2. **DEVLOG.md** (开发日志, Chinese). Record how far the work has gotten. Update it when progress changes.
+
+On every project update: check whether `README.md` still describes the project; update `DEVLOG.md` so current progress is not stale. Do not skip this.
+
+Do not add an English `README.en.md` unless Jeffrey asks. Skills keep the bilingual README pair; projects do not copy that pair by default.

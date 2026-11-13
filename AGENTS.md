@@ -11,6 +11,7 @@ Spoken names for this skill live in `SKILL.md` (`## Names` and YAML `description
 - On that same turn, read `README.md` and `README.en.md` and update any missing or outdated claims. Jeffrey only reads README. Keep the two files in sync, with a language switch at the top of each.
 - When creating a skill, follow **Creating and writing a skill** in `SKILL.md`: ask Jeffrey for 叫法 first, write Chinese `README.md` + English `README.en.md`, English everywhere else, push if it has a GitHub repo. Every later update must check whether README needs to change.
 - Inside the skill, write English wherever possible. Each skill keeps its spoken names in its own `SKILL.md` so Cursor can match on `description`. Do not copy names into `.mdc`.
+- A product / project repo (not a skill) has two Chinese files: `README.md` (what the project is for) and `DEVLOG.md` (开发日志: how far it has gotten). Everything else in that repo is English. On every project update, check both. Do not add an English README unless Jeffrey asks.
 - Do not duplicate 任务台 process (`stride-workbench`) or Bot fleet Git (`bot-workflow`) here.
 - `local.md` is machine-local and gitignored; start from `local.example.md`.
 - Speak to Jeffrey in his language. After a pull request is opened, watch CI until merge or close. After merge, sync checkouts.
