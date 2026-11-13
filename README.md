@@ -10,11 +10,10 @@ Jeffrey 的共用 Agent 工作流 skill。仓库已初始化，正文稍后补�
 
 **README**：每个 skill 都要有中文 `README.md` 和英文 `README.en.md`，顶部互跳。Jeffrey 只看 README，所以每次改 skill 都要核对这两份是否过时。
 
-**skill 内其余文件**：能写英文的都写英文。YAML `description` 里仍要带上中文叫法，避免只说中文时挂不上。
+**skill 内其余文件**：能写英文的都写英文。每个 skill 的叫法只写在它自己的 `SKILL.md`（YAML `description` + `## Names`），Cursor 靠 `description` 匹配；不要把叫法抄进 `.mdc`。
 
 - Skill id / frontmatter `name`：`agent-workflow`
-- 显示名：工作流程 skill
-- 口语：**工作流程 skill** / **工作流 skill** 就是指这个，不是任务台 skill，也不是 `bot-workflow`
+- 叫法：见本仓 `SKILL.md` 的 `## Names`
 - 仓库：https://github.com/jeffrey0328/jeffrey-agent-workflow-skill（私有）
 
 不是任务台 skill，也不是 `bot-workflow`。任务台流程仍走 `stride-workbench`。

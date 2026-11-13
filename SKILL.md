@@ -13,9 +13,23 @@ Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop,
 
 **Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/agent-workflow`. Later turns in the same conversation keep following it and do not attach it again.
 
-**Name.** When Jeffrey says **工作流程 skill**, **工作流 skill**, or **workflow skill**, he means **this** skill (`agent-workflow`, repo `jeffrey-agent-workflow-skill`). He does not mean `stride-workbench` or `bot-workflow`.
-
 **Status:** default-required; operating rules below. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
+
+## Names
+
+Spoken names for **this** skill (also in YAML `description` above):
+
+- 工作流程 skill
+- 工作流 skill
+- workflow skill
+- agent-workflow
+- `/agent-workflow`
+
+Not `stride-workbench`. Not `bot-workflow`.
+
+**Every skill** records its own spoken names in **its own** `SKILL.md` only: YAML `description` (required for matching) and a `## Names` section. To look up a 叫法, open that skill's `SKILL.md`. Do not copy spoken names into `.mdc` files or into a product `AGENTS.md`.
+
+**How matching works:** Cursor matches skills from the YAML `description` on each `SKILL.md`. Put every spoken name in that field so a Chinese-only invoke still loads the skill. `.mdc` is not a name catalog.
 
 ## Updating skills that have a GitHub repo
 
@@ -68,7 +82,7 @@ Repo: `https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`
 
 Speak to Jeffrey in his language. Inside a skill, write **English** wherever possible (`SKILL.md`, `AGENTS.md`, `references/`, `DEVLOG.md`, headings, body).
 
-YAML `description` is English and also lists Jeffrey's Chinese invoke names (工作流程 skill, 工作流 skill, 查回调, 拍任务, and so on) so a Chinese-only invoke still matches.
+YAML `description` is English and also lists **this skill's** spoken names (see `## Names`) so a Chinese-only invoke still matches. Do not list other skills' names here.
 
 **README (every skill):** two files that link to each other:
 

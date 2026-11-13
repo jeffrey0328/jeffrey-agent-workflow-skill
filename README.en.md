@@ -10,11 +10,10 @@ Jeffrey's shared agent operating-workflow skill. Repo is initialized; remaining 
 
 **README:** every skill has Chinese `README.md` and English `README.en.md`, linked at the top. Jeffrey only reads README, so every skill update must check both files for missing or outdated claims.
 
-**Everything else in the skill:** English wherever possible. YAML `description` still includes Chinese invoke names so a Chinese-only invoke matches.
+**Everything else in the skill:** English wherever possible. Each skill's spoken names live only in that skill's `SKILL.md` (YAML `description` + `## Names`). Cursor matches on `description`. Do not copy names into `.mdc`.
 
 - Skill id / frontmatter `name`: `agent-workflow`
-- Display name: 工作流程 skill
-- Spoken names: **工作流程 skill** / **工作流 skill** / **workflow skill** mean this skill, not the task board and not `bot-workflow`
+- Spoken names: see `## Names` in this repo's `SKILL.md`
 - Repo: https://github.com/jeffrey0328/jeffrey-agent-workflow-skill (private)
 
 Not a 任务台 skill and not `bot-workflow`. Task-board process stays in `stride-workbench`.
