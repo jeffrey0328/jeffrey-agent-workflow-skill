@@ -43,7 +43,7 @@ Not `stride-workbench`. Not `bot-workflow`.
 
 **Edit the original, do not append.** Before changing a skill, read the current `SKILL.md` (and related files). If the topic already exists, update or iterate that passage **in place**. Do not add a new block at the end. Append only when that topic does not exist yet.
 
-**Every update: check README.** Read `README.md` and `README.en.md`. Jeffrey only reads README. Update both if this change makes them incomplete or outdated. Keep the two files in sync. Do not skip this.
+**Every update: check README.** Read `README.md` (English, GitHub default) and `README.zh.md` (Chinese). Jeffrey reads the Chinese README. Update both if this change makes them incomplete or outdated. Keep the two files in sync. Do not skip this.
 
 Then:
 
@@ -68,8 +68,8 @@ This applies to `agent-workflow` (`https://github.com/jeffrey0328/jeffrey-agent-
 
 | Path | Role |
 | --- | --- |
-| `README.md` | Chinese README (Jeffrey; GitHub default) |
-| `README.en.md` | English README; linked from `README.md` |
+| `README.md` | English README (GitHub default); top link jumps to Chinese |
+| `README.zh.md` | Chinese README (Jeffrey) |
 | `SKILL.md` | This file — route + (later) workflow |
 | `references/` | Detailed sections, added as content lands |
 | `scripts/` | Optional helpers, none yet |
@@ -90,10 +90,10 @@ Repo: `https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`
 When creating a **new** skill, do these blocks. Do not skip. This applies to every skill.
 
 1. **Ask for 叫法.** Ask Jeffrey what spoken names the skill should answer to. Do not invent 叫法. Write them only in that skill's `SKILL.md` (YAML `description` + `## Names`). Cursor matches on `description`. Do not copy names into `.mdc`.
-2. **Chinese README.** Write `README.md` in Chinese (Jeffrey reads this; GitHub default) and `README.en.md` in English. Language switch at the top of each: `[中文](README.md) · [English](README.en.md)`.
+2. **README.** Write `README.md` in English (GitHub default) and `README.zh.md` in Chinese (Jeffrey reads this). Language switch at the top of each so one click from English jumps to Chinese: `[English](README.md) · [中文](README.zh.md)`.
 3. **English everywhere else.** `SKILL.md`, `AGENTS.md`, `references/`, `DEVLOG.md`, headings, body: English wherever possible. YAML `description` still includes this skill's spoken names.
 4. **GitHub.** Every skill lives on GitHub. If there is no repo yet, follow **Updating skills**: create it when that is possible; remind Jeffrey only when create failed. Then edit in place, check README, push the same turn.
-5. **Every update: check README.** After any skill change, read `README.md` and `README.en.md` and update them if incomplete or outdated. Jeffrey only reads README. Do not skip this.
+5. **Every update: check README.** After any skill change, read `README.md` and `README.zh.md` and update them if incomplete or outdated. Jeffrey reads the Chinese README. Do not skip this.
 
 Speak to Jeffrey in his language. On later updates: check README, edit in place, push. Do not ship a skill change whose README is stale.
 
@@ -106,4 +106,4 @@ A **product / project** repo (not a skill) has two Chinese files Jeffrey reads. 
 
 On every project update: check whether `README.md` still describes the project; update `DEVLOG.md` so current progress is not stale. Do not skip this.
 
-Do not add an English `README.en.md` unless Jeffrey asks. Skills keep the bilingual README pair; projects do not copy that pair by default.
+Do not add an English skill-style README pair unless Jeffrey asks. Skills use English `README.md` + Chinese `README.zh.md`; projects keep a Chinese `README.md` by default.

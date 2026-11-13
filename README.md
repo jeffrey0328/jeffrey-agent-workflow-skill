@@ -1,38 +1,38 @@
-[中文](README.md) · [English](README.en.md)
+[English](README.md) · [中文](README.zh.md)
 
-# 工作流程 skill
+# agent-workflow
 
-Jeffrey 的共用 Agent 工作流 skill。仓库已初始化，正文稍后补。
+Jeffrey's shared agent operating-workflow skill. Repo is initialized; remaining body TBD.
 
-**默认必载**：每次对话第一轮必须调用，不等点名。
+**Default required:** load on the first turn of every conversation; do not wait to be named.
 
-**每次更新 skill 都必须推到 GitHub**：先查原文，已有内容就改原文、不要往文末堆；改完必须立刻推送，不能只留在本地。Skill 要有 GitHub 仓。这条在任何环境都一样：没有仓就先去建，能建就必须建并推送；只有真的建不了，才提醒 Jeffrey 去建（告诉他仓库名／地址），不能当已经上了 GitHub。
+**Every skill update must be pushed to GitHub** on the same turn. Read the current text first; if the topic exists, edit it in place (do not append). Do not leave updates only local. A skill lives on GitHub. Same on every machine: if there is no repo yet, create it when that is possible; remind Jeffrey only when create actually failed (give the intended name/URL).
 
-**创建 skill 的规范**（每块都要做）：先问 Jeffrey 叫法（写进该 skill 的 `SKILL.md`，不要编、不要抄进 `.mdc`）→ 写中文 `README.md` 和英文 `README.en.md`（顶部互跳）→ 其余文件能写英文都写英文 → 当轮推送到 GitHub。
+**Creating a skill** (do every block): ask Jeffrey for 叫法 first (write them in that skill's `SKILL.md`; do not invent; do not copy into `.mdc`) → English `README.md` (GitHub default) and Chinese `README.zh.md` with a top link to jump to Chinese → English everywhere else → push to GitHub the same turn.
 
-**每次更新都要看 README**：Jeffrey 只看 README。改 skill 之后必须核对中英文 README 要不要改、有没有过时说法，不能跳过。
+**Every update: check README.** Jeffrey reads the Chinese README. After any skill change, read both `README.md` and `README.zh.md` and update them if incomplete or outdated. Do not skip this.
 
-**项目仓库**（不是 skill）：中文 `README.md` 介绍这个项目是干什么的；中文 `DEVLOG.md`（开发日志）记录当前做到哪；其余文件写英文。每次更新都要核对这两份。项目默认不写英文 README，除非 Jeffrey 要求。
+**Product / project repos** (not skills): Chinese `README.md` says what the project is for; Chinese `DEVLOG.md` (开发日志) records how far it has gotten; everything else is English. Check both on every update. Do not add an English README unless Jeffrey asks.
 
-- Skill id / frontmatter `name`：`agent-workflow`
-- 叫法：见本仓 `SKILL.md` 的 `## Names`
-- 仓库：https://github.com/jeffrey0328/jeffrey-agent-workflow-skill（私有）
+- Skill id / frontmatter `name`: `agent-workflow`
+- Spoken names: see `## Names` in this repo's `SKILL.md`
+- Repo: https://github.com/jeffrey0328/jeffrey-agent-workflow-skill (private)
 
-不是任务台 skill，也不是 `bot-workflow`。任务台流程仍走 `stride-workbench`。
+Not a 任务台 skill and not `bot-workflow`. Task-board process stays in `stride-workbench`.
 
-## 安装路径
+## Install paths
 
-| 端 | 路径 |
+| Fleet | Path |
 | --- | --- |
 | Cursor | `~/.cursor/skills/agent-workflow` |
 | Codex | `~/.codex/skills/jeffrey-agent-workflow` |
 | Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow` |
 
-## 目录
+## Layout
 
-- `README.md` — 中文说明（本文件）
-- `README.en.md` — English
-- `SKILL.md` — 入口（操作规则已写入一部分，其余待补）
-- `references/` — 分节正文（待补）
-- `scripts/` — 可选脚本（暂无）
-- `local.example.md` → 各机器上的 `local.md`
+- `README.md` — English (this file; GitHub default)
+- `README.zh.md` — 中文
+- `SKILL.md` — entry (some operating rules in; rest TBD)
+- `references/` — detailed sections (TBD)
+- `scripts/` — optional helpers (none yet)
+- `local.example.md` → per-machine `local.md`
