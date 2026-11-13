@@ -9,6 +9,7 @@ Spoken names for this skill live in `SKILL.md` (`## Names` and YAML `description
 - Put operating workflow in `SKILL.md` and `references/`. Do not invent process beyond what Jeffrey supplied.
 - After any update to this skill (or any skill that has a GitHub repo): read the current text first; if the topic exists, edit it in place (do not append); then commit and push to GitHub on the same turn.
 - On that same turn, read `README.md` and `README.en.md` and update any missing or outdated claims. Jeffrey only reads README. Keep the two files in sync, with a language switch at the top of each.
+- When creating a skill, follow **Creating and writing a skill** in `SKILL.md`: ask Jeffrey for 叫法 first, write Chinese `README.md` + English `README.en.md`, English everywhere else, push if it has a GitHub repo.
 - Inside the skill, write English wherever possible. Each skill keeps its spoken names in its own `SKILL.md` so Cursor can match on `description`. Do not copy names into `.mdc`.
 - Do not duplicate 任务台 process (`stride-workbench`) or Bot fleet Git (`bot-workflow`) here.
 - `local.md` is machine-local and gitignored; start from `local.example.md`.

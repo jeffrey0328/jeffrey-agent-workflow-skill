@@ -27,7 +27,7 @@ Spoken names for **this** skill (also in YAML `description` above):
 
 Not `stride-workbench`. Not `bot-workflow`.
 
-**Every skill** records its own spoken names in **its own** `SKILL.md` only: YAML `description` (required for matching) and a `## Names` section. To look up a 叫法, open that skill's `SKILL.md`. Do not copy spoken names into `.mdc` files or into a product `AGENTS.md`.
+**Every skill** records its own spoken names in **its own** `SKILL.md` only: YAML `description` (required for matching) and a `## Names` section. To look up a 叫法, open that skill's `SKILL.md`. Do not copy spoken names into `.mdc` files or into a product `AGENTS.md`. When creating a skill, **ask Jeffrey for 叫法 first** — do not invent them.
 
 **How matching works:** Cursor matches skills from the YAML `description` on each `SKILL.md`. Put every spoken name in that field so a Chinese-only invoke still loads the skill. `.mdc` is not a name catalog.
 
@@ -78,19 +78,13 @@ This applies to `agent-workflow` (`https://github.com/jeffrey0328/jeffrey-agent-
 
 Repo: `https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`
 
-## Language and skill format
+## Creating and writing a skill
 
-Speak to Jeffrey in his language. Inside a skill, write **English** wherever possible (`SKILL.md`, `AGENTS.md`, `references/`, `DEVLOG.md`, headings, body).
+When creating a **new** skill, do these blocks. Do not skip. This applies to every skill.
 
-YAML `description` is English and also lists **this skill's** spoken names (see `## Names`) so a Chinese-only invoke still matches. Do not list other skills' names here.
+1. **Ask for 叫法.** Ask Jeffrey what spoken names the skill should answer to. Do not invent 叫法. Write them only in that skill's `SKILL.md` (YAML `description` + `## Names`). Cursor matches on `description`. Do not copy names into `.mdc`.
+2. **Chinese README.** Write `README.md` in Chinese (Jeffrey reads this; GitHub default) and `README.en.md` in English. Language switch at the top of each: `[中文](README.md) · [English](README.en.md)`.
+3. **English everywhere else.** `SKILL.md`, `AGENTS.md`, `references/`, `DEVLOG.md`, headings, body: English wherever possible. YAML `description` still includes this skill's spoken names.
+4. **GitHub.** If the skill has its own repo, follow **Updating skills that have a GitHub repo** (edit in place, refresh both READMEs, push the same turn).
 
-**README (every skill):** two files that link to each other:
-
-- `README.md` — Chinese (Jeffrey reads this; GitHub default)
-- `README.en.md` — English
-
-Language switch at the top of each: `[中文](README.md) · [English](README.en.md)`.
-
-Jeffrey only reads README. On every skill update, check both README files and fix missing or outdated claims. Do not ship a skill change whose README is stale.
-
-This applies to every skill.
+Speak to Jeffrey in his language. On later updates, still refresh both READMEs; still edit in place; still push. Do not ship a skill change whose README is stale.

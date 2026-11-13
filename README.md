@@ -8,9 +8,7 @@ Jeffrey 的共用 Agent 工作流 skill。仓库已初始化，正文稍后补�
 
 **有 GitHub 仓的 skill**：先查原文，已有内容就改原文、不要往文末堆；改完必须立刻推送到 GitHub，不能只留在本地。
 
-**README**：每个 skill 都要有中文 `README.md` 和英文 `README.en.md`，顶部互跳。Jeffrey 只看 README，所以每次改 skill 都要核对这两份是否过时。
-
-**skill 内其余文件**：能写英文的都写英文。每个 skill 的叫法只写在它自己的 `SKILL.md`（YAML `description` + `## Names`），Cursor 靠 `description` 匹配；不要把叫法抄进 `.mdc`。
+**创建 skill 的规范**（每块都要做）：先问 Jeffrey 叫法（写进该 skill 的 `SKILL.md`，不要编、不要抄进 `.mdc`）→ 写中文 `README.md` 和英文 `README.en.md`（顶部互跳）→ 其余文件能写英文都写英文 → 有 GitHub 仓就当轮推送。Jeffrey 只看 README，每次改 skill 都要核对 README 是否过时。
 
 - Skill id / frontmatter `name`：`agent-workflow`
 - 叫法：见本仓 `SKILL.md` 的 `## Names`
