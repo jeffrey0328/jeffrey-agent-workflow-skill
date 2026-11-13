@@ -31,9 +31,9 @@ Not `stride-workbench`. Not `bot-workflow`.
 
 **How matching works:** Cursor matches skills from the YAML `description` on each `SKILL.md`. Put every spoken name in that field so a Chinese-only invoke still loads the skill. `.mdc` is not a name catalog.
 
-## Updating skills that have a GitHub repo
+## Updating skills
 
-If a skill has its own GitHub repository, **every update must be pushed to GitHub on the same turn**. Do not wait for Jeffrey to say push.
+**Every skill update must be pushed to GitHub on the same turn.** Do not wait for Jeffrey to say push. A skill lives on GitHub. Local-only or symlink-only updates are not done.
 
 **Edit the original, do not append.** Before changing a skill, read the current `SKILL.md` (and related files). If the topic already exists, update or iterate that passage **in place**. Do not add a new block at the end. Append only when that topic does not exist yet.
 
@@ -46,7 +46,7 @@ Then:
 3. `git push` to GitHub before the turn ends. Local-only or symlink-only updates are not done.
 4. If `~/.cursor/skills/<name>` is a symlink, commit and push the repo it points to.
 
-This applies to `agent-workflow` (`https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`) and to every other skill that has a backing GitHub repo.
+This applies to `agent-workflow` (`https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`) and to every other skill.
 
 ## Not this skill
 
@@ -86,7 +86,7 @@ When creating a **new** skill, do these blocks. Do not skip. This applies to eve
 1. **Ask for 叫法.** Ask Jeffrey what spoken names the skill should answer to. Do not invent 叫法. Write them only in that skill's `SKILL.md` (YAML `description` + `## Names`). Cursor matches on `description`. Do not copy names into `.mdc`.
 2. **Chinese README.** Write `README.md` in Chinese (Jeffrey reads this; GitHub default) and `README.en.md` in English. Language switch at the top of each: `[中文](README.md) · [English](README.en.md)`.
 3. **English everywhere else.** `SKILL.md`, `AGENTS.md`, `references/`, `DEVLOG.md`, headings, body: English wherever possible. YAML `description` still includes this skill's spoken names.
-4. **GitHub.** If the skill has its own repo, follow **Updating skills that have a GitHub repo** (edit in place, check README, push the same turn).
+4. **GitHub.** Every skill lives on GitHub. Follow **Updating skills** (edit in place, check README, push the same turn).
 5. **Every update: check README.** After any skill change, read `README.md` and `README.en.md` and update them if incomplete or outdated. Jeffrey only reads README. Do not skip this.
 
 Speak to Jeffrey in his language. On later updates: check README, edit in place, push. Do not ship a skill change whose README is stale.

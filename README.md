@@ -6,9 +6,9 @@ Jeffrey 的共用 Agent 工作流 skill。仓库已初始化，正文稍后补�
 
 **默认必载**：每次对话第一轮必须调用，不等点名。
 
-**有 GitHub 仓的 skill**：先查原文，已有内容就改原文、不要往文末堆；改完必须立刻推送到 GitHub，不能只留在本地。
+**每次更新 skill 都必须推到 GitHub**：先查原文，已有内容就改原文、不要往文末堆；改完必须立刻推送，不能只留在本地。Skill 要有 GitHub 仓。
 
-**创建 skill 的规范**（每块都要做）：先问 Jeffrey 叫法（写进该 skill 的 `SKILL.md`，不要编、不要抄进 `.mdc`）→ 写中文 `README.md` 和英文 `README.en.md`（顶部互跳）→ 其余文件能写英文都写英文 → 有 GitHub 仓就当轮推送。
+**创建 skill 的规范**（每块都要做）：先问 Jeffrey 叫法（写进该 skill 的 `SKILL.md`，不要编、不要抄进 `.mdc`）→ 写中文 `README.md` 和英文 `README.en.md`（顶部互跳）→ 其余文件能写英文都写英文 → 当轮推送到 GitHub。
 
 **每次更新都要看 README**：Jeffrey 只看 README。改 skill 之后必须核对中英文 README 要不要改、有没有过时说法，不能跳过。
 

@@ -7,9 +7,9 @@ This skill is **default required**. Agents must attach `/agent-workflow` on the 
 Spoken names for this skill live in `SKILL.md` (`## Names` and YAML `description`). Do not duplicate them here.
 
 - Put operating workflow in `SKILL.md` and `references/`. Do not invent process beyond what Jeffrey supplied.
-- After any update to this skill (or any skill that has a GitHub repo): read the current text first; if the topic exists, edit it in place (do not append); then commit and push to GitHub on the same turn.
+- After any skill update: read the current text first; if the topic exists, edit it in place (do not append); then commit and push to GitHub on the same turn. Every skill lives on GitHub. Local-only updates are not done.
 - On that same turn, read `README.md` and `README.en.md` and update any missing or outdated claims. Jeffrey only reads README. Keep the two files in sync, with a language switch at the top of each.
-- When creating a skill, follow **Creating and writing a skill** in `SKILL.md`: ask Jeffrey for 叫法 first, write Chinese `README.md` + English `README.en.md`, English everywhere else, push if it has a GitHub repo. Every later update must check whether README needs to change.
+- When creating a skill, follow **Creating and writing a skill** in `SKILL.md`: ask Jeffrey for 叫法 first, write Chinese `README.md` + English `README.en.md`, English everywhere else, push to GitHub the same turn. Every later update must check whether README needs to change.
 - Inside the skill, write English wherever possible. Each skill keeps its spoken names in its own `SKILL.md` so Cursor can match on `description`. Do not copy names into `.mdc`.
 - A product / project repo (not a skill) has two Chinese files: `README.md` (what the project is for) and `DEVLOG.md` (开发日志: how far it has gotten). Everything else in that repo is English. On every project update, check both. Do not add an English README unless Jeffrey asks.
 - Do not duplicate 任务台 process (`stride-workbench`) or Bot fleet Git (`bot-workflow`) here.
