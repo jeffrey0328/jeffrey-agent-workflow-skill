@@ -25,8 +25,8 @@ Jeffrey 的共用 Agent 工作流 skill。仓库已初始化，正文稍后补�
 | 端 | 路径 |
 | --- | --- |
 | Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
-| Codex | `~/.codex/skills/jeffrey-agent-workflow-skill` |
-| Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow-skill` |
+
+只保留这一份，它就是本仓库的 git 检出；缺了就在这里克隆。不要在别处留副本（项目钩子、`/agent/repos`、Codex、Bot 都不要）。
 
 ## 目录
 

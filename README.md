@@ -25,8 +25,8 @@ Not a 任务台 skill and not `bot-workflow`. Task-board process stays in `strid
 | Fleet | Path |
 | --- | --- |
 | Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
-| Codex | `~/.codex/skills/jeffrey-agent-workflow-skill` |
-| Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow-skill` |
+
+This is the only copy. It is the git checkout of this repo. Clone it there if missing. Do not keep other copies (project hooks, `/agent/repos`, Codex, Bot).
 
 ## Layout
 

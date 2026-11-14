@@ -35,7 +35,7 @@ Not `stride-workbench`. Not `bot-workflow`.
 
 **Every skill update must be pushed to GitHub on the same turn.** Do not wait for Jeffrey to say push. A skill lives on GitHub. Local-only or symlink-only updates are not done.
 
-**No repo yet.** Same rule on every machine and every agent (Cloud, desktop, Codex, Bot, and others). Do not skip create because another environment could not create.
+**No repo yet.** Same rule on every machine and every agent (Cloud, desktop, and others). Do not skip create because another environment could not create.
 
 1. **Create** the private GitHub repository. If create is possible, do it — do not only check, and do not remind Jeffrey instead of creating.
 2. If create succeeds, push this turn.
@@ -47,7 +47,7 @@ Not `stride-workbench`. Not `bot-workflow`.
 
 Then:
 
-1. Edit the **canonical git repo** of that skill (the GitHub checkout), not only a copy under `~/.cursor/skills` or a product tree.
+1. Edit the **canonical git repo** of that skill: the GitHub checkout under `~/.cursor/skills/<name>`. Do not keep other copies (no project hook copies, no Codex or Bot copies).
 2. Check README as above, then commit the change in that skill repo.
 3. `git push` to GitHub before the turn ends. Local-only or symlink-only updates are not done.
 4. If `~/.cursor/skills/<name>` is a symlink, commit and push the repo it points to.
@@ -80,10 +80,10 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 | Fleet | Path |
 | --- | --- |
 | Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
-| Codex | `~/.codex/skills/jeffrey-agent-workflow-skill` |
-| Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow-skill` |
 
 Repo: `https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`
+
+Only one copy: the git checkout at `~/.cursor/skills/jeffrey-agent-workflow-skill`. If it is missing on a machine, clone the repo there. Do not keep copies elsewhere (no `/agent/repos`, no project `.cursor/skills`, no Codex or Bot paths).
 
 ## Creating and writing a skill
 
