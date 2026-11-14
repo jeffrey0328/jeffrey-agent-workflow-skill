@@ -14,7 +14,7 @@ Jeffrey 的共用 Agent 工作流 skill。仓库已初始化，正文稍后补�
 
 **项目仓库**（不是 skill）：中文 `README.md` 介绍这个项目是干什么的；中文 `DEVLOG.md`（开发日志）记录当前做到哪；其余文件写英文。每次更新都要核对这两份。项目默认不写英文 README，除非 Jeffrey 要求。
 
-- Skill id / frontmatter `name`：`agent-workflow`
+- Skill id / frontmatter `name`：`jeffrey-agent-workflow-skill`
 - 叫法：见本仓 `SKILL.md` 的 `## Names`
 - 仓库：https://github.com/jeffrey0328/jeffrey-agent-workflow-skill（私有）
 
@@ -24,9 +24,9 @@ Jeffrey 的共用 Agent 工作流 skill。仓库已初始化，正文稍后补�
 
 | 端 | 路径 |
 | --- | --- |
-| Cursor | `~/.cursor/skills/agent-workflow` |
-| Codex | `~/.codex/skills/jeffrey-agent-workflow` |
-| Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow` |
+| Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
+| Codex | `~/.codex/skills/jeffrey-agent-workflow-skill` |
+| Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow-skill` |
 
 ## 目录
 

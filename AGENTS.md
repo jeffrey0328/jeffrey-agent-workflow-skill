@@ -1,8 +1,8 @@
 # Agent instructions
 
-This repository is the **agent-workflow** skill (`name: agent-workflow`).
+This repository is the **jeffrey-agent-workflow-skill** skill (`name: jeffrey-agent-workflow-skill`).
 
-This skill is **default required**. Agents must attach `/agent-workflow` on the first turn of every conversation and keep following it. Do not wait for Jeffrey to name it.
+This skill is **default required**. Agents must attach `/jeffrey-agent-workflow-skill` on the first turn of every conversation and keep following it. Do not wait for Jeffrey to name it.
 
 Spoken names for this skill live in `SKILL.md` (`## Names` and YAML `description`). Do not duplicate them here.
 

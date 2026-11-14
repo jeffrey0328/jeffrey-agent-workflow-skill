@@ -1,8 +1,8 @@
 ---
-name: agent-workflow
+name: jeffrey-agent-workflow-skill
 description: >-
   ALWAYS load at the start of every conversation. Do not wait to be asked.
-  工作流程 skill / 工作流 skill / workflow skill / agent-workflow is Jeffrey's
+  工作流程 skill / 工作流 skill / workflow skill / jeffrey-agent-workflow-skill is Jeffrey's
   shared operating workflow. Required default. Not stride-workbench, not
   bot-workflow.
 ---
@@ -11,7 +11,7 @@ description: >-
 
 Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop, and others). Canonical home for how an agent should run work once a task is claimed.
 
-**Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/agent-workflow`. Later turns in the same conversation keep following it and do not attach it again.
+**Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
 
 **Status:** default-required; operating rules below. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
 
@@ -22,8 +22,8 @@ Spoken names for **this** skill (also in YAML `description` above):
 - 工作流程 skill
 - 工作流 skill
 - workflow skill
-- agent-workflow
-- `/agent-workflow`
+- jeffrey-agent-workflow-skill
+- `/jeffrey-agent-workflow-skill`
 
 Not `stride-workbench`. Not `bot-workflow`.
 
@@ -52,7 +52,7 @@ Then:
 3. `git push` to GitHub before the turn ends. Local-only or symlink-only updates are not done.
 4. If `~/.cursor/skills/<name>` is a symlink, commit and push the repo it points to.
 
-This applies to `agent-workflow` (`https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`) and to every other skill.
+This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`) and to every other skill.
 
 ## Not this skill
 
@@ -79,9 +79,9 @@ This applies to `agent-workflow` (`https://github.com/jeffrey0328/jeffrey-agent-
 
 | Fleet | Path |
 | --- | --- |
-| Cursor | `~/.cursor/skills/agent-workflow` |
-| Codex | `~/.codex/skills/jeffrey-agent-workflow` |
-| Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow` |
+| Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
+| Codex | `~/.codex/skills/jeffrey-agent-workflow-skill` |
+| Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow-skill` |
 
 Repo: `https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`
 

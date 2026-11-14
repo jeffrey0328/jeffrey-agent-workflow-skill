@@ -1,6 +1,6 @@
 [English](README.md) · [中文](README.zh.md)
 
-# agent-workflow
+# jeffrey-agent-workflow-skill
 
 Jeffrey's shared agent operating-workflow skill. Repo is initialized; remaining body TBD.
 
@@ -14,7 +14,7 @@ Jeffrey's shared agent operating-workflow skill. Repo is initialized; remaining 
 
 **Product / project repos** (not skills): Chinese `README.md` says what the project is for; Chinese `DEVLOG.md` (开发日志) records how far it has gotten; everything else is English. Check both on every update. Do not add an English README unless Jeffrey asks.
 
-- Skill id / frontmatter `name`: `agent-workflow`
+- Skill id / frontmatter `name`: `jeffrey-agent-workflow-skill`
 - Spoken names: see `## Names` in this repo's `SKILL.md`
 - Repo: https://github.com/jeffrey0328/jeffrey-agent-workflow-skill (private)
 
@@ -24,9 +24,9 @@ Not a 任务台 skill and not `bot-workflow`. Task-board process stays in `strid
 
 | Fleet | Path |
 | --- | --- |
-| Cursor | `~/.cursor/skills/agent-workflow` |
-| Codex | `~/.codex/skills/jeffrey-agent-workflow` |
-| Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow` |
+| Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
+| Codex | `~/.codex/skills/jeffrey-agent-workflow-skill` |
+| Bot | `/home/box/agent-data/workflows/jeffrey-agent-workflow-skill` |
 
 ## Layout
 

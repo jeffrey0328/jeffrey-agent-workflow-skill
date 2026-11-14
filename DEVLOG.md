@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-14
+
+- Renamed the skill id and frontmatter `name` from `agent-workflow` to `jeffrey-agent-workflow-skill`, so it matches the repository name. The invoke command is now `/jeffrey-agent-workflow-skill`. Install paths for Cursor, Codex, and Bot use the same folder name. Spoken names (工作流程 skill, 工作流 skill, workflow skill) are unchanged.
+- Projects that referenced the old id (`.cursor/skills/agent-workflow`, `/agent-workflow` in `AGENTS.md`) must be updated to the new name.
+
 ## 2026-11-13
 
 - Initialized private skill repo `jeffrey-agent-workflow-skill` (skill id `agent-workflow`).
