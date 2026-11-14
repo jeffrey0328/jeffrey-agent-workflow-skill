@@ -13,7 +13,7 @@ Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop,
 
 **Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
 
-**Status:** default-required; operating rules below. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
+**Status:** default-required; operating rules below, including model selection. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
 
 ## Names
 
@@ -54,6 +54,21 @@ Then:
 
 This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`) and to every other skill.
 
+## Model selection
+
+Global rule for every project and every agent. Pick the model by kind of work. Project `AGENTS.md` files and other skills (including `stride-workbench` / `stride-dispatch`) must not carry their own model rules; they point here.
+
+| Kind of work | Model | ID |
+| --- | --- | --- |
+| Non-execution: design (visual, IA, UX, specs), planning and solution-making, architecture, designing the underlying execution logic, design review | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
+| Execution of an approved plan: implement, wire, test, run | DeepSeek V4.1 Flash 1017 | `deepseek-v41-flash-1017` |
+
+- Sonnet decides **what** and **how** (the plan). DeepSeek carries the plan out. Once the plan exists and the remaining work is following it, hand the work to DeepSeek.
+- Sonnet effort defaults to `high`; the Sonnet 5.5 family also offers `low`, `medium`, `xhigh`, `max` (`claude-sonnet-5-5-<effort>`). DeepSeek offers None / Low / Medium / High / Max, default High. Do not change effort unless Jeffrey says so.
+- DeepSeek V4.1 Flash 1017 has no image input, so any step that must read screenshots or images stays with Sonnet.
+- Looked up 2026-11-14: Cursor docs list `deepseek-v41-flash-1017` (display name "DeepSeek V4.1 Flash 1017") as the hosted DeepSeek model. DeepSeek names change often, so re-check the model picker (Cursor Settings > Models) or the subagent model list before relying on the ID. The Cloud Agent subagent model list on that date had no DeepSeek entry.
+- If a model in this table is not selectable in the current environment, do not silently swap in another model. Tell Jeffrey which model is missing and wait.
+
 ## Not this skill
 
 | Topic | Where it lives |
@@ -70,7 +85,7 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 | --- | --- |
 | `README.md` | English README (GitHub default); top link jumps to Chinese |
 | `README.zh.md` | Chinese README (Jeffrey) |
-| `SKILL.md` | This file — route + (later) workflow |
+| `SKILL.md` | This file — route, model selection, (later) workflow |
 | `references/` | Detailed sections, added as content lands |
 | `scripts/` | Optional helpers, none yet |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
