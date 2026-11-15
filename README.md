@@ -8,7 +8,7 @@ Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffr
 
 **Model selection** (global): Claude Sonnet 5.5 (`claude-sonnet-5-5-high`) for non-execution work (design, planning, architecture, execution-logic design); DeepSeek V4.1 Flash 1017 (`deepseek-v41-flash-1017`) for executing an approved plan. See `## Model selection` in `SKILL.md`.
 
-**Pull requests** (global): project work is merged by the agent as soon as the 任务台 task is accepted; everything else (skills, other repos, workspace) is merged by the agent once Jeffrey has checked it in conversation. No separate "merge it" message needed. The `task.accepted` webhook triggers the merge automatically (after checking the event's project). See `## Pull requests` in `SKILL.md`.
+**Pull requests** (global): project work is merged by the agent as soon as the 任务台 task is accepted; everything else (skills, other repos, workspace) is merged by the agent once Jeffrey has checked it in conversation. No separate "merge it" message needed. The `task.accepted` webhook triggers the merge automatically (after checking the task belongs to the current project). See `## Pull requests` in `SKILL.md`.
 
 **Every skill update must be pushed to GitHub** on the same turn. Read the current text first; if the topic exists, edit it in place (do not append). Do not leave updates only local. A skill lives on GitHub. Same on every machine: if there is no repo yet, create it when that is possible; remind Jeffrey only when create actually failed (give the intended name/URL).
 

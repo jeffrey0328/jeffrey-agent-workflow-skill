@@ -80,7 +80,7 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 
 - Project work: find the PR by task id in its title or body, or by the branch the task used. Squash unless the PR says otherwise. Do this before starting the next task.
 - Non-project work: do not look for a 任务台 task. Agree the intent with Jeffrey first (what changes and why). Once he has looked and is fine with it, merge without asking again.
-- Callback: when a 任务台 webhook reports `task.accepted`, the woken agent merges the PR right away, then follows the project's own dispatch steps. Nobody has to ask. The webhook is not scoped to one project (checked 2026-11-14: webhook 5 has `project_id` null), so read `project_id` from the event and only touch the PR of the repository that project maps to. If the event belongs to another project, do nothing.
+- Callback: when a 任务台 webhook reports `task.accepted`, the woken agent merges the PR right away, then follows the project's own dispatch steps. Nobody has to ask. The webhook itself has no project filter (`project_id` null is normal), so first check whether the accepted task belongs to the current project: take `task_id` / `project_id` from the event, `show_task` it, and compare with the project this repository is tracked as. If it is the current project, find and merge its PR. If it is another project, do nothing.
 - Skip the merge only if there is no open PR, it is already merged, or required CI is failing. Say so in one sentence and do not merge around a failing check.
 - After a merge, sync every relevant checkout and confirm local HEAD matches the remote (see the repository's `AGENTS.md`).
 
