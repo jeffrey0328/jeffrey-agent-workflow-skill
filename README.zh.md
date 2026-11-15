@@ -6,7 +6,7 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 **默认必载**：每次对话第一轮必须调用，不等点名。
 
-**模型选择**（全局）：非执行类工作（设计、制定方案、架构、底层执行逻辑设计）用 Claude Sonnet 5.5（`claude-sonnet-5-5-high`）；按方案去执行用 DeepSeek V4.1 Flash 1017（`deepseek-v41-flash-1017-high`）；执行完的检查环节也用 Sonnet；修改 skill 同样由 Sonnet 来写（即使当前对话跑在别的模型上，也要派 Sonnet 子代理去改），因为 skill 约束所有 agent，不属于纯执行。DeepSeek 是当前可选子代理模型里最便宜的，Jeffrey 在 2026-11-15 决定执行改用它，取代 Composer 2.5。子代理自报的模型不算证据。详见 `SKILL.md` 的 `## Model selection`。
+**模型选择**（全局）：非执行类工作（设计、制定方案、架构、底层执行逻辑设计）用 Claude Sonnet 5.5（`claude-sonnet-5-5-high`）；按方案去执行用 DeepSeek V4.1 Flash 1017（`deepseek-v41-flash-1017-high`）；执行完的检查环节也用 Sonnet；修改 skill 同样由 Sonnet 来写（即使当前对话跑在别的模型上，也要派 Sonnet 子代理去改），因为 skill 约束所有 agent，不属于纯执行。DeepSeek 是当前可选子代理模型里最便宜的，Jeffrey 在 2026-11-15 决定执行改用它，取代 Composer 2.5。子代理自报的模型不算证据，沙箱内的元数据接口也不算（读到的是父级的模型，不是子代理自己的），要到 Cursor 后台的运行列表按 bc id 核对。详见 `SKILL.md` 的 `## Model selection`。
 
 **工作流程**（全局）：和 Jeffrey 对需求 → 拆任务 → 一个一个做任务 → 执行（模型按「模型选择」）→ 用 Sonnet 检查 → 提交审核 → 审核通过后合并 PR；对话里提了反馈就回到执行并重新检查。详见 `SKILL.md` 的 `## Workflow`。
 
