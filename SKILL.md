@@ -85,10 +85,12 @@ Global rule for every project and every agent. Pick the model by kind of work. P
 | Kind of work | Model | ID |
 | --- | --- | --- |
 | Non-execution: design (visual, IA, UX, specs), planning and solution-making, architecture, designing the underlying execution logic, design review | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
+| Modifying a skill (`SKILL.md`, `references/`, the skill's `README.md`, `AGENTS.md`, `DEVLOG.md`) | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
 | Execution of an approved plan: implement, wire, test, run | Composer 2.5 (standard, not Fast) | `composer-2.5` |
 | Checking the result after execution (the check pass in **Workflow**) | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
 
 - Sonnet decides **what** and **how** (the plan). Composer carries the plan out. Once the plan exists and the remaining work is following it, hand the work to Composer.
+- Skill edits are Sonnet work even when the change itself is mechanical: a skill is the rulebook every agent on every machine and model follows, so a wrong edit spreads far beyond one codebase and is not "pure execution" for Composer. If the conversation that starts the edit runs on another model (for example DeepSeek V4.1 Flash), it still dispatches a Sonnet subagent to write the change and does not edit the skill itself.
 - Sonnet effort defaults to `high`; the Sonnet 5.5 family also offers `low`, `medium`, `xhigh`, `max` (`claude-sonnet-5-5-<effort>`). Do not change effort unless Jeffrey says so. Use `composer-2.5`, not `composer-2.5-fast`: Fast costs about 6x more and execution does not need it.
 - Why Composer for execution: it is the cheapest Cursor-model subagent choice ($0.5 input / $2.5 output per million tokens, Cursor docs, 2026-11-15) and it counts against the weekly Cursor-model usage pool instead of prepaid credit. Execution is meant to be pure execution, no deep reasoning. A probe on 2026-11-15 started a subagent on `composer-2.5` successfully.
 - Image input for Composer 2.5 is not verified. Until it is, any step that must read screenshots or images stays with Sonnet.

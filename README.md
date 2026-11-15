@@ -6,7 +6,7 @@ Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffr
 
 **Default required:** load on the first turn of every conversation; do not wait to be named.
 
-**Model selection** (global): Claude Sonnet 5.5 (`claude-sonnet-5-5-high`) for non-execution work (design, planning, architecture, execution-logic design); Composer 2.5 (`composer-2.5`) for executing an approved plan; Sonnet also runs the post-execution check. DeepSeek V4.1 Flash 1017 is selectable as a subagent again but stays unused, because Composer bills against the weekly Cursor-model pool. A subagent's own claim about its model is not evidence. See `## Model selection` in `SKILL.md`.
+**Model selection** (global): Claude Sonnet 5.5 (`claude-sonnet-5-5-high`) for non-execution work (design, planning, architecture, execution-logic design); Composer 2.5 (`composer-2.5`) for executing an approved plan; Sonnet also runs the post-execution check and writes every skill modification (even when the current conversation runs on another model, it dispatches a Sonnet subagent), because a skill binds every agent and is not pure execution. DeepSeek V4.1 Flash 1017 is selectable as a subagent again but stays unused, because Composer bills against the weekly Cursor-model pool. A subagent's own claim about its model is not evidence. See `## Model selection` in `SKILL.md`.
 
 **Workflow** (global): align requirements with Jeffrey → split into tasks → do tasks one at a time → execute (model per **Model selection**) → check on Sonnet → submit for review → merge the PR once review passes; feedback in conversation loops back to execute and check. See `## Workflow` in `SKILL.md`.
 
