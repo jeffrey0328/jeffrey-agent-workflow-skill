@@ -85,14 +85,18 @@ Global rule for every project and every agent. Pick the model by kind of work. P
 | Kind of work | Model | ID |
 | --- | --- | --- |
 | Non-execution: design (visual, IA, UX, specs), planning and solution-making, architecture, designing the underlying execution logic, design review | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
-| Execution of an approved plan: implement, wire, test, run | Composer 2.5 (standard, not Fast) | `composer-2.5` |
+| Modifying a skill (`SKILL.md`, `references/`, the skill's `README.md`, `AGENTS.md`, `DEVLOG.md`) | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
+| Execution of an approved plan: implement, wire, test, run | DeepSeek V4.1 Flash 1017 | `deepseek-v41-flash-1017-high` |
 | Checking the result after execution (the check pass in **Workflow**) | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
 
-- Sonnet decides **what** and **how** (the plan). Composer carries the plan out. Once the plan exists and the remaining work is following it, hand the work to Composer.
-- Sonnet effort defaults to `high`; the Sonnet 5.5 family also offers `low`, `medium`, `xhigh`, `max` (`claude-sonnet-5-5-<effort>`). Do not change effort unless Jeffrey says so. Use `composer-2.5`, not `composer-2.5-fast`: Fast costs about 6x more and execution does not need it.
-- Why Composer for execution: it is the cheapest model a Cloud subagent can be started on ($0.5 input / $2.5 output per million tokens, Cursor docs, 2026-11-15) and it counts against the weekly Cursor-model usage pool instead of prepaid credit. Execution is meant to be pure execution, no deep reasoning. A probe on 2026-11-15 started a subagent on `composer-2.5` successfully.
-- Image input for Composer 2.5 is not verified. Until it is, any step that must read screenshots or images stays with Sonnet.
-- DeepSeek V4.1 Flash 1017 (`deepseek-v41-flash-1017`, $0.3 / $1.2) is cheaper but cannot be used: a probe on 2026-11-15 passing it as the Cloud subagent `model` was rejected as an invalid subagent model, and the subagent model list has no DeepSeek entry. Revisit only if it appears in that list.
+- Sonnet decides **what** and **how** (the plan). DeepSeek carries the plan out. Once the plan exists and the remaining work is following it, hand the work to DeepSeek.
+- Skill edits are Sonnet work even when the change itself is mechanical: a skill is the rulebook every agent on every machine and model follows, so a wrong edit spreads far beyond one codebase and is not "pure execution" to hand to the execution model. If the conversation that starts the edit runs on another model (for example Composer 2.5), it still dispatches a Sonnet subagent to write the change and does not edit the skill itself.
+- Sonnet effort defaults to `high`; the Sonnet 5.5 family also offers `low`, `medium`, `xhigh`, `max` (`claude-sonnet-5-5-<effort>`). Do not change effort unless Jeffrey says so.
+- Why DeepSeek for execution: DeepSeek V4.1 Flash 1017 is the cheapest selectable subagent model ($0.3 input / $1.2 output per million tokens, against $0.5 / $2.5 for Composer 2.5). Execution is meant to be pure execution, no deep reasoning. Jeffrey decided on 2026-11-15 to run execution on it, replacing his earlier PR #7 choice of Composer 2.5.
+- DeepSeek effort is `none`, `low`, `medium`, `high`, or `max` (`deepseek-v41-flash-1017-<effort>`). The table uses `high`, the same default as Sonnet, so one convention covers both; lowering execution effort was not requested, so do not do it unless Jeffrey says so.
+- DeepSeek V4.1 Flash 1017 is selectable as a subagent model (probes on 2026-11-15 started `deepseek-v41-flash-1017-high` and the suffix-less `deepseek-v41-flash-1017`; both answered and ran a Shell tool call, and the subagent model list carries `deepseek-v41-flash-1017-<effort>`).
+- Image input for DeepSeek V4.1 Flash 1017 is not verified. Until it is, any step that must read screenshots or images stays with Sonnet.
+- A subagent's own report of which model it runs is not evidence. On 2026-11-15 a subagent started as `claude-sonnet-5-5-high` described itself as low effort, and reasoning-effort level cannot be read back from the run transcript. Judge selectability from whether the `model` slug is accepted, never from the subagent's self-description.
 - If a model in this table is not selectable in the current environment, do not silently swap in another model. Tell Jeffrey which model is missing and wait.
 
 ## Pull requests
