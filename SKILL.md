@@ -78,6 +78,13 @@ Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and 
 
 If the project provides a sync script (for example `scripts/sync-conversation-skills.sh`), run it instead of doing this by hand. It must run before the skill is loaded, so the project's `AGENTS.md` is what triggers it; this section is the reason for it.
 
+Read a skill file only after the sync is verified, not merely attempted:
+
+- If the sync script prints an explicit pass or fail signal (for example `GATE PASS` with exit code 0, or `GATE FAIL` with a non-zero exit code that names the stale checkouts), start reading skills only after you have seen the pass signal.
+- On a fail signal, fix the cause and rerun. Do not read the skill anyway, and do not treat the stale text as current rules.
+- With no such script, do the same by hand: compare `git rev-parse HEAD` with `origin/<default>` for each checkout, and confirm that `~/.cursor/skills/<name>` points at that checkout.
+- Real case (2026-11-15): a snapshot only 8 hours old still carried the previous execution model (Composer 2.5, after DeepSeek V4.1 Flash had been chosen). Reading the skill before syncing, or after a sync that silently failed, treats a retired rule as current.
+
 ## Model selection
 
 Global rule for every project and every agent. Pick the model by kind of work. Project `AGENTS.md` files and other skills (including `stride-workbench` / `stride-dispatch`) must not carry their own model rules; they point here.
