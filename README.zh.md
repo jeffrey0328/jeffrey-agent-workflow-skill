@@ -6,7 +6,7 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 **默认必载**：每次对话第一轮必须调用，不等点名。
 
-**模型选择**（全局）：非执行类工作（设计、制定方案、架构、底层执行逻辑设计）用 Claude Sonnet 5.5（`claude-sonnet-5-5-high`）；按方案去执行用 Composer 2.5（`composer-2.5`，不用 Fast 版）；执行完的检查环节也用 Sonnet。详见 `SKILL.md` 的 `## Model selection`。
+**模型选择**（全局）：非执行类工作（设计、制定方案、架构、底层执行逻辑设计）用 Claude Sonnet 5.5（`claude-sonnet-5-5-high`）；按方案去执行用 Composer 2.5（`composer-2.5`，不用 Fast 版）；执行完的检查环节也用 Sonnet。DeepSeek V4.1 Flash 1017 已经能用了，但执行仍留在 Composer，因为 Composer 走每周 Cursor 模型额度。子代理自报的模型不算证据。详见 `SKILL.md` 的 `## Model selection`。
 
 **工作流程**（全局）：和 Jeffrey 对需求 → 拆任务 → 一个一个做任务 → 执行（模型按「模型选择」）→ 用 Sonnet 检查 → 提交审核 → 审核通过后合并 PR；对话里提了反馈就回到执行并重新检查。详见 `SKILL.md` 的 `## Workflow`。
 
