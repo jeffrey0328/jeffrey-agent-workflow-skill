@@ -13,7 +13,7 @@ Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop,
 
 **Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
 
-**Status:** default-required; operating rules below, including model selection. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
+**Status:** default-required; operating rules below, including model selection and pull requests. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
 
 ## Names
 
@@ -69,6 +69,21 @@ Global rule for every project and every agent. Pick the model by kind of work. P
 - Looked up 2026-11-14: Cursor docs list `deepseek-v41-flash-1017` (display name "DeepSeek V4.1 Flash 1017") as the hosted DeepSeek model. DeepSeek names change often, so re-check the model picker (Cursor Settings > Models) or the subagent model list before relying on the ID. The Cloud Agent subagent model list on that date had no DeepSeek entry.
 - If a model in this table is not selectable in the current environment, do not silently swap in another model. Tell Jeffrey which model is missing and wait.
 
+## Pull requests
+
+Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任务台 (project work) or by agreeing with the agent in conversation (everything else). The agent merges the PR itself; do not wait for a separate "merge it" message.
+
+| What the PR is | When to merge | Who merges |
+| --- | --- | --- |
+| Project work tracked on the 任务台 | As soon as the 任务台 task is accepted (`review_state=accepted` / 通过) | The agent, into `main` |
+| Everything else: skill edits, other repositories, workspace or config changes, anything with no 任务台 task | As soon as Jeffrey has checked the change with the agent in conversation and has no objection | The agent, into the repo's default branch |
+
+- Project work: find the PR by task id in its title or body, or by the branch the task used. Squash unless the PR says otherwise. Do this before starting the next task.
+- Non-project work: do not look for a 任务台 task. Agree the intent with Jeffrey first (what changes and why). Once he has looked and is fine with it, merge without asking again.
+- Callback: when a 任务台 webhook reports `task.accepted`, the woken agent merges the PR right away, then follows the project's own dispatch steps. Nobody has to ask. The webhook itself has no project filter (`project_id` null is normal), so first check whether the accepted task belongs to the current project: take `task_id` / `project_id` from the event, `show_task` it, and compare with the project this repository is tracked as. If it is the current project, find and merge its PR. If it is another project, do nothing.
+- Skip the merge only if there is no open PR, it is already merged, or required CI is failing. Say so in one sentence and do not merge around a failing check.
+- After a merge, sync every relevant checkout and confirm local HEAD matches the remote (see the repository's `AGENTS.md`).
+
 ## Not this skill
 
 | Topic | Where it lives |
@@ -85,7 +100,7 @@ Global rule for every project and every agent. Pick the model by kind of work. P
 | --- | --- |
 | `README.md` | English README (GitHub default); top link jumps to Chinese |
 | `README.zh.md` | Chinese README (Jeffrey) |
-| `SKILL.md` | This file — route, model selection, (later) workflow |
+| `SKILL.md` | This file — route, model selection, pull requests, (later) workflow |
 | `references/` | Detailed sections, added as content lands |
 | `scripts/` | Optional helpers, none yet |
 | `local.example.md` | Copy to gitignored `local.md` per machine |

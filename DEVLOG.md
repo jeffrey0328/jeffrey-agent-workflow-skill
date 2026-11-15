@@ -1,5 +1,9 @@
 # DEVLOG
 
+## 2026-11-15
+
+- Added `## Pull requests` to `SKILL.md` as a global rule: project work is merged by the agent as soon as the 任务台 task is accepted; non-project work (skills, other repos, workspace) is merged by the agent once Jeffrey has checked it in conversation. No separate merge instruction needed. Also covers the `task.accepted` webhook: the woken agent merges immediately and first checks that the accepted task belongs to the current project (the webhook has no project filter, so an empty webhook `project_id` is normal) and only then merges. Moved here from AgentWorkbench `AGENTS.md`. Updated both READMEs.
+
 ## 2026-11-14
 
 - Added `## Model selection` to `SKILL.md` as a global rule: Claude Sonnet 5.5 (`claude-sonnet-5-5-high`) for non-execution work (design, planning, architecture, execution-logic design); DeepSeek V4.1 Flash 1017 (`deepseek-v41-flash-1017`) for executing an approved plan. Project `AGENTS.md` and other skills point here instead of carrying model rules. Updated both READMEs.
