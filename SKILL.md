@@ -78,6 +78,8 @@ Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and 
 
 If the project provides a sync script (for example `scripts/sync-conversation-skills.sh`), run it instead of doing this by hand. It must run before the skill is loaded, so the project's `AGENTS.md` is what triggers it; this section is the reason for it.
 
+**Read nothing from a skill until the sync is verified, not merely attempted.** A sync that was skipped or that quietly failed leaves the old text in place, and old text is indistinguishable from current text once loaded. When the project's script prints `GATE PASS` (exit code 0), every checkout and its `~/.cursor/skills/<name>` link match GitHub and the skills are safe to read. When it prints `GATE FAIL`, the message names each stale checkout: fix the cause and rerun rather than reading the skill anyway. Without a script, do the same check by hand (`git rev-parse HEAD` against `origin/<default>`, and confirm the link target) before opening a `SKILL.md`. This is not ceremonial: on 2026-11-15 a snapshot an hour old still carried the previous execution model, so an agent that read the skill before syncing would have applied a rule Jeffrey had already replaced.
+
 ## Model selection
 
 Global rule for every project and every agent. Pick the model by kind of work. Project `AGENTS.md` files and other skills (including `stride-workbench` / `stride-dispatch`) must not carry their own model rules; they point here.
