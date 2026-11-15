@@ -2,6 +2,7 @@
 
 ## 2026-11-15
 
+- `## Workflow`: splitting into tasks needs no confirmation from Jeffrey (the agreed big direction is enough; iterate if wrong). Added the feedback loop (record, execute, re-check, re-submit); 任务台 feedback handling stays in `stride-workbench` § Feedback. Model selection now records that a Cloud subagent cannot be started on `deepseek-v41-flash-1017` (rejected as an invalid subagent model on 2026-11-15). Updated both READMEs.
 - Added `## Workflow` to `SKILL.md`: align requirements with Jeffrey, split into tasks, do tasks one at a time, execute (model per Model selection), check on Sonnet, submit for review, merge the PR once review passes. Added a Sonnet row for the check pass to the Model selection table. Updated both READMEs.
 - Wording fix: `## Updating skills` now points at `## Install paths` for the checkout location (Cloud keeps one real checkout under `/agent/repos`, linked from `~/.cursor/skills`), and the Layout row lists start-of-conversation sync.
 - Added `## Start of conversation` to `SKILL.md` as a global rule: Cloud VMs boot from a stale snapshot (a fresh VM lacked PRs merged the same day, including this skill's newest rules), so on the first turn fast-forward every checkout in use to the GitHub default branch and re-read what changed. Never fast-forward over uncommitted work or from a non-default branch. Install paths now say the Cloud checkout lives at `/agent/repos/jeffrey-agent-workflow-skill` and `~/.cursor/skills/...` links to it. Updated both READMEs.

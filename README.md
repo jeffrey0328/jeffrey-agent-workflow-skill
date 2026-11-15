@@ -8,7 +8,7 @@ Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffr
 
 **Model selection** (global): Claude Sonnet 5.5 (`claude-sonnet-5-5-high`) for non-execution work (design, planning, architecture, execution-logic design); DeepSeek V4.1 Flash 1017 (`deepseek-v41-flash-1017`) for executing an approved plan; Sonnet also runs the post-execution check. See `## Model selection` in `SKILL.md`.
 
-**Workflow** (global): align requirements with Jeffrey → split into tasks → do tasks one at a time → execute (model per **Model selection**) → check on Sonnet → submit for review → merge the PR once review passes. See `## Workflow` in `SKILL.md`.
+**Workflow** (global): align requirements with Jeffrey → split into tasks → do tasks one at a time → execute (model per **Model selection**) → check on Sonnet → submit for review → merge the PR once review passes; feedback in conversation loops back to execute and check. See `## Workflow` in `SKILL.md`.
 
 **Start of conversation** (global): Cloud VMs boot from a snapshot, so on the first turn fast-forward every checkout you will use (skills and the project repo) to the GitHub default branch, then re-read anything that changed. See `## Start of conversation` in `SKILL.md`.
 

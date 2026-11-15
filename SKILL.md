@@ -36,12 +36,14 @@ Not `stride-workbench`. Not `bot-workflow`.
 How a project runs from zero to merged. Follow these stages in order.
 
 1. **Align requirements.** Starting from nothing, the agent works through the requirements with Jeffrey in conversation until they are agreed.
-2. **Split into tasks.** Once the requirements are agreed, the agent splits the work into tasks. For project work the tasks live on the 任务台 (process in `stride-workbench`).
+2. **Split into tasks.** Once the requirements are agreed, the agent splits the work into tasks, from the requirements plus this skill and `stride-workbench`. For project work the tasks live on the 任务台. No confirmation from Jeffrey is needed after the split: agreeing the big direction in step 1 is enough. If a split turns out wrong, iterate; the aim is to keep improving this skill and `stride-workbench` so splitting gets more automatic.
 3. **Do the tasks one at a time.** Take a task, finish it through the stages below, then take the next.
 4. **Execute.** Pick the model by kind of work (see **Model selection**) and do the task.
 5. **Check.** When execution is done, run a check pass on the result. Run it on Sonnet (`claude-sonnet-5-5-high`), not on the model that executed.
 6. **Submit for review.** Only a task whose check passes goes to review. For project work, review is acceptance on the 任务台. For anything else, review is Jeffrey agreeing in conversation.
 7. **Merge.** Once review passes, the agent merges the PR (see **Pull requests**).
+
+If Jeffrey raises a problem in conversation, that is feedback: record it, execute against it, run the check again, then submit again. For project work, recording feedback on the 任务台 is `stride-workbench` § Feedback, not repeated here.
 
 ## Updating skills
 
@@ -89,7 +91,7 @@ Global rule for every project and every agent. Pick the model by kind of work. P
 - Sonnet decides **what** and **how** (the plan). DeepSeek carries the plan out. Once the plan exists and the remaining work is following it, hand the work to DeepSeek.
 - Sonnet effort defaults to `high`; the Sonnet 5.5 family also offers `low`, `medium`, `xhigh`, `max` (`claude-sonnet-5-5-<effort>`). DeepSeek offers None / Low / Medium / High / Max, default High. Do not change effort unless Jeffrey says so.
 - DeepSeek V4.1 Flash 1017 has no image input, so any step that must read screenshots or images stays with Sonnet.
-- Looked up 2026-11-14: Cursor docs list `deepseek-v41-flash-1017` (display name "DeepSeek V4.1 Flash 1017") as the hosted DeepSeek model. DeepSeek names change often, so re-check the model picker (Cursor Settings > Models) or the subagent model list before relying on the ID. The Cloud Agent subagent model list on that date had no DeepSeek entry.
+- Looked up 2026-11-14: Cursor docs list `deepseek-v41-flash-1017` (display name "DeepSeek V4.1 Flash 1017") as the hosted DeepSeek model. DeepSeek names change often, so re-check the model picker (Cursor Settings > Models) or the subagent model list before relying on the ID. The Cloud Agent subagent model list on that date had no DeepSeek entry, and a probe on 2026-11-15 that passed `deepseek-v41-flash-1017` as the subagent `model` was rejected as an invalid subagent model. So on Cloud a subagent cannot be started on DeepSeek today.
 - If a model in this table is not selectable in the current environment, do not silently swap in another model. Tell Jeffrey which model is missing and wait.
 
 ## Pull requests
