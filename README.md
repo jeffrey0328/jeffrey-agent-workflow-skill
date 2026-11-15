@@ -2,11 +2,13 @@
 
 # jeffrey-agent-workflow-skill
 
-Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffrey supplied, including model selection and pull requests; remaining body TBD.
+Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffrey supplied, including start-of-conversation sync, model selection and pull requests; remaining body TBD.
 
 **Default required:** load on the first turn of every conversation; do not wait to be named.
 
 **Model selection** (global): Claude Sonnet 5.5 (`claude-sonnet-5-5-high`) for non-execution work (design, planning, architecture, execution-logic design); DeepSeek V4.1 Flash 1017 (`deepseek-v41-flash-1017`) for executing an approved plan. See `## Model selection` in `SKILL.md`.
+
+**Start of conversation** (global): Cloud VMs boot from a snapshot, so on the first turn fast-forward every checkout you will use (skills and the project repo) to the GitHub default branch, then re-read anything that changed. See `## Start of conversation` in `SKILL.md`.
 
 **Pull requests** (global): project work is merged by the agent as soon as the 任务台 task is accepted; everything else (skills, other repos, workspace) is merged by the agent once Jeffrey has checked it in conversation. No separate "merge it" message needed. The `task.accepted` webhook triggers the merge automatically (after checking the task belongs to the current project). See `## Pull requests` in `SKILL.md`.
 
@@ -30,7 +32,7 @@ Not a 任务台 skill and not `bot-workflow`. Task-board process stays in `strid
 | --- | --- |
 | Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
 
-This is the only copy. It is the git checkout of this repo. Clone it there if missing. Do not keep other copies (project hooks, `/agent/repos`, Codex, Bot).
+One checkout per machine. On Jeffrey's machine it is that path (clone it there if missing). On Cloud the checkout is `/agent/repos/jeffrey-agent-workflow-skill` and that path is a link to it. Do not keep other copies (project hooks, Codex, Bot).
 
 ## Layout
 
