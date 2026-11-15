@@ -2,6 +2,7 @@
 
 ## 2026-11-15
 
+- Model selection: execution now uses Composer 2.5 (`composer-2.5`, not Fast) instead of DeepSeek, because a Cloud subagent cannot be started on DeepSeek. Composer is the cheapest selectable subagent model ($0.5 / $2.5 per million tokens) and counts against the weekly Cursor-model pool; a probe subagent on it started fine. Recorded why DeepSeek is not used and that Composer image input is unverified. Updated both READMEs.
 - `## Workflow`: splitting into tasks needs no confirmation from Jeffrey (the agreed big direction is enough; iterate if wrong). Added the feedback loop (record, execute, re-check, re-submit); 任务台 feedback handling stays in `stride-workbench` § Feedback. Model selection now records that a Cloud subagent cannot be started on `deepseek-v41-flash-1017` (rejected as an invalid subagent model on 2026-11-15). Updated both READMEs.
 - Added `## Workflow` to `SKILL.md`: align requirements with Jeffrey, split into tasks, do tasks one at a time, execute (model per Model selection), check on Sonnet, submit for review, merge the PR once review passes. Added a Sonnet row for the check pass to the Model selection table. Updated both READMEs.
 - Wording fix: `## Updating skills` now points at `## Install paths` for the checkout location (Cloud keeps one real checkout under `/agent/repos`, linked from `~/.cursor/skills`), and the Layout row lists start-of-conversation sync.

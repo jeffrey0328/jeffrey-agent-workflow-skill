@@ -6,7 +6,7 @@ Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffr
 
 **Default required:** load on the first turn of every conversation; do not wait to be named.
 
-**Model selection** (global): Claude Sonnet 5.5 (`claude-sonnet-5-5-high`) for non-execution work (design, planning, architecture, execution-logic design); DeepSeek V4.1 Flash 1017 (`deepseek-v41-flash-1017`) for executing an approved plan; Sonnet also runs the post-execution check. See `## Model selection` in `SKILL.md`.
+**Model selection** (global): Claude Sonnet 5.5 (`claude-sonnet-5-5-high`) for non-execution work (design, planning, architecture, execution-logic design); Composer 2.5 (`composer-2.5`) for executing an approved plan; Sonnet also runs the post-execution check. See `## Model selection` in `SKILL.md`.
 
 **Workflow** (global): align requirements with Jeffrey → split into tasks → do tasks one at a time → execute (model per **Model selection**) → check on Sonnet → submit for review → merge the PR once review passes; feedback in conversation loops back to execute and check. See `## Workflow` in `SKILL.md`.
 

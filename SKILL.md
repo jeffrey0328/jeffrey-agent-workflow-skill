@@ -85,13 +85,14 @@ Global rule for every project and every agent. Pick the model by kind of work. P
 | Kind of work | Model | ID |
 | --- | --- | --- |
 | Non-execution: design (visual, IA, UX, specs), planning and solution-making, architecture, designing the underlying execution logic, design review | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
-| Execution of an approved plan: implement, wire, test, run | DeepSeek V4.1 Flash 1017 | `deepseek-v41-flash-1017` |
+| Execution of an approved plan: implement, wire, test, run | Composer 2.5 (standard, not Fast) | `composer-2.5` |
 | Checking the result after execution (the check pass in **Workflow**) | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
 
-- Sonnet decides **what** and **how** (the plan). DeepSeek carries the plan out. Once the plan exists and the remaining work is following it, hand the work to DeepSeek.
-- Sonnet effort defaults to `high`; the Sonnet 5.5 family also offers `low`, `medium`, `xhigh`, `max` (`claude-sonnet-5-5-<effort>`). DeepSeek offers None / Low / Medium / High / Max, default High. Do not change effort unless Jeffrey says so.
-- DeepSeek V4.1 Flash 1017 has no image input, so any step that must read screenshots or images stays with Sonnet.
-- Looked up 2026-11-14: Cursor docs list `deepseek-v41-flash-1017` (display name "DeepSeek V4.1 Flash 1017") as the hosted DeepSeek model. DeepSeek names change often, so re-check the model picker (Cursor Settings > Models) or the subagent model list before relying on the ID. The Cloud Agent subagent model list on that date had no DeepSeek entry, and a probe on 2026-11-15 that passed `deepseek-v41-flash-1017` as the subagent `model` was rejected as an invalid subagent model. So on Cloud a subagent cannot be started on DeepSeek today.
+- Sonnet decides **what** and **how** (the plan). Composer carries the plan out. Once the plan exists and the remaining work is following it, hand the work to Composer.
+- Sonnet effort defaults to `high`; the Sonnet 5.5 family also offers `low`, `medium`, `xhigh`, `max` (`claude-sonnet-5-5-<effort>`). Do not change effort unless Jeffrey says so. Use `composer-2.5`, not `composer-2.5-fast`: Fast costs about 6x more and execution does not need it.
+- Why Composer for execution: it is the cheapest model a Cloud subagent can be started on ($0.5 input / $2.5 output per million tokens, Cursor docs, 2026-11-15) and it counts against the weekly Cursor-model usage pool instead of prepaid credit. Execution is meant to be pure execution, no deep reasoning. A probe on 2026-11-15 started a subagent on `composer-2.5` successfully.
+- Image input for Composer 2.5 is not verified. Until it is, any step that must read screenshots or images stays with Sonnet.
+- DeepSeek V4.1 Flash 1017 (`deepseek-v41-flash-1017`, $0.3 / $1.2) is cheaper but cannot be used: a probe on 2026-11-15 passing it as the Cloud subagent `model` was rejected as an invalid subagent model, and the subagent model list has no DeepSeek entry. Revisit only if it appears in that list.
 - If a model in this table is not selectable in the current environment, do not silently swap in another model. Tell Jeffrey which model is missing and wait.
 
 ## Pull requests
