@@ -76,7 +76,7 @@ Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and 
 2. Do not fast-forward over uncommitted work or from a non-default branch. Report that in one sentence and continue.
 3. If the sync changed this skill or the project's `AGENTS.md`, re-read it before acting.
 
-If the project provides a sync script (for example `scripts/sync-conversation-skills.sh`), run it instead of doing this by hand. It must run before the skill is loaded, so the project's `AGENTS.md` is what triggers it; this section is the reason for it.
+If the project or environment provides a sync script, run it instead of doing this by hand. It must run before the skill is loaded, so the project's `AGENTS.md` is what triggers it; this section is the reason for it.
 
 Read a skill file only after you have confirmed it is the synced, latest version. Having run the sync is not proof that it worked:
 
