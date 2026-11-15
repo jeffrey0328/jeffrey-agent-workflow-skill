@@ -13,7 +13,7 @@ Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop,
 
 **Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
 
-**Status:** default-required; operating rules below, including model selection and pull requests. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
+**Status:** default-required; operating rules below, including start-of-conversation sync, model selection and pull requests. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
 
 ## Names
 
@@ -53,6 +53,16 @@ Then:
 4. If `~/.cursor/skills/<name>` is a symlink, commit and push the repo it points to.
 
 This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`) and to every other skill.
+
+## Start of conversation
+
+Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and skills on it can be hours behind GitHub (checked 2026-11-14: a fresh VM lacked PRs merged the same day, and this skill's newest rules). On the first turn of every conversation, before relying on any skill or project rule:
+
+1. Bring every checkout you will read or change up to the GitHub default branch (`git fetch`, then fast-forward only). That means this skill, other attached skills, and the project repository.
+2. Do not fast-forward over uncommitted work or from a non-default branch. Report that in one sentence and continue.
+3. If the sync changed this skill or the project's `AGENTS.md`, re-read it before acting.
+
+If the project provides a sync script (for example `scripts/sync-conversation-skills.sh`), run it instead of doing this by hand. It must run before the skill is loaded, so the project's `AGENTS.md` is what triggers it; this section is the reason for it.
 
 ## Model selection
 
@@ -113,7 +123,7 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 
 Repo: `https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`
 
-Only one copy: the git checkout at `~/.cursor/skills/jeffrey-agent-workflow-skill`. If it is missing on a machine, clone the repo there. Do not keep copies elsewhere (no `/agent/repos`, no project `.cursor/skills`, no Codex or Bot paths).
+Only one checkout per machine. On Jeffrey's machine it is `~/.cursor/skills/jeffrey-agent-workflow-skill`; if it is missing, clone the repo there. On Cloud it is `/agent/repos/jeffrey-agent-workflow-skill`, and `~/.cursor/skills/jeffrey-agent-workflow-skill` is a link to it (created by the project's sync script). Edit and push in that one checkout. Do not keep other copies (no project `.cursor/skills`, no Codex or Bot paths).
 
 ## Creating and writing a skill
 

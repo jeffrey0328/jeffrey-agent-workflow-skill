@@ -2,11 +2,13 @@
 
 # 工作流程 skill
 
-Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作规则（含模型选择和 PR 处理），其余正文稍后补。
+Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作规则（含对话开头同步、模型选择和 PR 处理），其余正文稍后补。
 
 **默认必载**：每次对话第一轮必须调用，不等点名。
 
 **模型选择**（全局）：非执行类工作（设计、制定方案、架构、底层执行逻辑设计）用 Claude Sonnet 5.5（`claude-sonnet-5-5-high`）；按方案去执行用 DeepSeek V4.1 Flash 1017（`deepseek-v41-flash-1017`）。详见 `SKILL.md` 的 `## Model selection`。
+
+**对话开头同步**（全局）：云端 VM 从快照启动，仓库和 skill 可能比 GitHub 旧。每条对话第一轮，先把要用到的检出（skill 和项目仓库）快进到 GitHub 默认分支，有变化的重新读一遍。详见 `SKILL.md` 的 `## Start of conversation`。
 
 **PR 处理**（全局）：项目里的东西，任务台验收通过后由 agent 直接合并；其他的（skill、别的仓库、工区等）跟 Jeffrey 在对话里核对过、他没意见，就由 agent 直接合并，不用他再单独说一句「合并」。任务台的 `task.accepted` 回调叫醒 agent 后自动合并（先确认这条任务属于当前项目，是才操作 PR）。详见 `SKILL.md` 的 `## Pull requests`。
 
@@ -30,7 +32,7 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 | --- | --- |
 | Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
 
-只保留这一份，它就是本仓库的 git 检出；缺了就在这里克隆。不要在别处留副本（项目钩子、`/agent/repos`、Codex、Bot 都不要）。
+每台机器只保留一份检出。Jeffrey 的机器上就是这个路径（缺了就在这里克隆）；云端的检出在 `/agent/repos/jeffrey-agent-workflow-skill`，这个路径是指向它的链接。不要留其他副本（项目钩子、Codex、Bot 都不要）。
 
 ## 目录
 
