@@ -78,12 +78,12 @@ Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and 
 
 If the project provides a sync script (for example `scripts/sync-conversation-skills.sh`), run it instead of doing this by hand. It must run before the skill is loaded, so the project's `AGENTS.md` is what triggers it; this section is the reason for it.
 
-Read a skill file only after the sync is verified, not merely attempted:
+Read a skill file only after you have confirmed it is the synced, latest version. Having run the sync is not proof that it worked:
 
-- If the sync script prints an explicit pass or fail signal (for example `GATE PASS` with exit code 0, or `GATE FAIL` with a non-zero exit code that names the stale checkouts), start reading skills only after you have seen the pass signal.
-- On a fail signal, fix the cause and rerun. Do not read the skill anyway, and do not treat the stale text as current rules.
-- With no such script, do the same by hand: compare `git rev-parse HEAD` with `origin/<default>` for each checkout, and confirm that `~/.cursor/skills/<name>` points at that checkout.
-- Real case (2026-11-15): a snapshot only 8 hours old still carried the previous execution model (Composer 2.5, after DeepSeek V4.1 Flash had been chosen). Reading the skill before syncing, or after a sync that silently failed, treats a retired rule as current.
+- For each skill checkout, check that `git rev-parse HEAD` equals `origin/<default>` (after the fetch).
+- Check that `~/.cursor/skills/<name>` really points at that checkout.
+- If either check fails, what you would read is a stale copy. Do not treat it as current rules. Fix the sync first, then read.
+- Real case (2026-11-15): a snapshot about 8 hours old still carried the previous execution model (Composer 2.5) although DeepSeek V4.1 Flash 1017 had already been pushed to `main`. A new conversation read the old text as current.
 
 ## Model selection
 
