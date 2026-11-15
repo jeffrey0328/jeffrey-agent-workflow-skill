@@ -13,7 +13,7 @@ Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop,
 
 **Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
 
-**Status:** default-required; operating rules below, including start-of-conversation sync, model selection and pull requests. Remaining workflow body TBD — do not invent process beyond what Jeffrey supplied.
+**Status:** default-required; operating rules below, including the end-to-end workflow, start-of-conversation sync, model selection and pull requests. The end-to-end workflow is in `## Workflow`. Details beyond what is written are TBD — do not invent process beyond what Jeffrey supplied.
 
 ## Names
 
@@ -30,6 +30,18 @@ Not `stride-workbench`. Not `bot-workflow`.
 **Every skill** records its own spoken names in **its own** `SKILL.md` only: YAML `description` (required for matching) and a `## Names` section. To look up a 叫法, open that skill's `SKILL.md`. Do not copy spoken names into `.mdc` files or into a product `AGENTS.md`. When creating a skill, **ask Jeffrey for 叫法 first** — do not invent them.
 
 **How matching works:** Cursor matches skills from the YAML `description` on each `SKILL.md`. Put every spoken name in that field so a Chinese-only invoke still loads the skill. `.mdc` is not a name catalog.
+
+## Workflow
+
+How a project runs from zero to merged. Follow these stages in order.
+
+1. **Align requirements.** Starting from nothing, the agent works through the requirements with Jeffrey in conversation until they are agreed.
+2. **Split into tasks.** Once the requirements are agreed, the agent splits the work into tasks. For project work the tasks live on the 任务台 (process in `stride-workbench`).
+3. **Do the tasks one at a time.** Take a task, finish it through the stages below, then take the next.
+4. **Execute.** Pick the model by kind of work (see **Model selection**) and do the task.
+5. **Check.** When execution is done, run a check pass on the result. Run it on Sonnet (`claude-sonnet-5-5-high`), not on the model that executed.
+6. **Submit for review.** Only a task whose check passes goes to review. For project work, review is acceptance on the 任务台. For anything else, review is Jeffrey agreeing in conversation.
+7. **Merge.** Once review passes, the agent merges the PR (see **Pull requests**).
 
 ## Updating skills
 
@@ -72,6 +84,7 @@ Global rule for every project and every agent. Pick the model by kind of work. P
 | --- | --- | --- |
 | Non-execution: design (visual, IA, UX, specs), planning and solution-making, architecture, designing the underlying execution logic, design review | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
 | Execution of an approved plan: implement, wire, test, run | DeepSeek V4.1 Flash 1017 | `deepseek-v41-flash-1017` |
+| Checking the result after execution (the check pass in **Workflow**) | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
 
 - Sonnet decides **what** and **how** (the plan). DeepSeek carries the plan out. Once the plan exists and the remaining work is following it, hand the work to DeepSeek.
 - Sonnet effort defaults to `high`; the Sonnet 5.5 family also offers `low`, `medium`, `xhigh`, `max` (`claude-sonnet-5-5-<effort>`). DeepSeek offers None / Low / Medium / High / Max, default High. Do not change effort unless Jeffrey says so.
@@ -110,7 +123,7 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 | --- | --- |
 | `README.md` | English README (GitHub default); top link jumps to Chinese |
 | `README.zh.md` | Chinese README (Jeffrey) |
-| `SKILL.md` | This file — route, start-of-conversation sync, model selection, pull requests, (later) workflow |
+| `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, model selection, pull requests |
 | `references/` | Detailed sections, added as content lands |
 | `scripts/` | Optional helpers, none yet |
 | `local.example.md` | Copy to gitignored `local.md` per machine |

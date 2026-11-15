@@ -2,11 +2,13 @@
 
 # 工作流程 skill
 
-Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作规则（含对话开头同步、模型选择和 PR 处理），其余正文稍后补。
+Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作规则（含整体工作流程、对话开头同步、模型选择和 PR 处理），其余正文稍后补。
 
 **默认必载**：每次对话第一轮必须调用，不等点名。
 
-**模型选择**（全局）：非执行类工作（设计、制定方案、架构、底层执行逻辑设计）用 Claude Sonnet 5.5（`claude-sonnet-5-5-high`）；按方案去执行用 DeepSeek V4.1 Flash 1017（`deepseek-v41-flash-1017`）。详见 `SKILL.md` 的 `## Model selection`。
+**模型选择**（全局）：非执行类工作（设计、制定方案、架构、底层执行逻辑设计）用 Claude Sonnet 5.5（`claude-sonnet-5-5-high`）；按方案去执行用 DeepSeek V4.1 Flash 1017（`deepseek-v41-flash-1017`）；执行完的检查环节也用 Sonnet。详见 `SKILL.md` 的 `## Model selection`。
+
+**工作流程**（全局）：和 Jeffrey 对需求 → 拆任务 → 一个一个做任务 → 执行（模型按「模型选择」）→ 用 Sonnet 检查 → 提交审核 → 审核通过后合并 PR。详见 `SKILL.md` 的 `## Workflow`。
 
 **对话开头同步**（全局）：云端 VM 从快照启动，仓库和 skill 可能比 GitHub 旧。每条对话第一轮，先把要用到的检出（skill 和项目仓库）快进到 GitHub 默认分支，有变化的重新读一遍。详见 `SKILL.md` 的 `## Start of conversation`。
 
@@ -38,7 +40,7 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 - `README.md` — English（GitHub 默认）
 - `README.zh.md` — 中文（本文件）
-- `SKILL.md` — 入口（操作规则、模型选择和 PR 处理已写入，其余待补）
+- `SKILL.md` — 入口（操作规则、工作流程、模型选择和 PR 处理已写入，其余待补）
 - `references/` — 分节正文（待补）
 - `scripts/` — 可选脚本（暂无）
 - `local.example.md` → 各机器上的 `local.md`
