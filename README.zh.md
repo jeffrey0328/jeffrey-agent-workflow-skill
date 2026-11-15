@@ -8,7 +8,7 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 **模型选择**（全局）：非执行类工作（设计、制定方案、架构、底层执行逻辑设计）用 Claude Sonnet 5.5（`claude-sonnet-5-5-high`）；按方案去执行用 DeepSeek V4.1 Flash 1017（`deepseek-v41-flash-1017`）。详见 `SKILL.md` 的 `## Model selection`。
 
-**PR 处理**（全局）：项目里的东西，任务台验收通过后由 agent 直接合并；其他的（skill、别的仓库、工区等）跟 Jeffrey 在对话里核对过、他没意见，就由 agent 直接合并，不用他再单独说一句「合并」。详见 `SKILL.md` 的 `## Pull requests`。
+**PR 处理**（全局）：项目里的东西，任务台验收通过后由 agent 直接合并；其他的（skill、别的仓库、工区等）跟 Jeffrey 在对话里核对过、他没意见，就由 agent 直接合并，不用他再单独说一句「合并」。任务台的 `task.accepted` 回调叫醒 agent 后自动合并（先确认事件属于哪个项目）。详见 `SKILL.md` 的 `## Pull requests`。
 
 **每次更新 skill 都必须推到 GitHub**：先查原文，已有内容就改原文、不要往文末堆；改完必须立刻推送，不能只留在本地。Skill 要有 GitHub 仓。这条在任何环境都一样：没有仓就先去建，能建就必须建并推送；只有真的建不了，才提醒 Jeffrey 去建（告诉他仓库名／地址），不能当已经上了 GitHub。
 

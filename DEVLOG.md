@@ -2,7 +2,7 @@
 
 ## 2026-11-15
 
-- Added `## Pull requests` to `SKILL.md` as a global rule: project work is merged by the agent as soon as the 任务台 task is accepted; non-project work (skills, other repos, workspace) is merged by the agent once Jeffrey has checked it in conversation. No separate merge instruction needed. Updated both READMEs.
+- Added `## Pull requests` to `SKILL.md` as a global rule: project work is merged by the agent as soon as the 任务台 task is accepted; non-project work (skills, other repos, workspace) is merged by the agent once Jeffrey has checked it in conversation. No separate merge instruction needed. Also covers the `task.accepted` webhook: the woken agent merges immediately and checks the event's `project_id` first, because the webhook is not project-scoped. Moved here from AgentWorkbench `AGENTS.md`. Updated both READMEs.
 
 ## 2026-11-14
 
