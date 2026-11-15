@@ -47,7 +47,7 @@ Not `stride-workbench`. Not `bot-workflow`.
 
 Then:
 
-1. Edit the **canonical git repo** of that skill: the GitHub checkout under `~/.cursor/skills/<name>`. Do not keep other copies (no project hook copies, no Codex or Bot copies).
+1. Edit the **canonical git repo** of that skill: the one GitHub checkout (see **Install paths**; `~/.cursor/skills/<name>` is that checkout, or a link to it on Cloud). Do not keep other copies (no project hook copies, no Codex or Bot copies).
 2. Check README as above, then commit the change in that skill repo.
 3. `git push` to GitHub before the turn ends. Local-only or symlink-only updates are not done.
 4. If `~/.cursor/skills/<name>` is a symlink, commit and push the repo it points to.
@@ -110,7 +110,7 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 | --- | --- |
 | `README.md` | English README (GitHub default); top link jumps to Chinese |
 | `README.zh.md` | Chinese README (Jeffrey) |
-| `SKILL.md` | This file — route, model selection, pull requests, (later) workflow |
+| `SKILL.md` | This file — route, start-of-conversation sync, model selection, pull requests, (later) workflow |
 | `references/` | Detailed sections, added as content lands |
 | `scripts/` | Optional helpers, none yet |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
