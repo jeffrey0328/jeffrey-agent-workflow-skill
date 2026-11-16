@@ -18,6 +18,8 @@ Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffr
 
 **Asking Jeffrey** (global): a question with a yes/no answer or a few likely answers goes on the question card with preset options; open-ended questions stay as plain conversation. See `## Asking Jeffrey` in `SKILL.md`.
 
+**Unrelated input** (global): one conversation does one thing, or a few related things. When a new message is clearly unrelated to what this conversation has done, the agent does not do it: it says why and pre-fills Jeffrey's message into a new chat through the deeplink, and Jeffrey sends it. When unsure it asks on the card (new chat or continue here); when related it carries on. The first message of a conversation never counts as unrelated. See `## Unrelated input` in `SKILL.md`.
+
 **After every skill update, the agent asks Jeffrey** (as a card) whether to push; it commits and pushes to GitHub only after he agrees (creating a missing repo is asked first too). A push command he types himself (`/push-git`, `/cursor-config-push`) already counts as agreement. Read the current text first; if the topic exists, edit it in place (do not append).
 
 **Skill shape, README and companion files, 叫法 and file language** are decided by `/jeffrey-skills-check-skill` (`skill-authoring.md`), not here.

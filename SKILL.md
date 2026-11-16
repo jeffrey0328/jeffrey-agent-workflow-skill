@@ -34,6 +34,14 @@ If Jeffrey raises a problem in conversation, that is feedback: record it, execut
 
 Global rule. When a question has a yes/no answer or a small set of likely answers, ask it with the question card (`AskQuestion`, where the agent has it) and preset those options. Jeffrey can still type his own answer on the card. Open-ended questions (for example asking for a name) stay as plain conversation.
 
+## Unrelated input
+
+Global rule. One conversation does one thing, or a few related things. Compare every new message from Jeffrey with what this conversation has already done. The first message of a conversation is never unrelated.
+
+- **Clearly unrelated** (different project, topic, and files; nothing carries over): do not start the work. Say in one sentence that it is unrelated, then run `scripts/open-new-chat.ps1 -Prompt "<his message, plus any path he gave>"` so it is pre-filled in a new chat. Tell him to open a new chat and send it: the link only pre-fills, it never sends. Small tasks follow the same rule.
+- **Unsure** (some overlap, or you cannot tell): ask on the question card (see **Asking Jeffrey**) with two options, new chat or continue here. Follow his answer.
+- **Related** (same project, files, or goal; or a quick follow-up on what was just done): carry on here.
+
 ## Updating skills
 
 **After every skill update, ask Jeffrey** (as a yes/no card, see **Asking Jeffrey**). Tell him what changed and ask whether to push. Commit and push to GitHub only after he agrees; the same goes for creating a missing repo (give the intended repo name/URL and ask first). Running a push command Jeffrey typed himself (`/push-git`, `/cursor-config-push`, and the like) already counts as his agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
