@@ -191,7 +191,7 @@ Body: concise, actionable bullets and short good/bad examples.
 - Body stay focused (soft cap **&lt; 50 lines** excluding frontmatter); prefer AGENTS §1.1.1 so most short rules never become `.mdc`.
 - **One concern per file**; split when growing.
 - **Actionable** imperatives: Must / Must not / When / Then.
-- **Positive / negative pairing (required):** prefer affirmative Must. A Must not / Do not / Never / 禁止 may appear **only if** a positive Must in the same rule (or clearly cited) **contains or overlaps** that prohibition. Orphan negatives → rewrite as Must only. Same rule for Skills: **`jeffrey-skills-check-skill/references/skill-authoring.md`** § Positive / negative norms.
+- **Positive / negative pairing (required):** prefer affirmative Must. Write a Must not / Do not / Never / 禁止 **only when** the positive's range is too broad and part of it must be excluded; a positive Must in the same rule (or clearly cited) must **contain or overlap** that prohibition. Orphan negatives → rewrite as Must only. Same rule for Skills: **`jeffrey-skills-check-skill/references/skill-authoring.md`** § Positive / negative norms.
 - **Concrete** good/bad snippets where helpful; no vague aspirations.
 - **No narration** that restates what code already says.
 - **English or Chinese**: match the project's human docs unless the user requests otherwise; keep `description` discoverable.

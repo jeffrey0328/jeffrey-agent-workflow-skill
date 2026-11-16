@@ -7,6 +7,7 @@
 - `SKILL.md` gained `## Global commands`: `/skill-review` (Skills 总览 / 体检) and `/tokenreview` (token usage) are global commands, not part of any skill.
 - Fixed the `## Not this skill` table: the row that sent "Skills + Git CLI auth" to `jeffrey-workflow-skill` described content that skill did not hold; it now points skill shape and `/skill-review` preflight to `jeffrey-skills-check-skill`.
 - Updated frontmatter `description` with the new triggers, and both READMEs.
+- `references/project-rules.md` positive/negative norm: reworded in place to state the criterion Jeffrey meant. Prefer the affirmative; write a negative only when the positive's range is too broad and part of it must be excluded. The pairing requirement is unchanged. The canonical text is `jeffrey-skills-check-skill/references/skill-authoring.md` § Positive / negative norms, updated the same way.
 
 ## 2026-11-15
 
