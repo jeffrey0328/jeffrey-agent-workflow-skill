@@ -2,6 +2,14 @@
 
 ## 2026-11-16
 
+- `## Updating skills` now says a push command Jeffrey types himself (`/push-git`, `/cursor-config-push`, and the like) counts as agreement to push, so the agent does not ask again (Jeffrey). Both READMEs updated.
+
+- `watch-new-chat.ps1` now waits only for `turn_ended` (Jeffrey): no idle notices and no stall timeout, because the transcript stays quiet for many minutes while the chat works or waits for an approval click. `delegate-new-chat.md` step 5 says the same, and the Worker rules (inline, no agent file) replaced the removed `task-executor` agent file. The reference file was rewritten after a helper script blanked it (it was untracked).
+
+- Removed `## Model selection` from `SKILL.md` and both READMEs (Jeffrey): subagents cannot switch model here, so the per-kind model table is gone. Workflow steps 4 and 5 no longer name a model. Reworded the new-chat flow as **pure execution** only (step 4 of **Workflow** points to it); `delegate-new-chat.md` no longer depends on the removed section. The `Real case` line under **Start of conversation** no longer names models.
+
+- Added `references/delegate-new-chat.md` plus `scripts/open-new-chat.ps1` and `scripts/watch-new-chat.ps1` (Jeffrey): when a model cannot be started as a subagent, hand the work to a new chat. Write a Handoff plan file, pre-fill the prompt with the deeplink, Jeffrey picks the model and sends, the agent watches the transcript and verifies the result itself. `## Model selection` last bullet and the Rules/Skills/repos route table point to it; Layout and both READMEs updated. First run (Stride commands move) showed the transcript is written in batches: the watcher now ends on the `turn_ended` line (`TURN_ENDED <status>`) instead of guessing from a quiet period. Added ## When to delegate (Jeffrey): hand work to a new chat only when the Handoff costs clearly less than doing it; if writing it is about as much work as the task, do the task yourself. Also: wait 10 to 20 seconds and check the watcher before concluding the deeplink did nothing.
+
 - Added `## Asking Jeffrey` to `SKILL.md` as a global rule (Jeffrey): a question with a yes/no answer or a few likely answers is asked on the question card (`AskQuestion`) with preset options; open-ended questions stay as plain conversation. `## Updating skills` now asks its push question that way. Updated both READMEs.
 
 - `## Updating skills`: replaced "push the same turn" with "ask Jeffrey after every skill update; commit and push only after he agrees". Creating a missing repo is asked first too. Dropped the "check README" paragraph and the create-repo-if-possible steps; edit-in-place and the canonical-checkout rules stay. `AGENTS.md` and both READMEs updated to match.

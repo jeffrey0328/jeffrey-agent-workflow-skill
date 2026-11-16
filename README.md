@@ -2,13 +2,14 @@
 
 # jeffrey-agent-workflow-skill
 
-Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffrey supplied, including the end-to-end workflow, start-of-conversation sync, model selection, pull requests, and Rule vs Skill triage with project rules and repo exploration; remaining body TBD.
+Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffrey supplied, including the end-to-end workflow, start-of-conversation sync, pull requests, and Rule vs Skill triage with project rules and repo exploration; remaining body TBD.
 
 **Default required:** load on the first turn of every conversation; do not wait to be named.
 
-**Model selection** (global): Claude Sonnet 5.5 (`claude-sonnet-5-5-high`) for non-execution work (design, planning, architecture, execution-logic design); DeepSeek V4.1 Flash 1017 (`deepseek-v41-flash-1017-high`) for executing an approved plan; Sonnet also runs the post-execution check and writes every skill modification (even when the current conversation runs on another model, it dispatches a Sonnet subagent), because a skill binds every agent and is not pure execution. DeepSeek is the cheapest selectable subagent model, and Jeffrey chose it for execution on 2026-11-15, replacing Composer 2.5. A subagent's own claim about its model is not evidence, and neither is the sandbox metadata API (it reports the parent's model, not the subagent's); verify by bc id in the Cursor background run list. See `## Model selection` in `SKILL.md`.
+**Workflow** (global): align requirements with Jeffrey → split into tasks → do tasks one at a time → execute → check → submit for review → merge the PR once review passes; feedback in conversation loops back to execute and check. See `## Workflow` in `SKILL.md`.
 
-**Workflow** (global): align requirements with Jeffrey → split into tasks → do tasks one at a time → execute (model per **Model selection**) → check on Sonnet → submit for review → merge the PR once review passes; feedback in conversation loops back to execute and check. See `## Workflow` in `SKILL.md`.
+**Pure execution** (global): a subagent cannot switch model here, so pure execution (plan decided, only carrying it out left) can go to a new chat that Jeffrey starts on the model he picks. The agent writes a Handoff plan file, pre-fills the prompt with the deeplink, Jeffrey picks the model and sends, the agent watches the transcript until the turn ends and verifies the result itself. Only worth it when writing the Handoff costs clearly less than doing the work; otherwise the agent does it itself. See 
+eferences/delegate-new-chat.md.
 
 **Start of conversation** (global): Cloud VMs boot from a snapshot, so on the first turn fast-forward every checkout you will use (skills and the project repo) to the GitHub default branch, then re-read anything that changed. Read a skill only after the sync is verified as successful, not merely run. See `## Start of conversation` in `SKILL.md`.
 
@@ -18,7 +19,7 @@ Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffr
 
 **Asking Jeffrey** (global): a question with a yes/no answer or a few likely answers goes on the question card with preset options; open-ended questions stay as plain conversation. See `## Asking Jeffrey` in `SKILL.md`.
 
-**After every skill update, the agent asks Jeffrey** (as a card) whether to push; it commits and pushes to GitHub only after he agrees (creating a missing repo is asked first too). Read the current text first; if the topic exists, edit it in place (do not append).
+**After every skill update, the agent asks Jeffrey** (as a card) whether to push; it commits and pushes to GitHub only after he agrees (creating a missing repo is asked first too). A push command he types himself (`/push-git`, `/cursor-config-push`) already counts as agreement. Read the current text first; if the topic exists, edit it in place (do not append).
 
 **Skill shape, README and companion files, 叫法 and file language** are decided by `/jeffrey-skills-check-skill` (`skill-authoring.md`), not here.
 
@@ -40,8 +41,8 @@ One checkout per machine. On Jeffrey's machine it is that path (clone it there i
 
 - `README.md` — English (this file; GitHub default)
 - `README.zh.md` — 中文
-- `SKILL.md` — entry (operating rules, workflow, model selection, pull requests and Rule vs Skill triage in; rest TBD)
-- `references/` — `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`
+- `SKILL.md` — entry (operating rules, workflow, pull requests and Rule vs Skill triage in; rest TBD)
+- `references/` — `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`
 - `examples/` — `claude-md-adapter.md`, `project-rule-bootstrap.mdc`
-- `scripts/` — optional helpers (none yet)
+- `scripts/` — `open-new-chat.ps1` (deeplink pre-fill), `watch-new-chat.ps1` (watch the new chat)
 - `local.example.md` → per-machine `local.md`

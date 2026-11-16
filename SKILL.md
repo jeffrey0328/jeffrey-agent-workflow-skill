@@ -14,7 +14,7 @@ Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop,
 
 **Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
 
-**Status:** default-required; operating rules below, including the end-to-end workflow, start-of-conversation sync, model selection, pull requests, and Rule vs Skill triage with project rules and repo exploration. The end-to-end workflow is in `## Workflow`. Details beyond what is written are TBD — do not invent process beyond what Jeffrey supplied.
+**Status:** default-required; operating rules below, including the end-to-end workflow, start-of-conversation sync, pull requests, and Rule vs Skill triage with project rules and repo exploration. The end-to-end workflow is in `## Workflow`. Details beyond what is written are TBD — do not invent process beyond what Jeffrey supplied.
 
 ## Workflow
 
@@ -23,8 +23,8 @@ How a project runs from zero to merged. Follow these stages in order.
 1. **Align requirements.** Starting from nothing, the agent works through the requirements with Jeffrey in conversation until they are agreed.
 2. **Split into tasks.** Once the requirements are agreed, the agent splits the work into tasks, from the requirements plus this skill and `stride-workbench`. For project work the tasks live on the 任务台. No confirmation from Jeffrey is needed after the split: agreeing the big direction in step 1 is enough. If a split turns out wrong, iterate; the aim is to keep improving this skill and `stride-workbench` so splitting gets more automatic.
 3. **Do the tasks one at a time.** Take a task, finish it through the stages below, then take the next.
-4. **Execute.** Pick the model by kind of work (see **Model selection**) and do the task.
-5. **Check.** When execution is done, run a check pass on the result. Run it on Sonnet (`claude-sonnet-5-5-high`), not on the model that executed.
+4. **Execute.** Do the task. Pure execution (the plan is decided, only carrying it out is left) can go to a new chat that Jeffrey starts on the model he picks, but only when writing the Handoff costs clearly less than doing it yourself: `references/delegate-new-chat.md`.
+5. **Check.** When execution is done, run a check pass on the result.
 6. **Submit for review.** Only a task whose check passes goes to review. For project work, review is acceptance on the 任务台. For anything else, review is Jeffrey agreeing in conversation.
 7. **Merge.** Once review passes, the agent merges the PR (see **Pull requests**).
 
@@ -36,7 +36,7 @@ Global rule. When a question has a yes/no answer or a small set of likely answer
 
 ## Updating skills
 
-**After every skill update, ask Jeffrey** (as a yes/no card, see **Asking Jeffrey**). Tell him what changed and ask whether to push. Commit and push to GitHub only after he agrees; the same goes for creating a missing repo (give the intended repo name/URL and ask first). Applies on every machine and every agent (Cloud, desktop, and others).
+**After every skill update, ask Jeffrey** (as a yes/no card, see **Asking Jeffrey**). Tell him what changed and ask whether to push. Commit and push to GitHub only after he agrees; the same goes for creating a missing repo (give the intended repo name/URL and ask first). Running a push command Jeffrey typed himself (`/push-git`, `/cursor-config-push`, and the like) already counts as his agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
 
 **Edit the original, do not append.** Before changing a skill, read the current `SKILL.md` (and related files). If the topic already exists, update or iterate that passage **in place**. Do not add a new block at the end. Append only when that topic does not exist yet.
 
@@ -64,28 +64,7 @@ Read a skill file only after you have confirmed it is the synced, latest version
 - For each skill checkout, check that `git rev-parse HEAD` equals `origin/<default>` (after the fetch).
 - Check that `~/.cursor/skills/<name>` really points at that checkout.
 - If either check fails, what you would read is a stale copy. Do not treat it as current rules. Fix the sync first, then read.
-- Real case (2026-11-15): a snapshot about 8 hours old still carried the previous execution model (Composer 2.5) although DeepSeek V4.1 Flash 1017 had already been pushed to `main`. A new conversation read the old text as current.
-
-## Model selection
-
-Global rule for every project and every agent. Pick the model by kind of work. Project `AGENTS.md` files and other skills (including `stride-workbench` / `stride-dispatch`) must not carry their own model rules; they point here.
-
-| Kind of work | Model | ID |
-| --- | --- | --- |
-| Non-execution: design (visual, IA, UX, specs), planning and solution-making, architecture, designing the underlying execution logic, design review | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
-| Modifying a skill (`SKILL.md`, `references/`, the skill's `README.md`, `AGENTS.md`, `DEVLOG.md`) | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
-| Execution of an approved plan: implement, wire, test, run | DeepSeek V4.1 Flash 1017 | `deepseek-v41-flash-1017-high` |
-| Checking the result after execution (the check pass in **Workflow**) | Claude Sonnet 5.5 | `claude-sonnet-5-5-high` |
-
-- Sonnet decides **what** and **how** (the plan). DeepSeek carries the plan out. Once the plan exists and the remaining work is following it, hand the work to DeepSeek.
-- Skill edits are Sonnet work even when the change itself is mechanical: a skill is the rulebook every agent on every machine and model follows, so a wrong edit spreads far beyond one codebase and is not "pure execution" to hand to the execution model. If the conversation that starts the edit runs on another model (for example Composer 2.5), it still dispatches a Sonnet subagent to write the change and does not edit the skill itself.
-- Sonnet effort defaults to `high`; the Sonnet 5.5 family also offers `low`, `medium`, `xhigh`, `max` (`claude-sonnet-5-5-<effort>`). Do not change effort unless Jeffrey says so.
-- Why DeepSeek for execution: DeepSeek V4.1 Flash 1017 is the cheapest selectable subagent model ($0.3 input / $1.2 output per million tokens, against $0.5 / $2.5 for Composer 2.5). Execution is meant to be pure execution, no deep reasoning. Jeffrey decided on 2026-11-15 to run execution on it, replacing his earlier PR #7 choice of Composer 2.5.
-- DeepSeek effort is `none`, `low`, `medium`, `high`, or `max` (`deepseek-v41-flash-1017-<effort>`). The table uses `high`, the same default as Sonnet, so one convention covers both; lowering execution effort was not requested, so do not do it unless Jeffrey says so.
-- DeepSeek V4.1 Flash 1017 is selectable as a subagent model (probes on 2026-11-15 started `deepseek-v41-flash-1017-high` and the suffix-less `deepseek-v41-flash-1017`; both answered and ran a Shell tool call, and the subagent model list carries `deepseek-v41-flash-1017-<effort>`).
-- Image input for DeepSeek V4.1 Flash 1017 is not verified. Until it is, any step that must read screenshots or images stays with Sonnet.
-- A subagent's own report of which model it runs is not evidence. On 2026-11-15 a subagent started as `claude-sonnet-5-5-high` described itself as low effort, and reasoning-effort level cannot be read back from the run transcript. Judge selectability from whether the `model` slug is accepted, never from the subagent's self-description. The obvious next step, querying the sandbox's Cursor metadata API, is a trap: a Cloud subagent shares one sandbox (one pod, one `/run/cursor/api.sock`, i.e. `$CURSOR_AGENT_SOCKET`) with its parent, so that socket describes the parent agent and the parent's current turn. Measured on 2026-11-15 inside a subagent started as `claude-sonnet-5-5-high`: `GET /v1/meta-data/turn/model` returned the parent's model (`deepseek-v41-flash-1017`) and `GET /v1/meta-data/agent/id` returned the parent's bc id, while `$CURSOR_CONVERSATION_ID` returned the subagent's own bc id. Those two values disagree, which makes the socket answer easy to mistake for the subagent's own. Never use anything inside the sandbox to verify a subagent's model; check the run by its bc id in the Cursor background agent run list instead.
-- If a model in this table is not selectable in the current environment, do not silently swap in another model. Tell Jeffrey which model is missing and wait.
+- Real case (2026-11-15): a snapshot about 8 hours old still carried the previous rule text although the new rule had already been pushed to `main`. A new conversation read the old text as current.
 
 ## Pull requests
 
@@ -113,6 +92,7 @@ Read **one** reference per task (Grep `^## ` and read only the needed section); 
 | Rule vs Skill, 创建规则, `.mdc` | `references/rule-vs-skill.md` |
 | Project rules, AGENTS.md, CLAUDE.md, the project rules directory | `references/project-rules.md` |
 | Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
+| Hand pure execution to a new chat (deeplink, watch it) | `references/delegate-new-chat.md` |
 | Create or edit a Skill (shape, README, Review companions) | `/jeffrey-skills-check-skill` |
 
 Routine UE C++ gameplay goes to `jeffrey-ue-dev-skill`, not here.
@@ -132,10 +112,10 @@ These are global commands, not part of any skill. Run them directly.
 | --- | --- |
 | `README.md` | English README (GitHub default); top link jumps to Chinese |
 | `README.zh.md` | Chinese README (Jeffrey) |
-| `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, model selection, pull requests, Rule vs Skill triage |
-| `references/` | `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md` |
+| `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, pull requests, Rule vs Skill triage |
+| `references/` | `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md` |
 | `examples/` | `claude-md-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
-| `scripts/` | Optional helpers, none yet |
+| `scripts/` | `open-new-chat.ps1`, `watch-new-chat.ps1` (used by `delegate-new-chat.md`) |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
 
 ## Install paths

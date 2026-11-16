@@ -2,13 +2,13 @@
 
 # 工作流程 skill
 
-Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作规则（含整体工作流程、对话开头同步、模型选择、PR 处理，以及「先分类再创建」、项目规则和大仓库探索），其余正文稍后补。
+Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作规则（含整体工作流程、对话开头同步、PR 处理，以及「先分类再创建」、项目规则和大仓库探索），其余正文稍后补。
 
 **默认必载**：每次对话第一轮必须调用，不等点名。
 
-**模型选择**（全局）：非执行类工作（设计、制定方案、架构、底层执行逻辑设计）用 Claude Sonnet 5.5（`claude-sonnet-5-5-high`）；按方案去执行用 DeepSeek V4.1 Flash 1017（`deepseek-v41-flash-1017-high`）；执行完的检查环节也用 Sonnet；修改 skill 同样由 Sonnet 来写（即使当前对话跑在别的模型上，也要派 Sonnet 子代理去改），因为 skill 约束所有 agent，不属于纯执行。DeepSeek 是当前可选子代理模型里最便宜的，Jeffrey 在 2026-11-15 决定执行改用它，取代 Composer 2.5。子代理自报的模型不算证据，沙箱内的元数据接口也不算（读到的是父级的模型，不是子代理自己的），要到 Cursor 后台的运行列表按 bc id 核对。详见 `SKILL.md` 的 `## Model selection`。
+**工作流程**（全局）：和 Jeffrey 对需求 → 拆任务 → 一个一个做任务 → 执行 → 检查 → 提交审核 → 审核通过后合并 PR；对话里提了反馈就回到执行并重新检查。详见 `SKILL.md` 的 `## Workflow`。
 
-**工作流程**（全局）：和 Jeffrey 对需求 → 拆任务 → 一个一个做任务 → 执行（模型按「模型选择」）→ 用 Sonnet 检查 → 提交审核 → 审核通过后合并 PR；对话里提了反馈就回到执行并重新检查。详见 `SKILL.md` 的 `## Workflow`。
+**纯执行**（全局）：这里子代理没法切模型，所以纯执行（方案已定、只剩照着做）可以交给 Jeffrey 手选模型开的新对话：agent 写好交接文件，用深链接把提示词填进去，Jeffrey 选模型并发送，agent 监测对话记录直到这一轮结束，再自己验收。只有写交接文件明显比自己做省事才这么派；写交接的工作量接近或大于自己做，就直接自己做。见 `references/delegate-new-chat.md`。
 
 **对话开头同步**（全局）：云端 VM 从快照启动，仓库和 skill 可能比 GitHub 旧。每条对话第一轮，先把要用到的检出（skill 和项目仓库）快进到 GitHub 默认分支，有变化的重新读一遍。要确认同步成功（不是只跑过）之后再读 skill。详见 `SKILL.md` 的 `## Start of conversation`。
 
@@ -18,7 +18,7 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 **向 Jeffrey 提问**（全局）：答案是「是／不是」或只有几种可能的问题，用提问卡片并预设选项；开放式的问题（比如问名字）仍用普通对话。详见 `SKILL.md` 的 `## Asking Jeffrey`。
 
-**每次更新 skill 之后都要先问 Jeffrey**（用卡片）：改了什么，要不要推送；他同意了才提交并推送到 GitHub（没有仓库要新建，也先问）。先查原文，已有内容就改原文，不要往文末堆。
+**每次更新 skill 之后都要先问 Jeffrey**（用卡片）：改了什么，要不要推送；他同意了才提交并推送到 GitHub（没有仓库要新建，也先问）。他自己敲的推送命令（如 `/push-git`、`/cursor-config-push`）本身就算同意，不再重复问。先查原文，已有内容就改原文，不要往文末堆。
 
 **Skill 的结构、README 和配套文件、叫法、文件用什么语言**，都归 `/jeffrey-skills-check-skill`（`skill-authoring.md`）管，不在这里。
 
@@ -40,8 +40,8 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 - `README.md` — English（GitHub 默认）
 - `README.zh.md` — 中文（本文件）
-- `SKILL.md` — 入口（操作规则、工作流程、模型选择、PR 处理和「先分类再创建」已写入，其余待补）
-- `references/` — `rule-vs-skill.md`、`project-rules.md`、`repo-exploration.md`
+- `SKILL.md` — 入口（操作规则、工作流程、PR 处理和「先分类再创建」已写入，其余待补）
+- `references/` — `rule-vs-skill.md`、`project-rules.md`、`repo-exploration.md`、`delegate-new-chat.md`
 - `examples/` — `claude-md-adapter.md`、`project-rule-bootstrap.mdc`
-- `scripts/` — 可选脚本（暂无）
+- `scripts/` — `open-new-chat.ps1`（深链接填提示词）、`watch-new-chat.ps1`（监测新对话）
 - `local.example.md` → 各机器上的 `local.md`
