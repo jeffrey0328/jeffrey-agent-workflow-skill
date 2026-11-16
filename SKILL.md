@@ -4,13 +4,13 @@ description: >-
   ALWAYS load at the start of every conversation. Do not wait to be asked.
   工作流程 skill / 工作流 skill / workflow skill / jeffrey-agent-workflow-skill is Jeffrey's
   shared operating workflow. Required default. Also routes Rule vs Skill
-  triage, project rules (AGENTS.md, CLAUDE.md, .mdc) and large-repo
+  triage, project rules (AGENTS.md, agent-specific adapter files, .mdc) and large-repo
   exploration. Not stride-workbench, not bot-workflow.
 ---
 
 # Agent workflow
 
-Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop, and others). Canonical home for how an agent should run work once a task is claimed.
+Shared **operating workflow** skill for Jeffrey's agents (cloud, desktop, and others). Canonical home for how an agent should run work once a task is claimed.
 
 **Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
 
@@ -38,12 +38,12 @@ Global rule. When a question has a yes/no answer or a small set of likely answer
 
 **After every skill update, ask Jeffrey** (as a yes/no card, see **Asking Jeffrey**). Tell him what changed and ask whether to push. Commit and push to GitHub only after he agrees; the same goes for creating a missing repo (give the intended repo name/URL and ask first). Running a push command Jeffrey typed himself (`/push-git`, `/cursor-config-push`, and the like) already counts as his agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
 
-**Edit the original, do not append.** Before changing a skill, read the current `SKILL.md` (and related files). If the topic already exists, update or iterate that passage **in place**. Do not add a new block at the end. Append only when that topic does not exist yet.
+**Edit the original, do not append.** Global rule for any content update (a skill, a rule, `AGENTS.md`, a doc, config, or anything else). Before changing it, read the current original (for a skill: `SKILL.md` and related files). If the topic already exists, update or iterate that passage **in place**. If it does not exist yet, add it at the **fitting place** (the section where that kind of content belongs), not by default at the end of the file.
 
 Where to edit:
 
-1. Edit the **canonical git repo** of that skill: the one GitHub checkout (see **Install paths**; `~/.cursor/skills/<name>` is that checkout, or a link to it on Cloud). Keep a single copy (no project hook copies, no Codex or Bot copies).
-2. If `~/.cursor/skills/<name>` is a symlink, the repo it points to is the one to commit and push.
+1. Edit the **canonical git repo** of that skill: the one GitHub checkout (see **Install paths**; `<skills path>/<name>` is that checkout, or a link to it on Cloud). Keep a single copy (no project hook copies, no copies under other agent apps).
+2. If `<skills path>/<name>` is a symlink, the repo it points to is the one to commit and push.
 
 Skill shape, README and companion files, 叫法 and file language are decided by `/jeffrey-skills-check-skill`; read its `skill-authoring.md` when editing any skill.
 
@@ -62,7 +62,7 @@ If the project or environment provides a sync script, run it instead of doing th
 Read a skill file only after you have confirmed it is the synced, latest version. Having run the sync is not proof that it worked:
 
 - For each skill checkout, check that `git rev-parse HEAD` equals `origin/<default>` (after the fetch).
-- Check that `~/.cursor/skills/<name>` really points at that checkout.
+- Check that `<skills path>/<name>` really points at that checkout.
 - If either check fails, what you would read is a stale copy. Do not treat it as current rules. Fix the sync first, then read.
 - Real case (2026-11-15): a snapshot about 8 hours old still carried the previous rule text although the new rule had already been pushed to `main`. A new conversation read the old text as current.
 
@@ -90,7 +90,7 @@ Read **one** reference per task (Grep `^## ` and read only the needed section); 
 | User intent | Read first |
 | --- | --- |
 | Rule vs Skill, 创建规则, `.mdc` | `references/rule-vs-skill.md` |
-| Project rules, AGENTS.md, CLAUDE.md, the project rules directory | `references/project-rules.md` |
+| Project rules, AGENTS.md, agent-specific adapter files, the project rules directory. Projects keep neutral `AGENTS.md` + `.agents/`; agent-specific files only for content that agent alone needs (`§1.0`) | `references/project-rules.md` |
 | Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
 | Hand pure execution to a new chat (deeplink, watch it) | `references/delegate-new-chat.md` |
 | Create or edit a Skill (shape, README, Review companions) | `/jeffrey-skills-check-skill` |
@@ -114,7 +114,7 @@ These are global commands, not part of any skill. Run them directly.
 | `README.zh.md` | Chinese README (Jeffrey) |
 | `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, pull requests, Rule vs Skill triage |
 | `references/` | `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md` |
-| `examples/` | `claude-md-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
+| `examples/` | `agent-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
 | `scripts/` | `open-new-chat.ps1`, `watch-new-chat.ps1` (used by `delegate-new-chat.md`) |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
 
@@ -122,11 +122,11 @@ These are global commands, not part of any skill. Run them directly.
 
 | Fleet | Path |
 | --- | --- |
-| Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
+| Current agent app | `<skills path>/jeffrey-agent-workflow-skill` (the app's default skills path) |
 
 Repo: `https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`
 
-Only one checkout per machine. On Jeffrey's machine it is `~/.cursor/skills/jeffrey-agent-workflow-skill`; if it is missing, clone the repo there. On Cloud it is `/agent/repos/jeffrey-agent-workflow-skill`, and `~/.cursor/skills/jeffrey-agent-workflow-skill` is a link to it (created by the project's sync script). Edit and push in that one checkout. Do not keep other copies (no project `.cursor/skills`, no Codex or Bot paths).
+Only one checkout per machine. On Jeffrey's machine it is `<skills path>/jeffrey-agent-workflow-skill`; if it is missing, clone the repo there. On Cloud it is `/agent/repos/jeffrey-agent-workflow-skill`, and `<skills path>/jeffrey-agent-workflow-skill` is a link to it (created by the project's sync script). Edit and push in that one checkout. Do not keep other copies (no project skills directory, no copies under other agent apps).
 
 ## Projects
 

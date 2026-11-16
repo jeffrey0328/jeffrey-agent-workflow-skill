@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-  Pre-fill a prompt into Cursor chat through the prompt deeplink.
+  Pre-fill a prompt into the agent app chat through the prompt deeplink.
 
 .DESCRIPTION
   Builds cursor://anysphere.cursor-deeplink/prompt?text=<encoded> and launches it.
-  Cursor only pre-fills the chat box in the focused window. The user still has to
+  The app only pre-fills the chat box in the focused window. The user still has to
   open a NEW chat first, pick the model, and press send. The link cannot set the
   model and cannot send by itself.
 

@@ -15,7 +15,7 @@ eferences/delegate-new-chat.md.
 
 **Pull requests** (global): project work is merged by the agent as soon as the 任务台 task is accepted; everything else (skills, other repos, workspace) is merged by the agent once Jeffrey has checked it in conversation. No separate "merge it" message needed. The `task.accepted` webhook triggers the merge automatically (after checking the task belongs to the current project). See `## Pull requests` in `SKILL.md`.
 
-**Rules, Skills and repos** (global): before creating any Rule or Skill, triage which one it is, recommend it, and wait for Jeffrey's confirmation; no files until he confirms. Project rules (`AGENTS.md`, `CLAUDE.md`, `.mdc`) and large-repo exploration are routed from `SKILL.md` to `references/project-rules.md` and `references/repo-exploration.md`, one reference per task. Skill shape and companion files belong to `jeffrey-skills-check-skill`, not here. Skills 总览 (`/skill-review`) and token usage (`/tokenreview`) are global commands, not part of this skill. See `## Rules, Skills and repos` and `## Global commands` in `SKILL.md`.
+**Rules, Skills and repos** (global): before creating any Rule or Skill, triage which one it is, recommend it, and wait for Jeffrey's confirmation; no files until he confirms. Project rules (`AGENTS.md`, agent-specific adapter files, `.mdc`) and large-repo exploration are routed from `SKILL.md` to `references/project-rules.md` and `references/repo-exploration.md`, one reference per task. Skill shape and companion files belong to `jeffrey-skills-check-skill`, not here. Skills 总览 (`/skill-review`) and token usage (`/tokenreview`) are global commands, not part of this skill. See `## Rules, Skills and repos` and `## Global commands` in `SKILL.md`.
 
 **Asking Jeffrey** (global): a question with a yes/no answer or a few likely answers goes on the question card with preset options; open-ended questions stay as plain conversation. See `## Asking Jeffrey` in `SKILL.md`.
 
@@ -33,9 +33,9 @@ eferences/delegate-new-chat.md.
 
 | Fleet | Path |
 | --- | --- |
-| Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
+| Current agent app | `<skills path>/jeffrey-agent-workflow-skill` |
 
-One checkout per machine. On Jeffrey's machine it is that path (clone it there if missing). On Cloud the checkout is `/agent/repos/jeffrey-agent-workflow-skill` and that path is a link to it. Do not keep other copies (project hooks, Codex, Bot).
+One checkout per machine. On Jeffrey's machine it is that path (clone it there if missing). On Cloud the checkout is `/agent/repos/jeffrey-agent-workflow-skill` and that path is a link to it. Do not keep other copies (project hooks, other agent apps).
 
 ## Layout
 
@@ -43,6 +43,6 @@ One checkout per machine. On Jeffrey's machine it is that path (clone it there i
 - `README.zh.md` — 中文
 - `SKILL.md` — entry (operating rules, workflow, pull requests and Rule vs Skill triage in; rest TBD)
 - `references/` — `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`
-- `examples/` — `claude-md-adapter.md`, `project-rule-bootstrap.mdc`
+- `examples/` — `agent-adapter.md`, `project-rule-bootstrap.mdc`
 - `scripts/` — `open-new-chat.ps1` (deeplink pre-fill), `watch-new-chat.ps1` (watch the new chat)
 - `local.example.md` → per-machine `local.md`

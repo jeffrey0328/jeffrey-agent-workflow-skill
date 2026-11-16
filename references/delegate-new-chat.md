@@ -1,6 +1,6 @@
 # Hand pure execution to a new chat
 
-Use this for **pure execution**: the plan is decided and what is left is carrying it out (copy, move, edit, run, report). A subagent cannot switch model here, so the executor is a new chat that Jeffrey starts on the model he picks, on desktop Cursor.
+Use this for **pure execution**: the plan is decided and what is left is carrying it out (copy, move, edit, run, report). A subagent cannot switch model here, so the executor is a new chat that Jeffrey starts on the model he picks, on the desktop agent app.
 
 ## When to delegate
 
@@ -14,8 +14,8 @@ Delegate only pure execution, and only when writing the Handoff costs clearly le
 
 | Piece | Where | Role |
 | --- | --- | --- |
-| Handoff plan | `~/.cursor/plans/<task>.md` | The task: Goal, Paths, Steps, Limits, Verify. One file per task. It also carries the worker rules (below), so no separate agent file is needed. |
-| Open the chat | `scripts/open-new-chat.ps1` | Pre-fills a prompt into Cursor chat with the prompt deeplink. |
+| Handoff plan | `<plans dir>/<task>.md` (the current agent app's plans directory) | The task: Goal, Paths, Steps, Limits, Verify. One file per task. It also carries the worker rules (below), so no separate agent file is needed. |
+| Open the chat | `scripts/open-new-chat.ps1` | Pre-fills a prompt into the agent app chat with the prompt deeplink. |
 | Watch the chat | `scripts/watch-new-chat.ps1` | Waits for the new chat to appear, then for its turn to end (`TURN_ENDED`). |
 
 ## Worker rules (put these at the top of every Handoff)
@@ -28,7 +28,7 @@ Delegate only pure execution, and only when writing the Handoff costs clearly le
 
 ## Steps
 
-1. **Write the Handoff** to `~/.cursor/plans/<task>.md`. Put everything the other chat needs there; it does not see this conversation. Limits name what it must not do (version bumps, DEVLOG, commit, push) when the parent keeps those.
+1. **Write the Handoff** to `<plans dir>/<task>.md` (the current agent app's plans directory). Put everything the other chat needs there; it does not see this conversation. Limits name what it must not do (version bumps, DEVLOG, commit, push) when the parent keeps those.
 2. **Start the watcher in the background** before Jeffrey sends, so the baseline is taken first. Pass the project's `agent-transcripts` folder and this chat's id as `-SelfId`. Notify on `TURN_ENDED` only.
 3. **Open the prompt.** Run `open-new-chat.ps1` with a prompt like: read the plan file and execute its Handoff. Use full paths. Keep the prompt short; long text goes in the plan file.
 4. **Wait 10 to 20 seconds, then check the watcher** before you conclude the link did nothing; the new chat can appear after you stop looking. **Tell Jeffrey** to open a new chat, pick the model, and send. The deeplink cannot do those three things: it only pre-fills the chat box of the focused window, it never sends, and it never sets a model. If it filled the wrong chat, ask him to open a new chat and send the link again.

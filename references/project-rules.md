@@ -1,10 +1,10 @@
 # Project Rules authoring workflow
 
-Read this when the user asks to **create or update project-level agent instructions** for a **code repository**—typically with intent like「创建项目规则」「写 project rules」「加一条 rule」「整理 CLAUDE.md」「迁移 AGENTS.md」.
+Read this when the user asks to **create or update project-level agent instructions** for a **code repository**—typically with intent like「创建项目规则」「写 project rules」「加一条 rule」「整理适配器文件」「迁移 AGENTS.md」.
 
-Deliverables may be **`AGENTS.md`** (canonical hub), **thin `CLAUDE.md`** (adapter), **project `.mdc` glob rules**, or a **split** across all three. See **§1.1** / **§1.1.1** before assuming everything must move to `.mdc`.
+Deliverables are **`AGENTS.md`** (canonical hub) plus agent-neutral satellites (plain `.md`, or skills under `.agents/skills/`). Agent-specific files (thin adapter file, project `.mdc` glob rules) exist only when that agent needs them; see **§1.0** first, then **§1.1** / **§1.1.1**.
 
-**读法**: channels → **§1.1**; inline vs jump → **§1.1.1**; consume/partial-read → **§1.2**; create `.mdc` → **§2–3**; DoD → **§11**.
+**读法**: placement principle → **§1.0**; channels → **§1.1**; inline vs jump → **§1.1.1**; consume/partial-read → **§1.2**; create `.mdc` (agent-specific only) → **§2–3**; DoD → **§11**.
 
 If the user has **not** already confirmed **Rule vs Skill**, read **`rule-vs-skill.md` first**, recommend, and **wait for confirmation**. This file assumes the deliverable is project **Rules / instructions**, not a Skill.
 
@@ -14,40 +14,55 @@ If the user has **not** already confirmed **Rule vs Skill**, read **`rule-vs-ski
 
 Project instructions are **short, always-on or file-scoped constraints** that tell the agent **how to work in this repo** without loading a full Skill.
 
-### 1.1 Instruction channels (`AGENTS.md` + `CLAUDE.md` + the project rules directory)
+### 1.0 Placement principle: neutral first, agent-specific only when needed (required)
 
-**Default for new or migrating repos (cross-tool):** **Layout D** — **`AGENTS.md` canonical** + **thin `CLAUDE.md` adapter** + **glob `.mdc` satellites**.
+A project repo carries **agent-neutral** files by default. Agent-specific files are the exception.
+
+| Kind | Paths | Rule |
+|------|-------|------|
+| **Neutral (default)** | `AGENTS.md`; `.agents/` (plural); any plain `.md` satellite | All shared rules, skills and pointers live here |
+| **Agent-specific (exception)** | that agent's own directory or adapter file (singular `.agent/` is a legacy path) | Create **only** when the content is needed **by that agent alone**; the file holds **only** that part |
+
+Under `.agents/`, only `.agents/skills/<name>/SKILL.md` is read across agents (checked 2026-11-16; re-verify before relying on it). Rules, workflows and hooks under it are read by one agent only, so they are agent-specific. The neutral directory is **`.agents`** (plural); singular `.agent` is a different, legacy path.
+
+**Must**: put every shared rule, trigger table and code-map pointer in `AGENTS.md` or a plain `.md` it points to; put project-shared skills in `.agents/skills/`.
+
+**Must not** put neutral content into an agent-specific directory. *(← Must: neutral content goes to `AGENTS.md` / `.agents`)*
+
+### 1.1 Instruction channels (`AGENTS.md` + `.agents/` + optional agent-specific adapters)
+
+**Default for new or migrating repos (cross-tool):** **Layout D** — **`AGENTS.md` canonical** + **plain `.md` satellites / `.agents/skills/`**; add a thin adapter file or agent-specific `.mdc` **only** per **§1.0**.
 
 | Channel | Typical path | Who reads it | Role |
 |---------|--------------|--------------|------|
 | **`AGENTS.md`** | repo root | Any agent that reads a root hub | **Canonical** bootstrap: tiers, code map pointers, skill triggers, compile gate |
-| **`CLAUDE.md`** | repo root | Agents that read this filename | **Adapter only** — pointer to `AGENTS.md`; short notes (&lt; ~15 lines) |
-| **Glob rules** | project `.mdc` rules directory | Agents that support glob / always-apply rules | **Glob-scoped** detail (`Plugins/**`, `**/*.cpp`); not a second full hub |
+| **Satellites** | any `.md` path; `.agents/skills/` for skills | Opened via `AGENTS.md` pointer (trigger + path) | Long or directory-scoped detail |
+| **Adapter file** *(agent-specific)* | repo root | Agents that read this filename | **Adapter only** — pointer to `AGENTS.md`; short agent-only notes (&lt; ~15 lines) |
+| **`.mdc` glob rules** *(agent-specific)* | project `.mdc` rules directory | Agents that support globs / always-apply | Only what needs `globs` / `alwaysApply`; not a second hub |
 
 **Notes:**
 
-- Some agents use a project `.mdc` rules directory for structured rules (`alwaysApply`, `globs`).
-- Many agents read **`AGENTS.md`** at the repo root.
-- **`CLAUDE.md`** is not every agent's native format; keep it as a **thin adapter**, not a duplicate hub.
+- Many agents read **`AGENTS.md`** at the repo root. Directory-scoped detail does not need `.mdc`: a satellite `.md` plus an `AGENTS.md` pointer with a path trigger does the same job for every agent.
+- The **adapter file** is not every agent's native format; keep it as a **thin adapter**, not a duplicate hub. Create it only if the repo is used with an agent that needs it.
 
 **Recommended layouts** (pick with the user; **prefer D** unless they insist otherwise):
 
 | Layout | Files | When |
 |--------|-------|------|
-| **A — Single hub** | `AGENTS.md` only (or legacy `CLAUDE.md` only) | Tiny repo, &lt; ~80 lines, no globs yet |
-| **B — Hub + `.mdc`** | `AGENTS.md` + the project `.mdc` rules directory | hub + glob rules |
-| **C — `.mdc` only** | the project `.mdc` rules directory including one `alwaysApply` bootstrap | glob-rules only; rare |
-| **D — AGENTS + CLAUDE adapter + `.mdc` (recommended)** | `AGENTS.md` (body) + `CLAUDE.md` (pointer) + glob `.mdc` | Cross-tool + UE/large repos; **migrate legacy `CLAUDE.md` monoliths here** |
+| **A — Single hub** | `AGENTS.md` only (or a legacy adapter file only) | Tiny repo, &lt; ~80 lines, no globs yet |
+| **B — Hub + `.mdc`** | `AGENTS.md` + agent-only `.mdc` | Only when agent-only `globs` / `alwaysApply` is really needed |
+| **C — `.mdc` only** | `.mdc` including one `alwaysApply` bootstrap | **Discouraged** (agent-specific hub); migrate to `AGENTS.md` |
+| **D — AGENTS + neutral satellites (recommended)** | `AGENTS.md` (body) + plain `.md` satellites + `.agents/skills/`; optional thin adapter file / agent-specific `.mdc` per §1.0 | Cross-tool + UE/large repos; **migrate legacy adapter file / `.mdc` monoliths here** |
 
-**Thin hub** lives in **`AGENTS.md` only** (not duplicated in `CLAUDE.md` or `alwaysApply` `.mdc`):
+**Thin hub** lives in **`AGENTS.md` only** (not duplicated in an adapter file or `alwaysApply` `.mdc`):
 
 ```markdown
 # [Project] agent bootstrap
-Glob detail: the project `.mdc` rules directory. Code map: `docs/plugin-map.md` (one section per task).
+Long / dir-scoped detail: pointers below (plain `.md`). Code map: `docs/plugin-map.md` (one section per task).
 Tiers S/M/L → map section → skill triggers → work → compile → update map if new files.
 ```
 
-**Token note**: Duplicating the same bootstrap in **`AGENTS.md` + `CLAUDE.md` + `alwaysApply` `.mdc`** triples Cache Read. **One canonical body** (`AGENTS.md`); adapters point only.
+**Token note**: Duplicating the same bootstrap in **`AGENTS.md` + an adapter file + `alwaysApply` `.mdc`** triples Cache Read. **One canonical body** (`AGENTS.md`); adapters point only.
 
 ### 1.1.1 Inline in `AGENTS.md` vs jump to a file (required)
 
@@ -56,22 +71,22 @@ Treat each **single rule** (one concern) with this gate **before** creating a sa
 | Place **inline in `AGENTS.md`** when **both** are true | **Jump to a separate file** (AGENTS only keeps a short pointer) when **either** is true |
 |------------------------------------------------------|----------------------------------------------------------------------------------------|
 | Body **&lt; 10 lines** (excluding headings) | Body **≥ 10 lines** |
-| **Not** scoped to only one specific directory / path tree | Rule applies **only** under a specific directory (e.g. `Plugins/PCGTools/**`) |
+| **Not** scoped to only one specific directory / path tree | Rule applies **only** under a specific directory (e.g. `Plugins/<Plugin>/**`) |
 
-**Jump targets** — AGENTS only keeps a short pointer. **No prescribed folder layout** for satellites (not required under `docs/`, not required under the plugin, etc.) except when you intentionally create **`.mdc`** glob rules (then use the project `.mdc` rules directory).
+**Jump targets** — AGENTS only keeps a short pointer. **No prescribed folder layout** for satellites (not required under `docs/`, not required under the plugin, etc.) except when you intentionally create a agent-only **`.mdc`** (then use the project `.mdc` rules directory; see **§1.0**).
 
 Every AGENTS pointer **must** state **when** to open the target (trigger), not only the path:
 
 ```markdown
 ## Bake / StaticMesh paths
-When the task touches bake or `Content/PCGTools/Baked/`: read only section `## StaticMesh / 烘焙` in `Plugins/PCGTools/PublicAgentRules.md` (Grep `^## ` → Read that section — do not load the whole file).
+When the task touches bake or `Content/<Plugin>/Baked/`: read only section `## StaticMesh / 烘焙` in `Plugins/<Plugin>/PublicAgentRules.md` (Grep `^## ` → Read that section — do not load the whole file).
 ```
 
 | Prefer when | Target |
 |-------------|--------|
 | Long and/or dir-scoped rule (default) | **Any `.md` path that fits the repo** — no mandated directory; use `##` + 读法 when the file is long |
-| Need **globs / alwaysApply** | **Then only**: `<name>.mdc` in the project `.mdc` rules directory |
-| Multi-step workflow | **Skill**, not a Rule — see **`rule-vs-skill.md`** |
+| Need agent-only **globs / alwaysApply** (cannot be done by an `AGENTS.md` path-trigger pointer) | **Then only**: `<name>.mdc` in the project `.mdc` rules directory, holding only the agent-specific part (§1.0) |
+| Multi-step workflow | **Skill** (project-shared: `.agents/skills/<name>/SKILL.md`), not a Rule — see **`rule-vs-skill.md`** |
 
 **Pointer checklist** (required on every jump line/block in `AGENTS.md`):
 
@@ -94,10 +109,10 @@ When the task touches bake or `Content/PCGTools/Baked/`: read only section `## S
 
 **Must**: Rules **point**; Skills **teach** — keep Skill bodies and full code maps out of Rules. Apply **§1.1.1** before every new rule.
 
-| Put in **`AGENTS.md`** (canonical) | Put in **thin `CLAUDE.md`** | Put in **satellite** | Put in **Skills** |
+| Put in **`AGENTS.md`** (canonical) | Put in **thin adapter file** | Put in **satellite** | Put in **Skills** |
 |-----------------------------------|----------------------------|----------------------|-------------------|
-| Startup order, S/M/L tiers (**inline** if each block &lt; 10 lines) | Pointer to `AGENTS.md` | Any suitable **`.md`** (path unconstrained) | Multi-step workflows |
-| Skill trigger table (short bullets) | Claude imports / subagents (if any) | `.mdc` **only if** globs/alwaysApply needed | Engine source corpora |
+| Startup order, S/M/L tiers (**inline** if each block &lt; 10 lines) | Pointer to `AGENTS.md` | Any suitable **`.md`** (path unconstrained) | Multi-step workflows (project-shared: `.agents/skills/`) |
+| Skill trigger table (short bullets) | Agent-only imports / subagents (if any) | `.mdc` **only if** agent-only globs/alwaysApply needed (§1.0) | Engine source corpora |
 | Code map INDEX pointers | | | Scripts |
 | Compile gate (short) | | | |
 | Any other **&lt; 10 line** non–dir-only rule | | | |
@@ -112,26 +127,28 @@ When an agent **consumes** project or plugin rules (not when the product auto-in
 
 Same rule as Skills: **only needed content enters prompt cache**—see **`jeffrey-skills-check-skill/references/skill-authoring.md`** § Partial read.
 
-When the user has a **legacy `CLAUDE.md` monolith**:
+When the user has a **legacy monolithic adapter file**:
 
-1. **Read** current `CLAUDE.md`.
+1. **Read** the current adapter file.
 2. **Move** full bootstrap body → **`AGENTS.md`** (create or replace); then **split** per **§1.1.1** (short non–dir rules stay inline; long / dir-only → satellites + pointers).
-3. **Replace** `CLAUDE.md` with adapter per **`../examples/claude-md-adapter.md`**.
+3. **Replace** the adapter file with a thin adapter per **`../examples/agent-adapter.md`**.
 4. **Keep / add** satellites only for rules that fail the inline gate (any `.md`; `.mdc` only if globs needed).
 5. Keep bootstrap canonical in **`AGENTS.md`** — omit a second full copy in `alwaysApply: true` `.mdc`.
 
 ---
 
-## 2. Before writing any `.mdc`
+## 2. Before writing any `.mdc` (agent-specific; §1.0 gate first)
+
+Write a `.mdc` only after confirming the content cannot be an `AGENTS.md` inline rule or a plain `.md` satellite with a path-trigger pointer, and that it is needed by one agent alone.
 
 ### 2.1 Explore the target repo (required)
 
 Read-only, scoped exploration—see **`repo-exploration.md`** for large UE / plugin trees.
 
-1. **Existing instructions**: read **`CLAUDE.md`**, **`AGENTS.md`**, and list the project `.mdc` rules directory if present; avoid duplicates and contradictions.
+1. **Existing instructions**: read **`AGENTS.md`**, any adapter file, and list the project `.mdc` rules directory if present; avoid duplicates and contradictions.
 2. **Project docs**: `README`, `docs/`, any `*-map.md` / code map INDEX.
-3. **Layout**: where source lives (e.g. `Plugins/JefLabs/`, `Source/`).
-4. **User-stated workflow**: task tiers, skill names, compile command; note if **`AGENTS.md` / `CLAUDE.md`** exists and which is canonical.
+3. **Layout**: where source lives (e.g. `Plugins/<Plugin>/`, `Source/`).
+4. **User-stated workflow**: task tiers, skill names, compile command; note if **`AGENTS.md` / the adapter file** exist and which is canonical.
 
 **Must**: use only paths, skill names, and globs confirmed from exploration (or ask). If the code map or skill list is missing, **list gaps** and ask—or create only the **bootstrap** rule that points to paths the user confirms.
 
@@ -155,7 +172,7 @@ Use **AskQuestion** when available:
 
 1. **Purpose**: What must the agent always do in this repo?
 2. **Scope**: Always apply, or only certain paths / file types?
-3. **Globs**: Exact patterns (e.g. `Plugins/JefLabs/**/*.cpp`).
+3. **Globs**: Exact patterns (e.g. `Plugins/<Plugin>/**/*.cpp`).
 4. **Skill triggers**: Which skills, under what conditions? (user `/skill` vs rule-triggered)
 5. **Code map**: Path to INDEX; which sections are read per tier?
 6. **Compile / test**: Command to run before marking a task done.
@@ -169,7 +186,7 @@ Use **AskQuestion** when available:
 ```markdown
 ---
 description: One line for the rule picker (what it enforces)
-globs: Plugins/JefLabs/**/*
+globs: Plugins/<Plugin>/**/*
 alwaysApply: false
 ---
 
@@ -200,12 +217,12 @@ Body: concise, actionable bullets and short good/bad examples.
 
 ## 4. Bootstrap content (`AGENTS.md` template)
 
-Use this shape for the **canonical** repo-root **`AGENTS.md`**. **Replace** bracketed placeholders after exploration. Put the same body only in **`AGENTS.md`**; for a `CLAUDE.md` adapter use **`../examples/claude-md-adapter.md`**.
+Use this shape for the **canonical** repo-root **`AGENTS.md`**. **Replace** bracketed placeholders after exploration. Put the same body only in **`AGENTS.md`**; for an adapter file use **`../examples/agent-adapter.md`**.
 
 ```markdown
 # [ProjectName] agent bootstrap
 
-**Canonical** cross-tool instructions. Glob detail: the project `.mdc` rules directory. `CLAUDE.md`: adapter only.
+**Canonical** cross-tool instructions. Glob detail: the project `.mdc` rules directory. Adapter file: adapter only.
 
 ## Startup order (every task)
 
@@ -261,7 +278,7 @@ Rules should contain a **compact trigger table**, not Skill content.
 ```markdown
 | IF | THEN |
 |----|------|
-| Landscape C++ tool in `Plugins/JefLabs/Landscape*` | `@jeffrey-ue-dev-skill` → `modules/landscape/code-main.md` |
+| Landscape C++ tool in `Plugins/<Plugin>/Landscape*` | `@jeffrey-ue-dev-skill` → `modules/landscape/code-main.md` |
 | PCG node C++ | `@jeffrey-ue-dev-skill` → `modules/pcg/code-main.md` |
 ```
 
@@ -289,7 +306,7 @@ Rules reference the map; they **do not duplicate** it.
 ```markdown
 ## Code map
 
-- **INDEX**: `docs/jeflabs-plugin-map.md` (or repo-specific path)
+- **INDEX**: `docs/<plugin>-map.md` (or repo-specific path)
 - **S tier**: locate row only; do not read full file
 - **M/L tier**: read **one** `## Section` matching the plugin or module
 - **After new file**: append row to the correct section + update `Last updated` line
@@ -302,38 +319,37 @@ If no code map exists yet, the Rule should say: **ask user for map path** or **c
 ## 7. Step-by-step creation workflow (agent)
 
 1. **Triage** — if not confirmed: **`rule-vs-skill.md`** → recommend Rule → wait.
-2. **Explore** — §2.1; read **`AGENTS.md`**, **`CLAUDE.md`**, and the project `.mdc` rules directory.
+2. **Explore** — §2.1; read **`AGENTS.md`**, any adapter file, and the project `.mdc` rules directory.
 3. **Choose layout** — §1.1 (**default D** unless user says otherwise).
-4. **Plan** — apply **§1.1.1** per rule: inline vs satellite; optional `CLAUDE.md` adapter.
-5. **Draft** — short non–dir rules in **`AGENTS.md`**; satellites only when the gate fails; adapter in **`CLAUDE.md`** if Layout D.
+4. **Plan** — apply **§1.1.1** per rule: inline vs satellite; optional adapter file.
+5. **Draft** — short non–dir rules in **`AGENTS.md`**; satellites only when the gate fails; thin adapter file only if §1.0 allows.
 6. **Verify** — no duplicate bootstrap; no satellite for &lt; 10 line repo-wide rules; every AGENTS jump has **trigger + path (+ section) + 读法**; globs match if `.mdc`.
-7. **Summarize** — what landed in **`AGENTS.md`** vs which pointers/satellites; `CLAUDE.md` adapter-only if used.
+7. **Summarize** — what landed in **`AGENTS.md`** vs which pointers/satellites; adapter file is adapter-only if used.
 
 ---
 
-## 8. Migrate legacy `CLAUDE.md` → Layout D
+## 8. Migrate legacy adapter file / agent-specific directory content → Layout D
 
-When the user asks to migrate or rules already live in a **monolithic `CLAUDE.md`**:
+When the user asks to migrate, or rules already live in a **monolithic adapter file** or in agent-specific directories:
 
 | Step | Action |
 |------|--------|
-| 1 | Read full `CLAUDE.md` and list the project `.mdc` rules directory |
-| 2 | Create or update **`AGENTS.md`** with the former `CLAUDE.md` body (fix title; add one line: canonical cross-tool hub) |
-| 3 | Replace **`CLAUDE.md`** with adapter from **`../examples/claude-md-adapter.md`** |
-| 4 | Add satellites only for rules that fail the inline gate: glob **`.mdc`** and/or folder/docs **`.md`** + AGENTS pointers |
-| 5 | Grep repo for `CLAUDE.md` references in maps/docs; point to **`AGENTS.md`** where they mean "project rules" |
-| 6 | Tell user: edit **`AGENTS.md`** for bootstrap/triggers; **`CLAUDE.md`** only for Claude-specific notes |
+| 0 | Scan the repo for agent-specific files (each agent's own directory and adapter file, `.agent/`). Per file decide: **neutral** → move to `AGENTS.md` / plain `.md` / `.agents/skills/`; **truly agent-only** (for example `globs`) → keep, reduced to the agent-specific part. Show the user the per-file plan before moving or deleting |
+| 1 | Read the full adapter file and list the project `.mdc` rules directory |
+| 2 | Create or update **`AGENTS.md`** with the former adapter file body (fix title; add one line: canonical cross-tool hub) |
+| 3 | Replace the adapter file with a thin adapter from **`../examples/agent-adapter.md`** |
+| 4 | Add satellites only for rules that fail the inline gate: plain **`.md`** (any path) + AGENTS pointers with a path trigger; project-shared skills to **`.agents/skills/`**; an agent-specific **`.mdc`** only if it passes §1.0 |
+| 5 | Grep repo for adapter file references in maps/docs; point to **`AGENTS.md`** where they mean "project rules" |
+| 6 | Tell user: edit **`AGENTS.md`** for bootstrap/triggers; **adapter file** only for agent-specific notes |
 
-**Must**: keep bootstrap in **one** place (`AGENTS.md`); when migrating, **replace** monolithic `CLAUDE.md` with the adapter (keep the file if the repo already has it — do not delete it).
-
-**Reference implementation:** `PCG_Biomes` — `AGENTS.md` + thin `CLAUDE.md` + project `.mdc` glob rules.
+**Must**: keep bootstrap in **one** place (`AGENTS.md`); when migrating, **replace** a monolithic adapter file with the thin adapter (keep the file if the repo already has it — do not delete it).
 
 ---
 
 ## 9. Updating existing rules
 
-1. Read the current `.mdc` and matched project docs.
-2. **Minimal diff** — merge new bullets; split file if body would exceed 50 lines.
+1. Read the current `AGENTS.md` / satellite / `.mdc` and matched project docs **before** editing.
+2. **Minimal diff, in place** — if the topic already exists, update that passage; if not, add it at the fitting section (not blindly at the end); split file if body would exceed 50 lines.
 3. If bootstrap and a glob rule conflict, **bootstrap wins** for session order; glob rules win for file-specific style.
 4. Sync substance with code map / README only when the user asked for doc alignment—not automatic rewrites.
 
@@ -344,7 +360,7 @@ When the user asks to migrate or rules already live in a **monolithic `CLAUDE.md
 ### 10.1 `AGENTS.md` hub (minimal)
 
 ```markdown
-# AcmeGame agent bootstrap
+# <Project> agent bootstrap
 
 **Canonical** cross-tool instructions. Glob rules: the project `.mdc` rules directory.
 
@@ -354,30 +370,30 @@ When the user asks to migrate or rules already live in a **monolithic `CLAUDE.md
 - New files → update code map section; no full-map rewrite.
 ```
 
-### 10.2 `CLAUDE.md` adapter (minimal)
+### 10.2 Adapter file (minimal)
 
-See **`../examples/claude-md-adapter.md`**.
+See **`../examples/agent-adapter.md`**.
 
 ### 10.3 File-scoped UE plugin rule
 
 ```markdown
 ---
-description: JefLabs plugin C++ conventions and in-plugin search first
-globs: Plugins/JefLabs/**/*
+description: <Plugin> plugin C++ conventions and in-plugin search first
+globs: Plugins/<Plugin>/**/*
 alwaysApply: false
 ---
 
-# JefLabs plugin scope
+# <Plugin> plugin scope
 
 ## Must
 
-- Before new code: search `Plugins/JefLabs/` for similar APIs and match patterns.
+- Before new code: search `Plugins/<Plugin>/` for similar APIs and match patterns.
 - Minimal diff; do not rename public API without user approval.
 
 ## Must not
 
 - Scan entire `Plugins/` or `Engine/` recursively.
-- Copy engine sample code without aligning to existing JefLabs modules.
+- Copy engine sample code without aligning to existing <Plugin> modules.
 ```
 
 ### 10.4 Anti-pattern (too long / wrong channel)
@@ -391,20 +407,21 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 - [ ] **Rule vs Skill** triage done; user confirmed **Rule** (unless user invoked solely for rule creation).
 - [ ] **§1.1.1 gate applied**: each rule either **inline in `AGENTS.md`** (&lt; 10 lines **and** not dir-only) or **satellite + AGENTS pointer with explicit trigger** (≥ 10 lines **or** dir-only).
 - [ ] Every jump in **`AGENTS.md`** has **trigger + target path (+ section) + how to read** — no bare “see file X”.
-- [ ] Target repo explored; read **`AGENTS.md`**, **`CLAUDE.md`**, the project `.mdc` rules directory.
-- [ ] Layout chosen (**D** default for cross-tool); user agreed if migrating from `CLAUDE.md` monolith.
-- [ ] **Canonical short rules** in **`AGENTS.md`**—not duplicated in `CLAUDE.md` or `alwaysApply` `.mdc`.
-- [ ] **`CLAUDE.md`** is thin adapter (if Layout D)—see **`claude-md-adapter.md`**.
-- [ ] Glob-scoped / long rules as satellites **only** when they fail the inline gate; **`.md` path unconstrained**; `.mdc` only under the project `.mdc` rules directory when globs needed.
+- [ ] Target repo explored; read **`AGENTS.md`**, **adapter file**, the project `.mdc` rules directory.
+- [ ] Layout chosen (**D** default for cross-tool); user agreed if migrating from a monolithic adapter file.
+- [ ] **Canonical short rules** in **`AGENTS.md`**—not duplicated in an adapter file or `alwaysApply` `.mdc`.
+- [ ] **§1.0 gate**: no neutral content in agent-specific files; every agent-specific directory or file exists only because that agent alone needs it, and holds only that part.
+- [ ] **Adapter file** (only if the repo is used with an agent that needs it) is a thin adapter—see **`agent-adapter.md`**.
+- [ ] Long / dir-scoped rules as plain `.md` satellites (**any path**) when they fail the inline gate; project-shared skills in `.agents/skills/`; `.mdc` only for agent-only globs/alwaysApply.
 - [ ] Each satellite: one concern; long `.md` has 读法 / `##` when useful; `.mdc` has valid frontmatter.
 - [ ] No Skill body duplication; triggers point to `@skill-name` only.
 - [ ] **`AGENTS.md`** includes tier discipline.
-- [ ] User told: edit **`AGENTS.md`** for short repo-wide rules; satellites for long / path-scoped; **`CLAUDE.md`** for Claude-only notes.
+- [ ] User told: edit **`AGENTS.md`** for short repo-wide rules; satellites for long / path-scoped; **adapter file** for agent-only notes.
 - [ ] **Positive/negative pairing**: every Must not overlaps a Must — **§ Writing norms** / **`jeffrey-skills-check-skill/references/skill-authoring.md`**.
 
 | Topic | File |
 |-------|------|
 | Rule vs Skill triage | `rule-vs-skill.md` |
 | Large repo exploration | `repo-exploration.md` |
-| `CLAUDE.md` adapter template | `../examples/claude-md-adapter.md` |
+| Adapter file template | `../examples/agent-adapter.md` |
 | Copyable `.mdc` bootstrap (glob-rules fallback) | `../examples/project-rule-bootstrap.mdc` |

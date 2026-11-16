@@ -14,7 +14,7 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 **PR 处理**（全局）：项目里的东西，任务台验收通过后由 agent 直接合并；其他的（skill、别的仓库、工区等）跟 Jeffrey 在对话里核对过、他没意见，就由 agent 直接合并，不用他再单独说一句「合并」。任务台的 `task.accepted` 回调叫醒 agent 后自动合并（先确认这条任务属于当前项目，是才操作 PR）。详见 `SKILL.md` 的 `## Pull requests`。
 
-**规则、Skill 和仓库**（全局）：创建任何 Rule 或 Skill 之前，先判断该写成哪一种，给出建议并等 Jeffrey 确认，确认前不创建任何文件。项目规则（`AGENTS.md`、`CLAUDE.md`、`.mdc`）和大仓库探索由 `SKILL.md` 路由到 `references/project-rules.md` 和 `references/repo-exploration.md`，一次任务只读一份。Skill 的结构和配套文件归 `jeffrey-skills-check-skill` 管，不在这里。体检（`/skill-review`）和 token 用量（`/tokenreview`）是全局命令，不属于本 skill。详见 `SKILL.md` 的 `## Rules, Skills and repos` 和 `## Global commands`。
+**规则、Skill 和仓库**（全局）：创建任何 Rule 或 Skill 之前，先判断该写成哪一种，给出建议并等 Jeffrey 确认，确认前不创建任何文件。项目规则（`AGENTS.md`、各 agent 专属适配器文件、`.mdc`）和大仓库探索由 `SKILL.md` 路由到 `references/project-rules.md` 和 `references/repo-exploration.md`，一次任务只读一份。Skill 的结构和配套文件归 `jeffrey-skills-check-skill` 管，不在这里。体检（`/skill-review`）和 token 用量（`/tokenreview`）是全局命令，不属于本 skill。详见 `SKILL.md` 的 `## Rules, Skills and repos` 和 `## Global commands`。
 
 **向 Jeffrey 提问**（全局）：答案是「是／不是」或只有几种可能的问题，用提问卡片并预设选项；开放式的问题（比如问名字）仍用普通对话。详见 `SKILL.md` 的 `## Asking Jeffrey`。
 
@@ -32,9 +32,9 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 | 端 | 路径 |
 | --- | --- |
-| Cursor | `~/.cursor/skills/jeffrey-agent-workflow-skill` |
+| 当前 Agent 应用 | `<skills path>/jeffrey-agent-workflow-skill` |
 
-每台机器只保留一份检出。Jeffrey 的机器上就是这个路径（缺了就在这里克隆）；云端的检出在 `/agent/repos/jeffrey-agent-workflow-skill`，这个路径是指向它的链接。不要留其他副本（项目钩子、Codex、Bot 都不要）。
+每台机器只保留一份检出。Jeffrey 的机器上就是这个路径（缺了就在这里克隆）；云端的检出在 `/agent/repos/jeffrey-agent-workflow-skill`，这个路径是指向它的链接。不要留其他副本（项目钩子、其他 Agent 应用的目录都不要）。
 
 ## 目录
 
@@ -42,6 +42,6 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 - `README.zh.md` — 中文（本文件）
 - `SKILL.md` — 入口（操作规则、工作流程、PR 处理和「先分类再创建」已写入，其余待补）
 - `references/` — `rule-vs-skill.md`、`project-rules.md`、`repo-exploration.md`、`delegate-new-chat.md`
-- `examples/` — `claude-md-adapter.md`、`project-rule-bootstrap.mdc`
+- `examples/` — `agent-adapter.md`、`project-rule-bootstrap.mdc`
 - `scripts/` — `open-new-chat.ps1`（深链接填提示词）、`watch-new-chat.ps1`（监测新对话）
 - `local.example.md` → 各机器上的 `local.md`

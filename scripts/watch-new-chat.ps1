@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Wait for a new Cursor chat and report when it ends its turn.
+  Wait for a new agent app chat and report when it ends its turn.
 
 .DESCRIPTION
   Takes a baseline of the folders in the transcripts directory, then waits for a
