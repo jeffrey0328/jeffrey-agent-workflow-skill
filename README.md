@@ -2,7 +2,7 @@
 
 # jeffrey-agent-workflow-skill
 
-Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffrey supplied, including the end-to-end workflow, start-of-conversation sync, model selection and pull requests; remaining body TBD.
+Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffrey supplied, including the end-to-end workflow, start-of-conversation sync, model selection, pull requests, and Rule vs Skill triage with project rules and repo exploration; remaining body TBD.
 
 **Default required:** load on the first turn of every conversation; do not wait to be named.
 
@@ -13,6 +13,8 @@ Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffr
 **Start of conversation** (global): Cloud VMs boot from a snapshot, so on the first turn fast-forward every checkout you will use (skills and the project repo) to the GitHub default branch, then re-read anything that changed. Read a skill only after the sync is verified as successful, not merely run. See `## Start of conversation` in `SKILL.md`.
 
 **Pull requests** (global): project work is merged by the agent as soon as the 任务台 task is accepted; everything else (skills, other repos, workspace) is merged by the agent once Jeffrey has checked it in conversation. No separate "merge it" message needed. The `task.accepted` webhook triggers the merge automatically (after checking the task belongs to the current project). See `## Pull requests` in `SKILL.md`.
+
+**Rules, Skills and repos** (global): before creating any Rule or Skill, triage which one it is, recommend it, and wait for Jeffrey's confirmation; no files until he confirms. Project rules (`AGENTS.md`, `CLAUDE.md`, `.mdc`) and large-repo exploration are routed from `SKILL.md` to `references/project-rules.md` and `references/repo-exploration.md`, one reference per task. Skill shape and companion files belong to `jeffrey-skills-check-skill`, not here. Skills 总览 (`/skill-review`) and token usage (`/tokenreview`) are global commands, not part of this skill. See `## Rules, Skills and repos` and `## Global commands` in `SKILL.md`.
 
 **Every skill update must be pushed to GitHub** on the same turn. Read the current text first; if the topic exists, edit it in place (do not append). Do not leave updates only local. A skill lives on GitHub. Same on every machine: if there is no repo yet, create it when that is possible; remind Jeffrey only when create actually failed (give the intended name/URL).
 
@@ -40,7 +42,8 @@ One checkout per machine. On Jeffrey's machine it is that path (clone it there i
 
 - `README.md` — English (this file; GitHub default)
 - `README.zh.md` — 中文
-- `SKILL.md` — entry (operating rules, workflow, model selection and pull requests in; rest TBD)
-- `references/` — detailed sections (TBD)
+- `SKILL.md` — entry (operating rules, workflow, model selection, pull requests and Rule vs Skill triage in; rest TBD)
+- `references/` — `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`
+- `examples/` — `claude-md-adapter.md`, `project-rule-bootstrap.mdc`
 - `scripts/` — optional helpers (none yet)
 - `local.example.md` → per-machine `local.md`

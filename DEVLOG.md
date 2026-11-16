@@ -1,5 +1,13 @@
 # DEVLOG
 
+## 2026-11-16
+
+- Took over the content of `jeffrey-workflow-skill`, which is being retired. Rule vs Skill triage ("triage and confirm before creating") is now in `SKILL.md` under `## Rules, Skills and repos`, with `references/rule-vs-skill.md`. Project rules (`references/project-rules.md`, `examples/claude-md-adapter.md`, `examples/project-rule-bootstrap.mdc`) and large-repo exploration (`references/repo-exploration.md`) moved here unchanged except for pointers. Removed `references/placeholder.md`.
+- The Skill companion-file requirement (README pair, Review pages, `tag.txt`, `kind.txt`) is not restated here; it lives in `jeffrey-skills-check-skill`. In `rule-vs-skill.md` the Skill "Structure" row now points there instead of listing the files.
+- `SKILL.md` gained `## Global commands`: `/skill-review` (Skills 总览 / 体检) and `/tokenreview` (token usage) are global commands, not part of any skill.
+- Fixed the `## Not this skill` table: the row that sent "Skills + Git CLI auth" to `jeffrey-workflow-skill` described content that skill did not hold; it now points skill shape and `/skill-review` preflight to `jeffrey-skills-check-skill`.
+- Updated frontmatter `description` with the new triggers, and both READMEs.
+
 ## 2026-11-15
 
 - Start of conversation: a skill is now read only after it is confirmed to be the synced, latest version; having run the sync does not count as proof. Real failure: a new conversation's VM snapshot was about 8 hours old and its skill checkout sat at `41dbd8f`, so the agent read Composer 2.5 as the execution model although DeepSeek V4.1 Flash 1017 had already been pushed to `main`. Extended `## Start of conversation` in place with a generic check, independent of any project script: compare `git rev-parse HEAD` with `origin/<default>` for each skill checkout, confirm `~/.cursor/skills/<name>` points at that checkout, and if either fails, treat the text as stale, fix the sync, then read. An earlier wording relied on a pass/fail signal printed by a project sync script; that signal does not exist and a global skill must not depend on project scripts, so it was removed. The same section also named one project's sync script in its "run the project's sync script" sentence; that name is gone and the sentence now refers to a sync script from the project or environment without naming it. Files changed: `SKILL.md`, `README.md`, `README.zh.md`, `DEVLOG.md`.

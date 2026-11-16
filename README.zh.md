@@ -2,7 +2,7 @@
 
 # 工作流程 skill
 
-Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作规则（含整体工作流程、对话开头同步、模型选择和 PR 处理），其余正文稍后补。
+Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作规则（含整体工作流程、对话开头同步、模型选择、PR 处理，以及「先分类再创建」、项目规则和大仓库探索），其余正文稍后补。
 
 **默认必载**：每次对话第一轮必须调用，不等点名。
 
@@ -13,6 +13,8 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 **对话开头同步**（全局）：云端 VM 从快照启动，仓库和 skill 可能比 GitHub 旧。每条对话第一轮，先把要用到的检出（skill 和项目仓库）快进到 GitHub 默认分支，有变化的重新读一遍。要确认同步成功（不是只跑过）之后再读 skill。详见 `SKILL.md` 的 `## Start of conversation`。
 
 **PR 处理**（全局）：项目里的东西，任务台验收通过后由 agent 直接合并；其他的（skill、别的仓库、工区等）跟 Jeffrey 在对话里核对过、他没意见，就由 agent 直接合并，不用他再单独说一句「合并」。任务台的 `task.accepted` 回调叫醒 agent 后自动合并（先确认这条任务属于当前项目，是才操作 PR）。详见 `SKILL.md` 的 `## Pull requests`。
+
+**规则、Skill 和仓库**（全局）：创建任何 Rule 或 Skill 之前，先判断该写成哪一种，给出建议并等 Jeffrey 确认，确认前不创建任何文件。项目规则（`AGENTS.md`、`CLAUDE.md`、`.mdc`）和大仓库探索由 `SKILL.md` 路由到 `references/project-rules.md` 和 `references/repo-exploration.md`，一次任务只读一份。Skill 的结构和配套文件归 `jeffrey-skills-check-skill` 管，不在这里。体检（`/skill-review`）和 token 用量（`/tokenreview`）是全局命令，不属于本 skill。详见 `SKILL.md` 的 `## Rules, Skills and repos` 和 `## Global commands`。
 
 **每次更新 skill 都必须推到 GitHub**：先查原文，已有内容就改原文、不要往文末堆；改完必须立刻推送，不能只留在本地。Skill 要有 GitHub 仓。这条在任何环境都一样：没有仓就先去建，能建就必须建并推送；只有真的建不了，才提醒 Jeffrey 去建（告诉他仓库名／地址），不能当已经上了 GitHub。
 
@@ -40,7 +42,8 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 - `README.md` — English（GitHub 默认）
 - `README.zh.md` — 中文（本文件）
-- `SKILL.md` — 入口（操作规则、工作流程、模型选择和 PR 处理已写入，其余待补）
-- `references/` — 分节正文（待补）
+- `SKILL.md` — 入口（操作规则、工作流程、模型选择、PR 处理和「先分类再创建」已写入，其余待补）
+- `references/` — `rule-vs-skill.md`、`project-rules.md`、`repo-exploration.md`
+- `examples/` — `claude-md-adapter.md`、`project-rule-bootstrap.mdc`
 - `scripts/` — 可选脚本（暂无）
 - `local.example.md` → 各机器上的 `local.md`

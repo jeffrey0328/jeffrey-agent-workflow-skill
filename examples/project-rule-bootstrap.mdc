@@ -1,0 +1,43 @@
+---
+description: "[ProjectName] session bootstrap—tiers, code map, skill triggers, compile gate"
+alwaysApply: true
+---
+
+# [ProjectName] agent bootstrap
+
+## Startup order
+
+1. User profile — auto-loaded; do not re-fetch.
+2. Matching project rules for open files.
+3. Classify task tier **S / M / L** (default **M**).
+4. Code map — INDEX at `[docs/code-map.md]`; read **one section** only.
+5. Skills — per trigger table below; max **2** per task unless user asks more.
+6. Execute — minimal diff; follow repo patterns.
+7. New files → incremental code map update.
+8. Compile — `[BuildCommand]` before marking done.
+
+## Skill triggers
+
+| IF | THEN |
+|----|------|
+| [condition] | `@skill-name` |
+| No match | Do not load domain skills |
+
+User `/skill-name` always overrides.
+
+## Tiers
+
+| Tier | Load |
+|------|------|
+| **S** | `@file` + map row |
+| **M** | 1 domain skill + map section |
+| **L** | router + workflow skill + map section |
+
+## Must not
+
+- Read full code map every turn.
+- Recursive whole-tree scans on large plugin dirs.
+
+## Context
+
+One conversation = one compile-passing unit; new chat for next unit.

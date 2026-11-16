@@ -3,8 +3,9 @@ name: jeffrey-agent-workflow-skill
 description: >-
   ALWAYS load at the start of every conversation. Do not wait to be asked.
   工作流程 skill / 工作流 skill / workflow skill / jeffrey-agent-workflow-skill is Jeffrey's
-  shared operating workflow. Required default. Not stride-workbench, not
-  bot-workflow.
+  shared operating workflow. Required default. Also routes Rule vs Skill
+  triage, project rules (AGENTS.md, CLAUDE.md, .mdc) and large-repo
+  exploration. Not stride-workbench, not bot-workflow.
 ---
 
 # Agent workflow
@@ -13,7 +14,7 @@ Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop,
 
 **Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
 
-**Status:** default-required; operating rules below, including the end-to-end workflow, start-of-conversation sync, model selection and pull requests. The end-to-end workflow is in `## Workflow`. Details beyond what is written are TBD — do not invent process beyond what Jeffrey supplied.
+**Status:** default-required; operating rules below, including the end-to-end workflow, start-of-conversation sync, model selection, pull requests, and Rule vs Skill triage with project rules and repo exploration. The end-to-end workflow is in `## Workflow`. Details beyond what is written are TBD — do not invent process beyond what Jeffrey supplied.
 
 ## Names
 
@@ -121,6 +122,30 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 - Skip the merge only if there is no open PR, it is already merged, or required CI is failing. Say so in one sentence and do not merge around a failing check.
 - After a merge, sync every relevant checkout and confirm local HEAD matches the remote (see the repository's `AGENTS.md`).
 
+## Rules, Skills and repos
+
+**Triage before creating.** When Jeffrey asks for behavior guidance, decide Rule or Skill first, recommend one with a one-sentence reason, and wait for his confirmation. Create no files until he confirms. This holds even when the request would also match the built-in `create-rule` or `create-skill`. Criteria and the Rule creation steps: `references/rule-vs-skill.md`.
+
+Read **one** reference per task (Grep `^## ` and read only the needed section); do not preload them.
+
+| User intent | Read first |
+| --- | --- |
+| Rule vs Skill, 创建规则, `.mdc` | `references/rule-vs-skill.md` |
+| Project rules, AGENTS.md, CLAUDE.md, the project rules directory | `references/project-rules.md` |
+| Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
+| Create or edit a Skill (shape, README, Review companions) | `/jeffrey-skills-check-skill` |
+
+Routine UE C++ gameplay goes to `jeffrey-ue-dev-skill`, not here.
+
+## Global commands
+
+These are global commands, not part of any skill. Run them directly.
+
+| Command | Action |
+| --- | --- |
+| `/skill-review` | Skills 总览 / 体检 (fleet check). With `/<skill>` in the same message: that skill's page only |
+| `/tokenreview` | Token usage page |
+
 ## Not this skill
 
 | Topic | Where it lives |
@@ -128,7 +153,7 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 | 任务台 / Stride split, evidence, auto-process | `stride-workbench` |
 | Bot fleet Git / roles / notify | `bot-workflow` |
 | Capture, screenshot, local Codex jobs | `agent-toolbox` |
-| Skills + Git CLI auth on Jeffrey's machine | `jeffrey-workflow-skill` |
+| Skill shape, README and Review companions, `/skill-review` preflight | `jeffrey-skills-check-skill` |
 | Product-only rules (checkout, packaging) | that product's `AGENTS.md` |
 
 ## Layout
@@ -137,8 +162,9 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 | --- | --- |
 | `README.md` | English README (GitHub default); top link jumps to Chinese |
 | `README.zh.md` | Chinese README (Jeffrey) |
-| `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, model selection, pull requests |
-| `references/` | Detailed sections, added as content lands |
+| `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, model selection, pull requests, Rule vs Skill triage |
+| `references/` | `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md` |
+| `examples/` | `claude-md-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
 | `scripts/` | Optional helpers, none yet |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
 
