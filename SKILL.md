@@ -16,22 +16,6 @@ Shared **operating workflow** skill for Jeffrey's agents (Cursor Cloud, desktop,
 
 **Status:** default-required; operating rules below, including the end-to-end workflow, start-of-conversation sync, model selection, pull requests, and Rule vs Skill triage with project rules and repo exploration. The end-to-end workflow is in `## Workflow`. Details beyond what is written are TBD — do not invent process beyond what Jeffrey supplied.
 
-## Names
-
-Spoken names for **this** skill (also in YAML `description` above):
-
-- 工作流程 skill
-- 工作流 skill
-- workflow skill
-- jeffrey-agent-workflow-skill
-- `/jeffrey-agent-workflow-skill`
-
-Not `stride-workbench`. Not `bot-workflow`.
-
-**Every skill** records its own spoken names in **its own** `SKILL.md` only: YAML `description` (required for matching) and a `## Names` section. To look up a 叫法, open that skill's `SKILL.md`. Do not copy spoken names into `.mdc` files or into a product `AGENTS.md`. When creating a skill, **ask Jeffrey for 叫法 first** — do not invent them.
-
-**How matching works:** Cursor matches skills from the YAML `description` on each `SKILL.md`. Put every spoken name in that field so a Chinese-only invoke still loads the skill. `.mdc` is not a name catalog.
-
 ## Workflow
 
 How a project runs from zero to merged. Follow these stages in order.
@@ -46,26 +30,22 @@ How a project runs from zero to merged. Follow these stages in order.
 
 If Jeffrey raises a problem in conversation, that is feedback: record it, execute against it, run the check again, then submit again. For project work, recording feedback on the 任务台 is `stride-workbench` § Feedback, not repeated here.
 
+## Asking Jeffrey
+
+Global rule. When a question has a yes/no answer or a small set of likely answers, ask it with the question card (`AskQuestion`, where the agent has it) and preset those options. Jeffrey can still type his own answer on the card. Open-ended questions (for example asking for a name) stay as plain conversation.
+
 ## Updating skills
 
-**Every skill update must be pushed to GitHub on the same turn.** Do not wait for Jeffrey to say push. A skill lives on GitHub. Local-only or symlink-only updates are not done.
-
-**No repo yet.** Same rule on every machine and every agent (Cloud, desktop, and others). Do not skip create because another environment could not create.
-
-1. **Create** the private GitHub repository. If create is possible, do it — do not only check, and do not remind Jeffrey instead of creating.
-2. If create succeeds, push this turn.
-3. **Remind Jeffrey only if create actually failed.** Give the intended repo name/URL. Do not treat local-only as done.
+**After every skill update, ask Jeffrey** (as a yes/no card, see **Asking Jeffrey**). Tell him what changed and ask whether to push. Commit and push to GitHub only after he agrees; the same goes for creating a missing repo (give the intended repo name/URL and ask first). Applies on every machine and every agent (Cloud, desktop, and others).
 
 **Edit the original, do not append.** Before changing a skill, read the current `SKILL.md` (and related files). If the topic already exists, update or iterate that passage **in place**. Do not add a new block at the end. Append only when that topic does not exist yet.
 
-**Every update: check README.** Read `README.md` (English, GitHub default) and `README.zh.md` (Chinese). Jeffrey reads the Chinese README. Update both if this change makes them incomplete or outdated. Keep the two files in sync. Do not skip this.
+Where to edit:
 
-Then:
+1. Edit the **canonical git repo** of that skill: the one GitHub checkout (see **Install paths**; `~/.cursor/skills/<name>` is that checkout, or a link to it on Cloud). Keep a single copy (no project hook copies, no Codex or Bot copies).
+2. If `~/.cursor/skills/<name>` is a symlink, the repo it points to is the one to commit and push.
 
-1. Edit the **canonical git repo** of that skill: the one GitHub checkout (see **Install paths**; `~/.cursor/skills/<name>` is that checkout, or a link to it on Cloud). Do not keep other copies (no project hook copies, no Codex or Bot copies).
-2. Check README as above, then commit the change in that skill repo.
-3. `git push` to GitHub before the turn ends. Local-only or symlink-only updates are not done.
-4. If `~/.cursor/skills/<name>` is a symlink, commit and push the repo it points to.
+Skill shape, README and companion files, 叫法 and file language are decided by `/jeffrey-skills-check-skill`; read its `skill-authoring.md` when editing any skill.
 
 This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`) and to every other skill.
 
@@ -146,16 +126,6 @@ These are global commands, not part of any skill. Run them directly.
 | `/skill-review` | Skills 总览 / 体检 (fleet check). With `/<skill>` in the same message: that skill's page only |
 | `/tokenreview` | Token usage page |
 
-## Not this skill
-
-| Topic | Where it lives |
-| --- | --- |
-| 任务台 / Stride split, evidence, auto-process | `stride-workbench` |
-| Bot fleet Git / roles / notify | `bot-workflow` |
-| Capture, screenshot, local Codex jobs | `agent-toolbox` |
-| Skill shape, README and Review companions, `/skill-review` preflight | `jeffrey-skills-check-skill` |
-| Product-only rules (checkout, packaging) | that product's `AGENTS.md` |
-
 ## Layout
 
 | Path | Role |
@@ -178,18 +148,6 @@ Repo: `https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`
 
 Only one checkout per machine. On Jeffrey's machine it is `~/.cursor/skills/jeffrey-agent-workflow-skill`; if it is missing, clone the repo there. On Cloud it is `/agent/repos/jeffrey-agent-workflow-skill`, and `~/.cursor/skills/jeffrey-agent-workflow-skill` is a link to it (created by the project's sync script). Edit and push in that one checkout. Do not keep other copies (no project `.cursor/skills`, no Codex or Bot paths).
 
-## Creating and writing a skill
-
-When creating a **new** skill, do these blocks. Do not skip. This applies to every skill.
-
-1. **Ask for 叫法.** Ask Jeffrey what spoken names the skill should answer to. Do not invent 叫法. Write them only in that skill's `SKILL.md` (YAML `description` + `## Names`). Cursor matches on `description`. Do not copy names into `.mdc`.
-2. **README.** Write `README.md` in English (GitHub default) and `README.zh.md` in Chinese (Jeffrey reads this). Language switch at the top of each so one click from English jumps to Chinese: `[English](README.md) · [中文](README.zh.md)`.
-3. **English everywhere else.** `SKILL.md`, `AGENTS.md`, `references/`, `DEVLOG.md`, headings, body: English wherever possible. YAML `description` still includes this skill's spoken names.
-4. **GitHub.** Every skill lives on GitHub. If there is no repo yet, follow **Updating skills**: create it when that is possible; remind Jeffrey only when create failed. Then edit in place, check README, push the same turn.
-5. **Every update: check README.** After any skill change, read `README.md` and `README.zh.md` and update them if incomplete or outdated. Jeffrey reads the Chinese README. Do not skip this.
-
-Speak to Jeffrey in his language. On later updates: check README, edit in place, push. Do not ship a skill change whose README is stale.
-
 ## Projects
 
 A **product / project** repo (not a skill) has two Chinese files Jeffrey reads. Everything else in that repo is English.
@@ -199,4 +157,4 @@ A **product / project** repo (not a skill) has two Chinese files Jeffrey reads. 
 
 On every project update: check whether `README.md` still describes the project; update `DEVLOG.md` so current progress is not stale. Do not skip this.
 
-Do not add an English skill-style README pair unless Jeffrey asks. Skills use English `README.md` + Chinese `README.zh.md`; projects keep a Chinese `README.md` by default.
+Do not add an English skill-style README pair unless Jeffrey asks. A skill's own README and file language follow `/jeffrey-skills-check-skill`; a project keeps a Chinese `README.md` by default.

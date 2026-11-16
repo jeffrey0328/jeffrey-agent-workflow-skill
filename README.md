@@ -16,19 +16,17 @@ Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffr
 
 **Rules, Skills and repos** (global): before creating any Rule or Skill, triage which one it is, recommend it, and wait for Jeffrey's confirmation; no files until he confirms. Project rules (`AGENTS.md`, `CLAUDE.md`, `.mdc`) and large-repo exploration are routed from `SKILL.md` to `references/project-rules.md` and `references/repo-exploration.md`, one reference per task. Skill shape and companion files belong to `jeffrey-skills-check-skill`, not here. Skills 总览 (`/skill-review`) and token usage (`/tokenreview`) are global commands, not part of this skill. See `## Rules, Skills and repos` and `## Global commands` in `SKILL.md`.
 
-**Every skill update must be pushed to GitHub** on the same turn. Read the current text first; if the topic exists, edit it in place (do not append). Do not leave updates only local. A skill lives on GitHub. Same on every machine: if there is no repo yet, create it when that is possible; remind Jeffrey only when create actually failed (give the intended name/URL).
+**Asking Jeffrey** (global): a question with a yes/no answer or a few likely answers goes on the question card with preset options; open-ended questions stay as plain conversation. See `## Asking Jeffrey` in `SKILL.md`.
 
-**Creating a skill** (do every block): ask Jeffrey for 叫法 first (write them in that skill's `SKILL.md`; do not invent; do not copy into `.mdc`) → English `README.md` (GitHub default) and Chinese `README.zh.md` with a top link to jump to Chinese → English everywhere else → push to GitHub the same turn.
+**After every skill update, the agent asks Jeffrey** (as a card) whether to push; it commits and pushes to GitHub only after he agrees (creating a missing repo is asked first too). Read the current text first; if the topic exists, edit it in place (do not append).
 
-**Every update: check README.** Jeffrey reads the Chinese README. After any skill change, read both `README.md` and `README.zh.md` and update them if incomplete or outdated. Do not skip this.
+**Skill shape, README and companion files, 叫法 and file language** are decided by `/jeffrey-skills-check-skill` (`skill-authoring.md`), not here.
 
 **Product / project repos** (not skills): Chinese `README.md` says what the project is for; Chinese `DEVLOG.md` (开发日志) records how far it has gotten; everything else is English. Check both on every update. Do not add an English README unless Jeffrey asks.
 
 - Skill id / frontmatter `name`: `jeffrey-agent-workflow-skill`
-- Spoken names: see `## Names` in this repo's `SKILL.md`
+- Spoken names: see the YAML `description` in this repo's `SKILL.md`
 - Repo: https://github.com/jeffrey0328/jeffrey-agent-workflow-skill (private)
-
-Not a 任务台 skill and not `bot-workflow`. Task-board process stays in `stride-workbench`.
 
 ## Install paths
 

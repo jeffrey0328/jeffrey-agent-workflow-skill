@@ -2,6 +2,13 @@
 
 ## 2026-11-16
 
+- Added `## Asking Jeffrey` to `SKILL.md` as a global rule (Jeffrey): a question with a yes/no answer or a few likely answers is asked on the question card (`AskQuestion`) with preset options; open-ended questions stay as plain conversation. `## Updating skills` now asks its push question that way. Updated both READMEs.
+
+- `## Updating skills`: replaced "push the same turn" with "ask Jeffrey after every skill update; commit and push only after he agrees". Creating a missing repo is asked first too. Dropped the "check README" paragraph and the create-repo-if-possible steps; edit-in-place and the canonical-checkout rules stay. `AGENTS.md` and both READMEs updated to match.
+- Removed `## Not this skill` (Jeffrey: not needed) and the matching "not a 任务台 skill" lines in both READMEs. The frontmatter `description` still says "Not stride-workbench, not bot-workflow."
+- Removed `## Creating and writing a skill`; `## Projects` keeps only the project rules. Skill shape, README and companion files, 叫法 and file language moved to `jeffrey-skills-check-skill` (`skill-authoring.md` § Spoken names, § Language).
+- Spoken names (叫法) live only in the YAML `description` (Jeffrey): removed the `## Names` section from `SKILL.md`; `AGENTS.md` and both READMEs now point at `description`. The 2026-11-13 entry below describes the earlier rule and is kept as history.
+
 - Took over the content of `jeffrey-workflow-skill`, which is being retired. Rule vs Skill triage ("triage and confirm before creating") is now in `SKILL.md` under `## Rules, Skills and repos`, with `references/rule-vs-skill.md`. Project rules (`references/project-rules.md`, `examples/claude-md-adapter.md`, `examples/project-rule-bootstrap.mdc`) and large-repo exploration (`references/repo-exploration.md`) moved here unchanged except for pointers. Removed `references/placeholder.md`.
 - The Skill companion-file requirement (README pair, Review pages, `tag.txt`, `kind.txt`) is not restated here; it lives in `jeffrey-skills-check-skill`. In `rule-vs-skill.md` the Skill "Structure" row now points there instead of listing the files.
 - `SKILL.md` gained `## Global commands`: `/skill-review` (Skills 总览 / 体检) and `/tokenreview` (token usage) are global commands, not part of any skill.
