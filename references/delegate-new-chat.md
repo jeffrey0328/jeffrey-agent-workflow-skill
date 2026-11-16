@@ -4,11 +4,17 @@ Use this for **pure execution**: the plan is decided and what is left is carryin
 
 ## When to delegate
 
-Delegate only pure execution, and only when writing the Handoff costs clearly less than doing the work yourself. Before you write one, estimate both.
+Delegate only pure execution. Two cases qualify.
 
-- If you already know the exact edits, or the Handoff would have to spell out every step, path, and check, the Handoff is about as much work as the task (or more). Do it yourself.
-- Delegate mechanical work with a short Handoff: copy, move, rename, bulk edit, run and report.
-- Judgment calls, design, and skill edits are not pure execution. The parent does them, whatever the Handoff size.
+1. **No thinking needed.** Delegate right away, without comparing Handoff cost, when the task needs no judgment and no plan drawn up beforehand. All of these hold:
+   - The edit is already explicit (what to change, where, to what).
+   - Nothing has to be decided or designed before starting.
+   - One test or check run after the work tells whether the result is right.
+2. **Plan decided, Handoff cheaper.** Any other pure execution (plan decided, only carrying it out is left) goes only when writing the Handoff costs clearly less than doing the work yourself. Estimate both first.
+   - If you already know the exact edits, or the Handoff would have to spell out every step, path, and check, the Handoff is about as much work as the task (or more). Do it yourself.
+   - Mechanical work with a short Handoff (copy, move, rename, bulk edit, run and report) goes.
+
+Judgment calls, design, and skill edits are not pure execution. The parent does them, whatever the Handoff size.
 
 ## What each piece does
 

@@ -8,8 +8,7 @@ Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffr
 
 **Workflow** (global): align requirements with Jeffrey → split into tasks → do tasks one at a time → execute → check → submit for review → merge the PR once review passes; feedback in conversation loops back to execute and check. See `## Workflow` in `SKILL.md`.
 
-**Pure execution** (global): a subagent cannot switch model here, so pure execution (plan decided, only carrying it out left) can go to a new chat that Jeffrey starts on the model he picks. The agent writes a Handoff plan file, pre-fills the prompt with the deeplink, Jeffrey picks the model and sends, the agent watches the transcript until the turn ends and verifies the result itself. Only worth it when writing the Handoff costs clearly less than doing the work; otherwise the agent does it itself. See 
-eferences/delegate-new-chat.md.
+**Pure execution** (global): a subagent cannot switch model here, so pure execution (plan decided, only carrying it out left) can go to a new chat that Jeffrey starts on the model he picks. The agent writes a Handoff plan file, pre-fills the prompt with the deeplink, Jeffrey picks the model and sends, the agent watches the transcript until the turn ends and verifies the result itself. A task that needs no thinking (the edit is explicit, nothing to decide or plan first, one test shows whether it is right) goes right away; other pure execution goes only when writing the Handoff costs clearly less than doing the work, otherwise the agent does it itself. See `references/delegate-new-chat.md`.
 
 **Start of conversation** (global): Cloud VMs boot from a snapshot, so on the first turn fast-forward every checkout you will use (skills and the project repo) to the GitHub default branch, then re-read anything that changed. Read a skill only after the sync is verified as successful, not merely run. See `## Start of conversation` in `SKILL.md`.
 

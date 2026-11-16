@@ -2,6 +2,8 @@
 
 ## 2026-11-16
 
+- `references/delegate-new-chat.md` § When to delegate now has two cases (Jeffrey): a task that needs no thinking (explicit edit, nothing to decide or plan first, one test shows right or wrong) goes to a new chat right away, without the Handoff-cost comparison; other pure execution still goes only when the Handoff costs clearly less. Workflow step 4 in `SKILL.md` and both READMEs say the same. Also repaired a stray control character that had broken the `references/` path in `README.md`.
+
 - No specific agent app names or project names in this skill (Jeffrey): `project-rules.md` now says "adapter file" / "agent-specific" instead of naming agents, and uses `<Project>` / `<Plugin>` placeholders instead of real project and plugin names. `examples/claude-md-adapter.md` renamed to `examples/agent-adapter.md` and rewritten agent-neutral. `SKILL.md`, both READMEs, `delegate-new-chat.md` and the script comments say "the current agent app" and `<skills path>` instead of app names and app directories. Left as identifiers: the `cursor://` prompt deeplink, the transcripts path read by `watch-new-chat.ps1`, and the hyphenated command id in the push sentence. The rule itself lives in `jeffrey-skills-check-skill/references/skill-authoring.md` § Agent-app names (list extended; project names added). Older entries below still name apps in their history text.
 
 - "Edit the original, do not append" in `SKILL.md` (`## Updating skills`) is now a global rule for any content update, not only skills (Jeffrey): read the original first; update an existing topic in place; if the topic is new, add it at the fitting section, not by default at the end. `references/project-rules.md` §9 step 1 and 2 say the same for project rules.
