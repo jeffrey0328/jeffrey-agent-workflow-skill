@@ -27,6 +27,19 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
    - **Rule** → Rule creation workflow below.
    - **Skill** → **`jeffrey-skills-check-skill/references/skill-authoring.md`**.
 
+## Where agent-specific content lives
+
+Content that only one agent app understands never goes into the shared parts. Shared parts hold only what every agent app reads: skills, plugins, and `AGENTS.md`.
+
+| Content | Home |
+| --- | --- |
+| Rule, script, command or hook for one agent app, outside any skill | That app's own config repo (one repo per agent app, no branches), in its global config directory, not in a project |
+| Agent-only part of a skill that several agent apps share | A per-agent branch `agent/<agent>` of that skill's own repo (not `<agent>` alone: a remote can already hold `<agent>/...` branches, and git cannot hold both), as one `<agent>-spec.md` in the skill folder (naming rule: `jeffrey-skills-check-skill` `skill-authoring.md` § Agent-specific spec file). `SKILL.md` indexes it by the naming rule only. The skill repo is referenced by several skills parent repos (one per agent app); each parent pins its own branch. Files and rules that belong to that part go on the same branch |
+| Skill for one agent app only | That app's skills parent repo |
+| What every agent app reads | The shared parts: skill on the default branch, plugin, `AGENTS.md` |
+
+A shared skill mentions an agent-specific procedure only generically ("the current agent app's procedure") and points to where it lives.
+
 ## Rule creation workflow
 
 **A. Gather requirements**
