@@ -91,10 +91,12 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 | What the PR is | When to merge | Who merges |
 | --- | --- | --- |
 | Project work tracked on the 任务台 | As soon as the 任务台 task is accepted (`review_state=accepted` / 通过) | The agent, into `main` |
-| Everything else: skill edits, other repositories, workspace or config changes, anything with no 任务台 task | As soon as Jeffrey has checked the change with the agent in conversation and has no objection | The agent, into the repo's default branch |
+| Everything else: skill edits, other repositories, workspace or config changes, anything with no 任务台 task | As soon as Jeffrey has been told in conversation what the change holds and agreed (or had already confirmed that same content) | The agent, into the repo's default branch |
 
 - Project work: find the PR by task id in its title or body, or by the branch the task used. Squash unless the PR says otherwise. Do this before starting the next task.
-- Non-project work: do not look for a 任务台 task. Agree the intent with Jeffrey first (what changes and why). Once he has looked and is fine with it, merge without asking again.
+- Non-project work: do not look for a 任务台 task. Jeffrey does not read PRs, so what is being merged is told to him in conversation: the files, each item added or changed written out one by one (not "13 items" or "some decisions"), and why. Never point him to the PR instead.
+    - Content he has not confirmed yet: tell him that, then merge once he agrees.
+    - Content he already confirmed in conversation (for example the answers he gave on the cards that produced it): do not ask again. Merge, then say in a sentence or two what was merged. Asking again about content he already confirmed is a mistake.
 - Callback: when a 任务台 webhook reports `task.accepted`, the woken agent merges the PR right away, then follows the project's own dispatch steps. Nobody has to ask. The webhook itself has no project filter (`project_id` null is normal), so first check whether the accepted task belongs to the current project: take `task_id` / `project_id` from the event, `show_task` it, and compare with the project this repository is tracked as. If it is the current project, find and merge its PR. If it is another project, do nothing.
 - Skip the merge only if there is no open PR, it is already merged, or required CI is failing. Say so in one sentence and do not merge around a failing check.
 - After a merge, sync every relevant checkout and confirm local HEAD matches the remote (see the repository's `AGENTS.md`).
