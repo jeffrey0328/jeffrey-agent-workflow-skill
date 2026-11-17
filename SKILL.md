@@ -20,11 +20,11 @@ Shared **operating workflow** skill for Jeffrey's agents (cloud, desktop, and ot
 
 How a project runs from zero to merged. Follow these stages in order.
 
-1. **Align requirements.** Starting from nothing, the agent works through the requirements with Jeffrey in conversation until they are agreed.
-2. **Split into tasks.** Once the requirements are agreed, the agent splits the work into tasks, from the requirements plus this skill and `stride-workbench`. For project work the tasks live on the 任务台. No confirmation from Jeffrey is needed after the split: agreeing the big direction in step 1 is enough. If a split turns out wrong, iterate; the aim is to keep improving this skill and `stride-workbench` so splitting gets more automatic.
-3. **Do the tasks one at a time.** Take a task, finish it through the stages below, then take the next.
-4. **Execute.** Do the task. Pure execution can go to a new chat that Jeffrey starts on the model he picks: a task that needs no thinking (explicit edit, nothing to decide or plan first, one test shows right or wrong) goes right away; other pure execution (plan decided, only carrying it out is left) goes only when writing the Handoff costs clearly less than doing it yourself: `references/delegate-new-chat.md`.
-5. **Check.** When execution is done, run a check pass on the result.
+1. **Align requirements, then settle the decisions.** Starting from nothing, the agent works through the requirements with Jeffrey in conversation until they are agreed. Before splitting, it lists every decision that execution would otherwise have to make (scope, architecture route, interface, library or tool choice, edge-case behavior, anything that needs his environment) and asks Jeffrey the ones that are his, on the question card or numbered in conversation, until none blocks the split. Technical details the agent settles itself and records. The goal: execution makes no decisions.
+2. **Split into tasks.** Once the decisions are settled, the agent splits the work into as many small pure-execution tasks as possible and few advanced ones, from the requirements plus this skill and `stride-workbench` (§ Split into tasks, § Handoff and checks). For project work the tasks live on the 任务台. Each task carries its tier (`执行档位：纯执行` or `执行档位：高级`); each pure-execution task gets a Handoff plan and script checks written by the advanced model, and project-only check scripts are decided right after the split. No confirmation from Jeffrey is needed after the split: agreeing the big direction and answering the decision questions in step 1 is enough. If a split turns out wrong, iterate; the aim is to keep improving this skill and `stride-workbench` so splitting gets more automatic.
+3. **Do the tasks one at a time.** Take a task, finish it through the stages below, then take the next. For project work tracked on the 任务台 (Stride), one main chat drives the progress and starts every task in a new chat of its own, with a marked deeplink: `references/delegate-new-chat.md` § Stride tasks.
+4. **Execute.** Do the task. Pure execution can go to a new chat that Jeffrey starts on the model he picks: a task that needs no thinking (explicit edit, nothing to decide or plan first, one test shows right or wrong) goes right away; other pure execution (plan decided, only carrying it out is left) goes only when writing the Handoff costs clearly less than doing it yourself; a 任务台 task tagged 纯执行 always goes, because its Handoff was written at split time: `references/delegate-new-chat.md`. An executor that meets a decision the Handoff does not settle stops and reports.
+5. **Check.** When execution is done, run a check pass on the result. Checks a script can settle are run by the pure-execution model with the prepared script (`stride-toolbox` `run_checks.py`); the advanced model judges only what no script covers.
 6. **Submit for review.** Only a task whose check passes goes to review. For project work, review is acceptance on the 任务台. For anything else, review is Jeffrey agreeing in conversation.
 7. **Merge.** Once review passes, the agent merges the PR (see **Pull requests**).
 
@@ -74,6 +74,16 @@ Read a skill file only after you have confirmed it is the synced, latest version
 - If either check fails, what you would read is a stale copy. Do not treat it as current rules. Fix the sync first, then read.
 - Real case (2026-11-15): a snapshot about 8 hours old still carried the previous rule text although the new rule had already been pushed to `main`. A new conversation read the old text as current.
 
+## Git workflow
+
+Global rule (Jeffrey 2026-11-17). Applies to every project repository. A project's `AGENTS.md` only adds what is specific to that project.
+
+- Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats.
+- Never edit the default branch (`main`) directly.
+- Before any piece of work, push any existing uncommitted changes (on their own branch and PR). Then create a new branch from the latest default branch, do the work there, open a PR, and merge it (see **Pull requests**).
+- After the PR is merged, switch back to the default branch and update it to the latest (`git pull --ff-only`) before the next piece of work. Delete the merged branch.
+- Do not sweep unrelated changes into a commit: stage only the files that belong to this piece of work.
+
 ## Pull requests
 
 Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任务台 (project work) or by agreeing with the agent in conversation (everything else). The agent merges the PR itself; do not wait for a separate "merge it" message.
@@ -100,7 +110,7 @@ Read **one** reference per task (Grep `^## ` and read only the needed section); 
 | Rule vs Skill, 创建规则, `.mdc` | `references/rule-vs-skill.md` |
 | Project rules, AGENTS.md, agent-specific adapter files, the project rules directory. Projects keep neutral `AGENTS.md` + `.agents/`; agent-specific files only for content that agent alone needs (`§1.0`) | `references/project-rules.md` |
 | Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
-| Hand pure execution to a new chat (deeplink, watch it) | `references/delegate-new-chat.md` |
+| Hand pure execution or a Stride task to a new chat (deeplink, watch it) | `references/delegate-new-chat.md` |
 | Create or edit a Skill (shape, README, Review companions) | `/jeffrey-skills-check-skill` |
 
 Routine UE C++ gameplay goes to `jeffrey-ue-dev-skill`, not here.

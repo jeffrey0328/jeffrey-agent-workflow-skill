@@ -1,6 +1,14 @@
 # DEVLOG
 
+## 2026-11-17
+
+- Added `## Git workflow` to `SKILL.md` (Jeffrey): one project folder, no extra folders or worktrees; never edit the default branch; push existing changes first, then branch from the latest default branch per piece of work, PR and merge, switch back and update, delete the merged branch; stage only files that belong to the work. It is a global rule, so it lives here and not in any project's `AGENTS.md`. Both READMEs updated.
+
+- Workflow now front-loads decisions and maximizes pure-execution tasks (Jeffrey). Step 1 adds a decision sweep: before splitting, list every decision execution would otherwise make and ask Jeffrey the ones that are his. Step 2 splits into many small pure-execution tasks and few advanced ones; each task carries its tier, each pure-execution task a Handoff and script checks, and project-only check scripts are decided right after the split (rules in `stride-workbench` § Split into tasks and § Handoff and checks; tools in `stride-toolbox` `references/task-checks.md`). Step 4: a 任务台 task tagged 纯执行 always goes to a new chat. Step 5: script-checkable checks are run by the pure-execution model; the advanced model judges only the rest. `references/delegate-new-chat.md`: new **When to delegate** case 3 (tagged 任务台 task, no Handoff-cost comparison); § Stride tasks reads the mark from the stored tier instead of deciding at dispatch, and describes the pure-execution executor protocol. Why: all 18 unfinished tasks of one project came out as advanced because tasks were cut by feature, there was no plan step between split and dispatch, and the tier was only guessed at dispatch. Both READMEs updated.
+
 ## 2026-11-16
+
+- Stride tasks now run one chat per task (Jeffrey): a main chat drives the progress and is the only one that starts task chats, through the deeplink. The prompt begins with a mark, `【纯执行】` (task needs no thinking) or `【高级】` (everything else), so Jeffrey picks the matching model. The task chat keeps the task through feedback until accepted; merging and the next task follow **Pull requests** (the `task.accepted` webhook). Added `## Stride tasks: one chat per task` to `references/delegate-new-chat.md`; Workflow step 3 and the route-table row in `SKILL.md`, both READMEs updated.
 
 - Added `## Unrelated input` to `SKILL.md` (Jeffrey): one conversation does one thing or a few related things. A new message clearly unrelated to what the conversation has done is not started; the agent says so and pre-fills it into a new chat with `scripts/open-new-chat.ps1` (Jeffrey sends it). When unsure it asks on the card; when related it continues. No small-task exception. The first message never counts as unrelated. Both READMEs updated.
 
