@@ -13,24 +13,21 @@ Windows only as written. The scripts are in this skill folder: `<skill dir>/scri
 
 `scripts/open-new-chat.ps1` picks the path automatically and prints `CREATED …` or `FALLBACK …`. The mod repo is `https://github.com/jeffrey0328/cursor-customize`; after a Cursor update re-run its `scripts/apply.ps1` and restart Cursor. If the API fails, tell Jeffrey to re-apply, then continue with the fallback.
 
-## Model selection (Jeffrey 2026-11-18)
+## Model selection
 
-The new chat's model follows the task tier, passed as `-ModelName`:
-
-| Tier | Model |
-| --- | --- |
-| 【纯执行】 | `deepseek-v4.1-flash-1017` |
-| 【高级】 | `qwen4-max` |
-
-Ad-hoc delegation with no tier: use the current chat's model (omit `-ModelName` to keep the window default, or query `GET /models` from the API info file). Jeffrey can override per dispatch.
+The tier→model map is configuration, not prose: `scripts/tier-models.json`
+(`pure`, `advanced`). Pass the tier as `-Tier pure|advanced`; the script
+resolves the model from that file. `-ModelName <name>` overrides the map for
+one dispatch. Jeffrey changes the map by asking the agent to edit the file
+(or per dispatch in conversation). Ad-hoc delegation with no tier: omit both
+to keep the window default, or query `GET /models` from the API info file.
 
 ## Steps — autochat path (CREATED)
 
 1. Write the Handoff first when the task needs one (`references/delegate-new-chat.md` § What each piece does).
-2. Run `scripts/open-new-chat.ps1 -PromptFile <handoff-prompt file> -ModelName <tier model>` **once**. Long prompts always go through `-PromptFile` (UTF-8). The script creates the chat, sets the model and sends; no confirmation from Jeffrey is needed — he approved full-auto delegation on 2026-11-18.
+2. Run `scripts/open-new-chat.ps1 -PromptFile <handoff-prompt file> -Tier <pure|advanced>` **once**. Long prompts always go through `-PromptFile` (UTF-8). The script creates the chat, sets the model and sends; no confirmation from Jeffrey is needed — he approved full-auto delegation on 2026-11-18.
 3. Tell Jeffrey in one sentence what was dispatched (task, model, composerId). Do not stop for confirmation.
-4. Start the watcher in the background right away: `scripts/watch-new-chat.ps1 -TranscriptsDir <project agent-transcripts dir> -SelfId <this chat id>`. The launch stamp is written by the open script, so detection works as before.
-5. Wait for `TURN_ENDED`, and only that. A quiet transcript is normal (batched writes, approval waits). Then verify the result yourself.
+4. Watching is opt-in (Jeffrey 2026-11-18): start `scripts/watch-new-chat.ps1` only when the conversation or the governing skill asks for it (e.g. the parent must verify the result before continuing). When started: `-TranscriptsDir <project agent-transcripts dir> -SelfId <this chat id>`; the launch stamp makes detection work as before. Wait for `TURN_ENDED`, and only that — a quiet transcript is normal (batched writes, approval waits). Then verify the result yourself.
 
 ## Steps — fallback path (FALLBACK)
 
