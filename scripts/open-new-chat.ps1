@@ -24,8 +24,13 @@
   UTF-8 file holding the prompt text.
 
 .PARAMETER ModelName
-  Model for the new chat (e.g. deepseek-v4.1-flash-1017, qwen4-max).
-  Omit to keep the window's current default.
+  Explicit model for the new chat (e.g. qwen4-max). Overrides -Tier.
+  Omit both to keep the window's current default.
+
+.PARAMETER Tier
+  Task tier: pure | advanced. Resolved to a model through
+  scripts/tier-models.json (the skill's configurable tier map).
+  Ignored when -ModelName is given.
 
 .PARAMETER NoSend
   Create and pre-fill only; do not submit.
@@ -44,6 +49,7 @@ param(
   [string]$Prompt,
   [string]$PromptFile,
   [string]$ModelName = '',
+  [ValidateSet('', 'pure', 'advanced')][string]$Tier = '',
   [switch]$NoSend,
   [string]$Mode = 'agent',
   [switch]$NoFallback
@@ -54,6 +60,14 @@ $ErrorActionPreference = 'Stop'
 if ($PromptFile) { $Prompt = [IO.File]::ReadAllText($PromptFile, [Text.Encoding]::UTF8) }
 if (-not $Prompt) { throw 'Give -Prompt or -PromptFile.' }
 $Prompt = $Prompt.Trim()
+
+if (-not $ModelName -and $Tier) {
+  $mapFile = Join-Path $PSScriptRoot 'tier-models.json'
+  if (-not (Test-Path $mapFile)) { throw "Tier map not found: $mapFile" }
+  $map = Get-Content $mapFile -Raw | ConvertFrom-Json
+  $ModelName = $map.$Tier
+  if (-not $ModelName) { throw "Tier '$Tier' has no model in $mapFile" }
+}
 
 $infoFile = Join-Path $env:USERPROFILE '.cursor-customize\api.json'
 $api = $null
