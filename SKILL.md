@@ -38,7 +38,7 @@ Global rule. When a question has a yes/no answer or a small set of likely answer
 
 Global rule. One conversation does one thing, or a few related things. Compare every new message from Jeffrey with what this conversation has already done. The first message of a conversation is never unrelated.
 
-- **Clearly unrelated** (different project, topic, and files; nothing carries over): do not start the work. Say in one sentence that it is unrelated, then open a new chat with the current agent app's new-chat procedure (`references/delegate-new-chat.md` § Agent-specific procedure), prompt `<his message, plus any path he gave>`. Tell him to create the chat and send it: opening only pre-fills, it never sends. Small tasks follow the same rule.
+- **Clearly unrelated** (different project, topic, and files; nothing carries over): do not start the work. Say in one sentence that it is unrelated, then open a new chat with the current agent app's new-chat procedure (`references/delegate-new-chat.md` § Agent-specific procedure), prompt `<his message, plus any path he gave>`. If the procedure created and sent the chat programmatically, say so and move on; if it only pre-filled, tell him to create the chat and send. Small tasks follow the same rule.
 - **Unsure** (some overlap, or you cannot tell): ask on the question card (see **Asking Jeffrey**) with two options, new chat or continue here. Follow his answer.
 - **Related** (same project, files, or goal; or a quick follow-up on what was just done): carry on here.
 
