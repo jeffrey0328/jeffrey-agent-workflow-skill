@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Create a new Cursor chat programmatically through the cursor-customize autochat
   HTTP API: new chat + model + prompt + send, no GUI, no manual clicks.
@@ -10,12 +10,11 @@
   POST /chat/create. The chat is created in the window the bridge extension
   runs in, on that window's workspace.
 
-  Falls back to the old deeplink pre-fill (open-new-chat.ps1 behavior) when the
-  API is unreachable, unless -NoFallback is given. Fallback output starts with
-  FALLBACK so the caller knows manual create/send is still required.
+  API only — there is no deeplink fallback. If the API is unreachable the script
+  fails; tell Jeffrey to re-run the mod's apply.ps1 and restart Cursor, then retry.
 
   The launch time is written to $env:TEMP\cursor-new-chat-launch.txt (UTC ISO
-  8601) exactly like open-new-chat.ps1, so watch-new-chat.ps1 works unchanged.
+  8601), so watch-new-chat.ps1 works unchanged.
 
 .PARAMETER Prompt
   Prompt text (any language). Use -PromptFile for long text.
@@ -28,9 +27,13 @@
   Omit both to keep the window's current default.
 
 .PARAMETER Tier
-  Task tier: pure | advanced. Resolved to a model through
-  scripts/tier-models.json (the skill's configurable tier map).
-  Ignored when -ModelName is given.
+  Task tier: pure | advanced. Resolved through the tier map: a project-level
+  .cursor-customize/tier-models.json overrides the skill default
+  scripts/tier-models.json, per tier key. Ignored when -ModelName is given.
+
+.PARAMETER ProjectRoot
+  Project root holding .cursor-customize/tier-models.json. Defaults to the
+  current directory. Only affects tier resolution.
 
 .PARAMETER NoSend
   Create and pre-fill only; do not submit.
@@ -38,21 +41,17 @@
 .PARAMETER Mode
   Unified mode: agent (default) | chat | edit.
 
-.PARAMETER NoFallback
-  Fail instead of falling back to the deeplink when the API is unreachable.
-
 .OUTPUTS
-  CREATED composerId=<id> model=<name> sent=<true|false>
-  or FALLBACK ... (deeplink pre-fill; user must create/send manually)
+  CREATED composerId=<id> model=<name> sent=<true|false> window=<id>
 #>
 param(
   [string]$Prompt,
   [string]$PromptFile,
   [string]$ModelName = '',
   [ValidateSet('', 'pure', 'advanced')][string]$Tier = '',
+  [string]$ProjectRoot = '',
   [switch]$NoSend,
-  [string]$Mode = 'agent',
-  [switch]$NoFallback
+  [string]$Mode = 'agent'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -62,11 +61,20 @@ if (-not $Prompt) { throw 'Give -Prompt or -PromptFile.' }
 $Prompt = $Prompt.Trim()
 
 if (-not $ModelName -and $Tier) {
+  # Default map: the skill's tier-models.json. Project override wins per key.
   $mapFile = Join-Path $PSScriptRoot 'tier-models.json'
   if (-not (Test-Path $mapFile)) { throw "Tier map not found: $mapFile" }
   $map = Get-Content $mapFile -Raw | ConvertFrom-Json
+  if (-not $ProjectRoot) { $ProjectRoot = (Get-Location).Path }
+  $projFile = Join-Path $ProjectRoot '.cursor-customize\tier-models.json'
+  $source = $mapFile
+  if (Test-Path $projFile) {
+    $proj = Get-Content $projFile -Raw | ConvertFrom-Json
+    if ($proj.$Tier) { $map.$Tier = $proj.$Tier; $source = $projFile }
+  }
   $ModelName = $map.$Tier
-  if (-not $ModelName) { throw "Tier '$Tier' has no model in $mapFile" }
+  if (-not $ModelName) { throw "Tier '$Tier' has no model in $mapFile (or project override $projFile)" }
+  Write-Host "Tier '$Tier' -> $ModelName (from $source)"
 }
 
 $infoFile = Join-Path $env:USERPROFILE '.cursor-customize\api.json'
@@ -74,21 +82,8 @@ $api = $null
 if (Test-Path $infoFile) {
   try { $api = Get-Content $infoFile -Raw | ConvertFrom-Json } catch { $api = $null }
 }
-
-function Invoke-DeeplinkFallback {
-  param([string]$Text)
-  $link = 'cursor://anysphere.cursor-deeplink/prompt?text=' + [uri]::EscapeDataString($Text)
-  if ($link.Length -gt 8000) { throw "Fallback link is $($link.Length) chars; keep it under 8000. Put the long text in a file and prompt the chat to read that file." }
-  $stamp = Join-Path $env:TEMP 'cursor-new-chat-launch.txt'
-  [IO.File]::WriteAllText($stamp, [DateTime]::UtcNow.ToString('o'))
-  Start-Process $link
-  "FALLBACK deeplink pre-fill only; user must create the chat, pick the model and send. length=$($link.Length)"
-}
-
 if (-not $api -or -not $api.port -or -not $api.token) {
-  if ($NoFallback) { throw "autochat API info not found: $infoFile. Is Cursor running with the cursor-customize mod applied?" }
-  Invoke-DeeplinkFallback -Text $Prompt
-  return
+  throw "autochat API info not found: $infoFile. Is Cursor running with the cursor-customize mod applied? Re-run the mod's scripts/apply.ps1 and restart Cursor, then retry."
 }
 
 $body = @{ text = $Prompt; mode = $Mode; autoSubmit = (-not $NoSend); focus = $true }
@@ -99,15 +94,9 @@ $bytes = [Text.Encoding]::UTF8.GetBytes($json)
 $stamp = Join-Path $env:TEMP 'cursor-new-chat-launch.txt'
 [IO.File]::WriteAllText($stamp, [DateTime]::UtcNow.ToString('o'))
 
-try {
-  $resp = Invoke-RestMethod -Uri "http://$($api.host):$($api.port)/chat/create" -Method Post `
-    -Headers @{ Authorization = "Bearer $($api.token)" } `
-    -ContentType 'application/json; charset=utf-8' -Body $bytes -TimeoutSec 60
-  if (-not $resp.ok) { throw "API returned not-ok: $($resp | ConvertTo-Json -Depth 5 -Compress)" }
-  $r = $resp.result
-  "CREATED composerId=$($r.composerId) model=$($r.modelName) sent=$($r.submitted) window=$($r.windowId)"
-} catch {
-  if ($NoFallback) { throw }
-  Write-Warning "autochat API failed ($($_.Exception.Message)); falling back to deeplink pre-fill."
-  Invoke-DeeplinkFallback -Text $Prompt
-}
+$resp = Invoke-RestMethod -Uri "http://$($api.host):$($api.port)/chat/create" -Method Post `
+  -Headers @{ Authorization = "Bearer $($api.token)" } `
+  -ContentType 'application/json; charset=utf-8' -Body $bytes -TimeoutSec 60
+if (-not $resp.ok) { throw "API returned not-ok: $($resp | ConvertTo-Json -Depth 5 -Compress)" }
+$r = $resp.result
+"CREATED composerId=$($r.composerId) model=$($r.modelName) sent=$($r.submitted) window=$($r.windowId)"
