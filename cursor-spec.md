@@ -33,8 +33,8 @@ to keep the window default, or query `GET /models` from the API info file.
 
 1. Run `scripts/open-new-chat.ps1 -Prompt "<prompt>"` **once** (same script; it fell back). It pre-fills through the `cursor://` prompt deeplink and records the launch time in `%TEMP%\cursor-new-chat-launch.txt`. The link only pre-fills the chat box of the focused window; it never creates the chat, sends, or sets a model.
 2. Tell Jeffrey to create the new chat, pick the model, and send. Then **stop**. Do not start the watcher and do not hand anything over until he says the chat is created.
-3. After he confirms, start the watcher in the background: `scripts/watch-new-chat.ps1 -TranscriptsDir <project agent-transcripts dir> -SelfId <this chat id>`.
-4. Wait for `TURN_ENDED`, and only that.
+3. If watching was asked for, start it in the background after he confirms: `scripts/watch-new-chat.ps1 -TranscriptsDir <project agent-transcripts dir> -SelfId <this chat id>`.
+4. When watching, wait for `TURN_ENDED`, and only that.
 
 Watcher events: `WATCHING`, `NEW_CHAT <id>`, `ACTIVE lines=<n> size=<bytes>`, `TURN_ENDED <status> <id>`. `TURN_ENDED` says the chat stopped, not that the task worked; verify the result.
 

@@ -22,8 +22,8 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 | Piece | Where | Role |
 | --- | --- | --- |
 | Handoff plan | `<plans dir>/<task>.md` (the current agent app's plans directory) | The task: Goal, Paths, Steps, Limits, Verify. One file per task. It also carries the worker rules (below), so no separate agent file is needed. |
-| Open the chat | The current agent app's new-chat procedure | Pre-fills a prompt into a new chat. |
-| Watch the chat | The current agent app's new-chat procedure | Waits for the new chat to appear, then for its turn to end (`TURN_ENDED`). |
+| Open the chat | The current agent app's new-chat procedure | Creates the chat with the tier's model and sends the prompt where supported; otherwise pre-fills it for the user to send. |
+| Watch the chat (opt-in) | The current agent app's new-chat procedure | Tool, not a default step: when asked, waits for the new chat to appear, then for its turn to end (`TURN_ENDED`). |
 
 ## Worker rules (put these at the top of every Handoff)
 
