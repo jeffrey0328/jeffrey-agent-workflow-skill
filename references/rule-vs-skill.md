@@ -34,7 +34,7 @@ Content that only one agent app understands never goes into the shared parts. Sh
 | Content | Home |
 | --- | --- |
 | Rule, script, command or hook for one agent app, outside any skill | That app's own config repo (one repo per agent app, no branches), in its global config directory, not in a project |
-| Agent-only part of a skill that several agent apps share | A per-agent branch `agent/<agent>` of that skill's own repo (not `<agent>` alone: a remote can already hold `<agent>/...` branches, and git cannot hold both), as one `<agent>-spec.md` in the skill folder (naming rule: `jeffrey-agent-check-skill` `skill-authoring.md` § Agent-specific spec file). `SKILL.md` indexes it by the naming rule only. The skill repo is referenced by several skills parent repos (one per agent app); each parent pins its own branch. Files and rules that belong to that part go on the same branch |
+| Agent-only part of a skill that several agent apps share | A per-agent branch of that skill's own repo, as one `<agent>-spec.md` in the skill folder root. Branch naming, the update-time conformance check, and what `SKILL.md` may say: `jeffrey-agent-check-skill` `skill-authoring.md` § Agent-specific spec file |
 | Skill for one agent app only | That app's skills parent repo |
 | What every agent app reads | The shared parts: skill on the default branch, plugin, `AGENTS.md` |
 
