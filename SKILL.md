@@ -53,7 +53,7 @@ Where to edit:
 1. Edit the **canonical git repo** of that skill: the one GitHub checkout (see **Install paths**; `<skills path>/<name>` is that checkout, or a link to it on Cloud). Keep a single copy (no project hook copies, no copies under other agent apps).
 2. If `<skills path>/<name>` is a symlink, the repo it points to is the one to commit and push.
 
-Skill shape, README and companion files, 叫法 and file language are decided by `/jeffrey-skills-check-skill`; read its `skill-authoring.md` when editing any skill.
+Skill shape, README and companion files, 叫法 and file language are decided by `/jeffrey-agent-check-skill`; read its `skill-authoring.md` when editing any skill.
 
 This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`) and to every other skill.
 
@@ -113,7 +113,7 @@ Read **one** reference per task (Grep `^## ` and read only the needed section); 
 | Project rules, AGENTS.md, agent-specific adapter files, the project rules directory. Projects keep neutral `AGENTS.md` + `.agents/`; agent-specific files only for content that agent alone needs (`§1.0`) | `references/project-rules.md` |
 | Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
 | Hand pure execution or a Stride task to a new chat (open it, watch it) | `references/delegate-new-chat.md` |
-| Create or edit a Skill (shape, README, Review companions) | `/jeffrey-skills-check-skill` |
+| Create or edit a Skill (shape, README, companions) | `/jeffrey-agent-check-skill` |
 
 Routine UE C++ gameplay goes to `jeffrey-ue-dev-skill`, not here.
 
@@ -127,7 +127,6 @@ These are global commands, not part of any skill. Run them directly.
 
 | Command | Action |
 | --- | --- |
-| `/skill-review` | Skills 总览 / 体检 (fleet check). With `/<skill>` in the same message: that skill's page only |
 | `/tokenreview` | Token usage page |
 
 ## Layout
@@ -160,4 +159,4 @@ A **product / project** repo (not a skill) has two Chinese files Jeffrey reads. 
 
 On every project update: check whether `README.md` still describes the project; update `DEVLOG.md` so current progress is not stale. Do not skip this.
 
-Do not add an English skill-style README pair unless Jeffrey asks. A skill's own README and file language follow `/jeffrey-skills-check-skill`; a project keeps a Chinese `README.md` by default.
+Do not add an English skill-style README pair unless Jeffrey asks. A skill's own README and file language follow `/jeffrey-agent-check-skill`; a project keeps a Chinese `README.md` by default.

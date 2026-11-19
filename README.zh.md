@@ -16,7 +16,7 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 **PR 处理**（全局）：项目里的东西，任务台验收通过后由 agent 直接合并；其他的（skill、别的仓库、工区等）要在对话里告诉 Jeffrey 合并的是什么（文件、每一条改了或加了什么，逐条写出来，不能只说“13 条”；他不看 PR，也不能让他去看 PR），他同意才由 agent 合并；内容是他已经在对话里确认过的，就不要再问，直接合并，合完用一两句话说合了什么，不用他再单独说一句「合并」。任务台的 `task.accepted` 回调叫醒 agent 后自动合并（先确认这条任务属于当前项目，是才操作 PR）。详见 `SKILL.md` 的 `## Pull requests`。
 
-**规则、Skill 和仓库**（全局）：创建任何 Rule 或 Skill 之前，先判断该写成哪一种，给出建议并等 Jeffrey 确认，确认前不创建任何文件。项目规则（`AGENTS.md`、各 agent 专属适配器文件、`.mdc`）和大仓库探索由 `SKILL.md` 路由到 `references/project-rules.md` 和 `references/repo-exploration.md`，一次任务只读一份。某个 agent 独有的内容放哪：不在 skill、plugin、`AGENTS.md` 这些共用部分里；该 agent 自己的规则、脚本、命令放它自己的 config 仓库（每个 agent 一个仓库，不开分支）；多个 agent 共用的 skill 里只有某个 agent 才用的部分，放在这个 skill 自己仓库的对应 agent 分支上，做成 skill 文件夹里的一个 `<agent>-spec.md`（`SKILL.md` 里只写这条命名规则当索引，规则本身在 `jeffrey-skills-check-skill`），由该 agent 的 skills 父仓引用这个分支（见 `references/rule-vs-skill.md`）。Skill 的结构和配套文件归 `jeffrey-skills-check-skill` 管，不在这里。体检（`/skill-review`）和 token 用量（`/tokenreview`）是全局命令，不属于本 skill。详见 `SKILL.md` 的 `## Rules, Skills and repos` 和 `## Global commands`。
+**规则、Skill 和仓库**（全局）：创建任何 Rule 或 Skill 之前，先判断该写成哪一种，给出建议并等 Jeffrey 确认，确认前不创建任何文件。项目规则（`AGENTS.md`、各 agent 专属适配器文件、`.mdc`）和大仓库探索由 `SKILL.md` 路由到 `references/project-rules.md` 和 `references/repo-exploration.md`，一次任务只读一份。某个 agent 独有的内容放哪：不在 skill、plugin、`AGENTS.md` 这些共用部分里；该 agent 自己的规则、脚本、命令放它自己的 config 仓库（每个 agent 一个仓库，不开分支）；多个 agent 共用的 skill 里只有某个 agent 才用的部分，放在这个 skill 自己仓库的对应 agent 分支上，做成 skill 文件夹里的一个 `<agent>-spec.md`（`SKILL.md` 里只写这条命名规则当索引，规则本身在 `jeffrey-agent-check-skill`），由该 agent 的 skills 父仓引用这个分支（见 `references/rule-vs-skill.md`）。Skill 的结构和配套文件归 `jeffrey-agent-check-skill` 管，不在这里。token 用量（`/tokenreview`）是全局命令，不属于本 skill。详见 `SKILL.md` 的 `## Rules, Skills and repos` 和 `## Global commands`。
 
 **向 Jeffrey 提问**（全局）：答案是「是／不是」或只有几种可能的问题，用提问卡片并预设选项；开放式的问题（比如问名字）仍用普通对话。详见 `SKILL.md` 的 `## Asking Jeffrey`。
 
@@ -24,7 +24,7 @@ Jeffrey 的共用 Agent 工作流 skill。目前写入了 Jeffrey 给的操作�
 
 **每次更新 skill 之后都要先问 Jeffrey**（用卡片）：改了什么，要不要推送；他同意了才提交并推送到 GitHub（没有仓库要新建，也先问）。他自己敲的推送命令（如 `/push-git`、`/cursor-config-push`）本身就算同意，不再重复问。先查原文，已有内容就改原文，不要往文末堆。
 
-**Skill 的结构、README 和配套文件、叫法、文件用什么语言**，都归 `/jeffrey-skills-check-skill`（`skill-authoring.md`）管，不在这里。
+**Skill 的结构、README 和配套文件、叫法、文件用什么语言**，都归 `/jeffrey-agent-check-skill`（`skill-authoring.md`）管，不在这里。
 
 **项目仓库**（不是 skill）：中文 `README.md` 介绍这个项目是干什么的；中文 `DEVLOG.md`（开发日志）记录当前做到哪；其余文件写英文。每次更新都要核对这两份。项目默认不写英文 README，除非 Jeffrey 要求。
 
