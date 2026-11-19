@@ -133,8 +133,8 @@ These are global commands, not part of any skill. Run them directly.
 
 | Path | Role |
 | --- | --- |
-| `README.md` | English README (GitHub default); top link jumps to Chinese |
-| `README.zh.md` | Chinese README (Jeffrey) |
+| `README.md` | Chinese README (default human page); top link jumps to English |
+| `README-EN.md` | English README; top link jumps to Chinese |
 | `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, pull requests, Rule vs Skill triage |
 | `references/` | `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`, `cross-reference.md` (关联记录) |
 | `examples/` | `agent-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
@@ -153,11 +153,12 @@ Only one checkout per machine. On Jeffrey's machine it is `<skills path>/jeffrey
 
 ## Projects
 
-A **product / project** repo (not a skill) has two Chinese files Jeffrey reads. Everything else in that repo is English.
+A **product / project** repo (not a skill) carries the same README pair as a skill — `README.md` Chinese (default) + `README-EN.md` English, same facts, links both ways — plus a Chinese `DEVLOG.md`. Everything else in that repo is English.
 
 1. **README.md** (Chinese). Introduce what the project is for. Not a progress dump — that belongs in 开发日志.
-2. **DEVLOG.md** (开发日志, Chinese). Record how far the work has gotten. Update it when progress changes.
+2. **README-EN.md** (English). The same introduction for English readers; top link back to `README.md`.
+3. **DEVLOG.md** (开发日志, Chinese). Record how far the work has gotten. Update it when progress changes.
 
-On every project update: check whether `README.md` still describes the project; update `DEVLOG.md` so current progress is not stale. Do not skip this.
+On every project update: check whether `README.md` and `README-EN.md` still describe the project; update `DEVLOG.md` so current progress is not stale. Do not skip this.
 
-Do not add an English skill-style README pair unless Jeffrey asks. A skill's own README and file language follow `/jeffrey-agent-check-skill`; a project keeps a Chinese `README.md` by default.
+File language and the README pair shape follow `/jeffrey-agent-check-skill`; a project's `README.md` stays Chinese by default.
