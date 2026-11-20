@@ -42,6 +42,14 @@ Global rule. One conversation does one thing, or a few related things. Compare e
 - **Unsure** (some overlap, or you cannot tell): ask on the question card (see **Asking Jeffrey**) with two options, new chat or continue here. Follow his answer.
 - **Related** (same project, files, or goal; or a quick follow-up on what was just done): carry on here.
 
+## Research and evidence
+
+Global rule (Jeffrey 2026-11-20). Applies to every research or lookup task, whatever the content type — video, documentation, code repository, or anything else.
+
+- **Must: conclusions come from the original.** Read or watch the primary source yourself — the actual document, the actual code, the video itself — and give the conclusion from what you saw, citing where (file and line, doc section, timestamp).
+- **Must not: third-party reviews, evaluations, summaries, or repeated conclusions count as evidence.** Use them only as leads to locate the primary source; the conclusion still comes from reading it.
+- When the original cannot be accessed (paywall, unwatchable video, missing repo), say so and label the conclusion unverified; do not fill the gap with a third-party claim.
+
 ## Updating skills
 
 **After every skill update, ask Jeffrey** (as a yes/no card, see **Asking Jeffrey**). Tell him what changed and ask whether to push. Commit and push to GitHub only after he agrees; the same goes for creating a missing repo (give the intended repo name/URL and ask first). Running a push command Jeffrey typed himself (`/push-git`, `/cursor-config-push`, and the like) already counts as his agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
