@@ -1,5 +1,9 @@
 # DEVLOG
 
+## 2026-11-20
+
+- Added `## Research and evidence` to `SKILL.md` as a global rule (Jeffrey): every research or lookup task, whatever the content type (video, documentation, code repository, anything else), must end in a conclusion drawn from the primary source the agent read or watched itself, cited by file and line, doc section, or timestamp. Third-party reviews, evaluations, summaries, and repeated conclusions are leads to locate the original, never evidence. When the original is unreachable, say so and label the conclusion unverified instead of substituting a third-party claim. Generalizes the same-day SDK feedback (read the code, not the reviews) to all research. Both READMEs updated (intro, Features bullet, How-to-use row, Common-changes row).
+
 ## 2026-11-19
 
 - Companion-shape rollout (Jeffrey): added `kind.txt` (`演进`) and `references/cross-reference.md`; the Layout table lists both. Both READMEs were rewritten into the current required shape (简介 → Install agent prompt → Features/功能介绍 → How to use/怎么用 → Common changes/常见改动); the old Install paths / Layout blocks were folded into Install notes and the agent-facing Layout table, and agent app names in older DEVLOG history entries were generalized. The Feishu Review machinery adopted earlier the same day (review pages, `tag.txt`, the `/skill-review` row, `scripts/open-review.ps1`) was retired in #17 — the norms now live in `jeffrey-agent-check-skill`, and none of those files remain in this repo.
