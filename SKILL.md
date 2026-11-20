@@ -57,6 +57,10 @@ Skill shape, README and companion files, 叫法 and file language are decided by
 
 This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`) and to every other skill.
 
+## Memory updates
+
+**Tell Jeffrey what changed (Jeffrey 2026-11-20).** Every time you create, update, or delete a memory entry — user scope or project scope, topic file or index — say so in the conversation: which memory, what it now says in one plain-language line, and why. Batch several updates from one turn into one short list. No silent memory writes; the memory is his to see.
+
 ## Start of conversation
 
 Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and skills on it can be hours behind GitHub (checked 2026-11-14: a fresh VM lacked PRs merged the same day, and this skill's newest rules). On the first turn of every conversation, before relying on any skill or project rule:

@@ -31,6 +31,7 @@ Per-machine values: `local.example.md` lists the keys; copy it to a git-ignored 
 - Triages Rule vs Skill before creating either, and routes project rules and large-repo exploration to dedicated references; agent-only content stays out of the shared parts.
 - Keeps conversation discipline: yes/no questions go on question cards; clearly unrelated messages are pre-filled into a new chat instead of being done here.
 - Updates skills safely: edit the original in place in the one canonical checkout, then ask Jeffrey before pushing; project repos keep a Chinese README.md (with an English README-EN.md companion, linked both ways) and a Chinese DEVLOG.
+- Reports every memory update: creating, changing, or deleting any memory entry (user or project scope) is told to Jeffrey in the conversation — which entry, what it now says, and why; several updates in one turn become one short list, never silent writes.
 
 ## How to use
 
