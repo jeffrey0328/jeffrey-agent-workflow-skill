@@ -34,6 +34,10 @@ If Jeffrey raises a problem in conversation, that is feedback: record it, execut
 
 Global rule. When a question has a yes/no answer or a small set of likely answers, ask it with the question card (`AskQuestion`, where the agent has it) and preset those options. Jeffrey can still type his own answer on the card. Open-ended questions (for example asking for a name) stay as plain conversation.
 
+## Language
+
+Global rule (Jeffrey 2026-11-21). Conversation replies to Jeffrey are written in Simplified Chinese with zero English words in the prose. Code, commands, file paths, identifiers and link URLs keep their original form; everything else uses Chinese wording — terms, menus and tiers included (任务台, 标准档, 合并请求, 电脑端). This covers every user-visible reply: progress updates, summaries, question cards and review sheets. Task-board text is already Chinese per `stride-workbench`; this rule governs the conversation itself. Agent-facing artifacts (skills, rules, references) stay English per the authoring spec — the rule is about what Jeffrey reads in chat, not about file language.
+
 ## Unrelated input
 
 Global rule. One conversation does one thing, or a few related things. Compare every new message from Jeffrey with what this conversation has already done. The first message of a conversation is never unrelated.
