@@ -151,6 +151,7 @@ These are global commands, not part of any skill. Run them directly.
 | --- | --- |
 | `README.md` | Chinese README (default human page); top link jumps to English |
 | `README-EN.md` | English README; top link jumps to Chinese |
+| `DEVLOG.md` | 更新日志（全中文）：最新在前，每条 改了什么 / 为何 / 涉及 |
 | `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, pull requests, Rule vs Skill triage |
 | `references/` | `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`, `cross-reference.md` (关联记录) |
 | `examples/` | `agent-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
