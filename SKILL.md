@@ -35,7 +35,8 @@ If Jeffrey raises a problem in conversation, that is feedback: record it, execut
 Global rule (Jeffrey 2026-11-20, extended 2026-11-21). Governs when 任务台 tasks may be claimed and dispatched (Workflow step 3; `references/delegate-new-chat.md` § Stride tasks). Check the local clock (Asia/Shanghai) before every claim.
 
 - **Agent-only tasks dispatch overnight.** A task the agent can execute and pass without Jeffrey (`agent_auto`, no human step) is claimed and dispatched only between **22:00 and 08:00 the next morning**.
-- **Human-involved tasks dispatch any time.** A task that needs Jeffrey to complete it or assist with it (`human_agent`, or a step only he can do), or that needs his review (`agent_human`, subjective visual/UX criteria), may be claimed and dispatched during the day as well — he is available to act on it.
+- **Daytime dispatch defaults to tasks the agent cannot finish alone.** During the day, claim and dispatch only tasks that need Jeffrey to complete or assist (`human_agent`, or a step only he can do), or that need his review (`agent_human`, subjective visual/UX criteria) — he is available to act on them.
+- **Human steps stay minimal.** When a task needs Jeffrey to log in to an account or grant an authorization, ask him to do only that login/authorization step; the agent executes the rest of the task itself, before and after that step. Do not hand the whole post-login/post-authorization remainder of the task to him.
 - A task already in flight when the overnight window closes may be finished (verify, commit, merge, submit). Callbacks arriving outside the window only do the merge or review the event needs, then stop.
 - Creating tasks and recording decisions is allowed at any time.
 
