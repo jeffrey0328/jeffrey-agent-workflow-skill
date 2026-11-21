@@ -31,6 +31,29 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
 
 Placement is owned by `jeffrey-agent-check-skill`: `references/rule-norms.md` § Which home (which repo / branch each kind of content sits in) and `references/skill-authoring.md` § Agent-specific spec file (how to write the per-agent spec). Content that only one agent app understands never goes into the shared parts; a shared skill mentions an agent-specific procedure only generically ("the current agent app's procedure") and points to where it lives.
 
+## Judging agent-specific content
+
+Run this judgment **automatically**, without being asked, whenever reading or applying project content (`AGENTS.md`, satellites, adapter files, per-app config directories) or skill content (hub, references, specs, scripts) — and before writing new content, to pick its home. Classify each passage into one of three owners: **shared**, **current app**, **another app**.
+
+**Ownership tests** — a passage belongs to one app when any test names that app:
+
+1. **Named**: it names the app, its config directory (`.<agent>-customize/`), its spec file or branch (`<agent>-spec.md`, `agent/<agent>`), its tools or APIs, or its install paths.
+2. **Executable only there**: following it requires a capability only that app has (its session/chat tools, deeplink or watcher mechanism, transcript format, UI).
+3. **Homed**: it sits in that app's designated home per `jeffrey-agent-check-skill` `references/rule-norms.md` § Which home — the app's branch/spec, the app's config repo, or the project's thin adapter file for that app.
+4. **Values**: it carries identifiers only that app understands (its model keys or display names, its config keys).
+5. **Model-related**: anything that specifies a model — model names or keys, tier→model maps, model-selection rules, model config — belongs to the app whose models it names (Jeffrey 2026-11-21).
+
+A passage is **shared** when it is written app-agnostically ("the current agent app"), sits in a shared home (default branch, neutral `AGENTS.md`, plugin), and any app can follow it as-is. Project data such as `.stride/` is shared.
+
+**Litmus when unclear**: could another agent app follow this passage as-is, with nothing substituted? Yes → shared. Only the current app can → current app. Only another app can → another app's.
+
+**Act on the judgment**:
+
+- Apply only shared + current-app content; read the current app's spec when it exists (`SKILL.md` § Agent-specific spec index). Another app's rules are never applied to the current app, even when found inside a shared file.
+- Write new agent-specific content into that app's home; keep shared content app-agnostic.
+- On misplacement (one app's content sitting in a shared home), report both locations and move it per § Which home; when it is unclear whether the placement is wrong or intentional, ask Jeffrey.
+- When the classification itself is genuinely ambiguous, ask Jeffrey rather than guess.
+
 ## Rule creation workflow
 
 **A. Gather requirements**

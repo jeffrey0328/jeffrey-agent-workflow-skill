@@ -21,7 +21,7 @@ Records **who references each tracked file** and whether the reference is to the
 ### rule-vs-skill.md
 | Referenced by | 范围 |
 |---------------|------|
-| `SKILL.md` § Rules, Skills and repos (triage + route row) | § Decision criteria / § Triage and confirmation workflow / § Where agent-specific content lives |
+| `SKILL.md` § Rules, Skills and repos (triage + route row) + § Agent-specific spec index (ownership judgment) | § Decision criteria / § Triage and confirmation workflow / § Where agent-specific content lives / § Judging agent-specific content |
 | `README.md` / `README-EN.md` (Rules, Skills and repos / 规则、Skill 和仓库) | 整篇 |
 | `references/delegate-new-chat.md` § Agent-specific procedure | § Where agent-specific content lives |
 | **Cites:** sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § File roles / § Positive / negative norms / § Agent-specific spec file; sibling `jeffrey-agent-check-skill/references/rule-norms.md` § Which home (placement); `references/project-rules.md` §1.1.1 | 指针 |
@@ -46,9 +46,11 @@ Records **who references each tracked file** and whether the reference is to the
 ### delegate-new-chat.md
 | Referenced by | 范围 |
 |---------------|------|
-| `SKILL.md` § Workflow steps 3–4 + § Unrelated input + route row | § Stride tasks (generic pointer) / § When to delegate / § Agent-specific procedure |
-| `README.md` / `README-EN.md` (Workflow / Pure execution / 工作流程 / 纯执行) | 整篇 |
-| **Cites:** `SKILL.md` § Agent-specific spec index; `references/rule-vs-skill.md` § Where agent-specific content lives; `stride-workbench` `references/dispatch.md` (shared dispatch flow) | 指针 |
+| `SKILL.md` § Workflow steps 3–4 + § Unrelated input + route row | § Stride tasks: one chat per task (concept + pointer) / § When to delegate / § Agent-specific procedure |
+| `README.md` / `README-EN.md` (Workflow / Pure execution / 工作流程 / 纯执行 / 常见改动) | 整篇 |
+| `stride-workbench` `references/dispatch.md` (intro + § What to do) + `references/workflow.md` § Handoff and checks › Dispatch | 经 § Agent-specific procedure 指向应用 spec（指针） |
+| `<agent>-spec.md` on each `agent/<agent>` branch | § Agent-specific procedure（契约）；执行细节各自承载 |
+| **Cites:** `SKILL.md` § Agent-specific spec index; `references/rule-vs-skill.md` § Where agent-specific content lives; `stride-workbench` `references/dispatch.md` (board flow) | 指针 |
 
 ## examples/
 

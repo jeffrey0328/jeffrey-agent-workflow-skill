@@ -1,6 +1,6 @@
 # Hand pure execution or a Stride task to a new chat
 
-Use this for **pure execution**: the plan is decided and what is left is carrying it out (copy, move, edit, run, report). A subagent cannot switch model here, so the executor is a new chat that Jeffrey starts on the model he picks, on the desktop agent app. Stride task dispatch (one chat per task, claim timing, tier marks and model selection) is agent-specific: read the current agent app's spec (`SKILL.md` § Agent-specific spec index); the shared flow is `stride-workbench` `references/dispatch.md`. How a new chat is opened and watched is specific to each agent app: see **Agent-specific procedure**.
+Use this for **pure execution**: the plan is decided and what is left is carrying it out (copy, move, edit, run, report). A subagent cannot switch model here, so the executor is a new chat that Jeffrey starts on the model he picks, on the desktop agent app. Stride task dispatch: how to mark the task chat, open it, pick its model, watch it and hand it back is agent-specific — read the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow (claim, callbacks, wrap-up) is `stride-workbench` `references/dispatch.md`. How a new chat is opened and watched is specific to each agent app: see **Agent-specific procedure**.
 
 ## When to delegate
 
@@ -45,7 +45,7 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 
 ## Stride tasks: one chat per task
 
-Every 任务台 task runs in a new chat of its own. One **main chat** drives the progress: it claims tasks, opens the task chats, and does the 任务台 ticking and submission; it does not execute tasks itself. The dispatch chain, claim timing (dispatch window), tier marks and model selection are agent-specific and live in the current agent app's spec (`SKILL.md` § Agent-specific spec index). The shared flow — pick, mark, open, watch, merge on acceptance — is `stride-workbench` `references/dispatch.md`.
+Every 任务台 task runs in a new chat of its own. One **main chat** drives the progress: it claims tasks on the board, opens the task chats, and does the 任务台 ticking and submission; it does not execute tasks itself. The task chat owns execution, checks and submission; feedback on the same task returns to the same chat until acceptance. The execution details — tier mark, handoff prerequisite, opening the chat, model selection, watching to the turn end and verifying — are agent-specific and live in the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow — pick a ready task, claim, callbacks, wrap-up, merge on acceptance — is `stride-workbench` `references/dispatch.md`.
 
 ## Agent-specific procedure
 
