@@ -29,7 +29,7 @@ Under `.agents/`, only `.agents/skills/<name>/SKILL.md` is read across agents (c
 
 **Must not** put neutral content into an agent-specific directory. *(← Must: neutral content goes to `AGENTS.md` / `.agents`)*
 
-**Branch placement (Jeffrey 2026-11-21):** agent-specific directories and files are committed only on that agent's base branch, never on the trunk; the trunk stays neutral. Each agent's working checkout rests on its own base branch. Branch set, naming and propagation are agent-specific content: the current agent's spec and the project's own rules carry them.
+**Branch placement (Jeffrey 2026-11-21):** agent-specific directories and files are committed only on that agent's base branch, never on the trunk; the trunk stays neutral. Each agent's working checkout rests on its own base branch. Branch set, naming and propagation are shared rules written with `<agent>` placeholders: `SKILL.md` § Git workflow.
 
 ### 1.1 Instruction channels (`AGENTS.md` + `.agents/` + optional agent-specific adapters)
 

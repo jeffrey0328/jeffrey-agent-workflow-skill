@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-22 00:02 +08
+- 改了什么：纠正上一轮过度收敛。分支机制本身是共用规则（用 `<agent>` 占位即可不带应用名写清楚），写回共用 homes：`SKILL.md` § Git workflow 恢复基分支机制条目（检出停基分支、不直接改主干／基分支、任务分支命名与合并请求方向、主干经 cherry-pick 收 squash、合并后回基分支并合入主干、trunk→基分支合并 --no-commit 恢复自有路径），补 `<hash4>` 定义、基分支只载自有文件、skill／plugin 仓同分支集；删上一轮「只标明存在」引言句。`references/project-rules.md` §1.0 分支存放段的机制指针改指 § Git workflow（共用规则、占位表述）；`references/rule-vs-skill.md` 归属测试第 1 条恢复 `<agent>/main` 占位示例。qoder-spec 第 5 步指针改指 § Git workflow。具体应用名与一致性条款仍保持删除。
+- 为何：Jeffrey 2026-11-22 纠正：Git 机制不用写进 agent 特定内容，可以不带 agent 名写清楚规则；存放规范同理。上一轮把机制整体推去特定内容属过度收敛。
+- 涉及：`SKILL.md`、`references/project-rules.md`、`references/rule-vs-skill.md`、`DEVLOG.md`、`qoder-spec.md`（qoder/main）。同一纠正同步 main 与各代理基分支。另一会话的未提交改动原样保留、未随本次提交。
+
 ## 2026-11-21 23:43 +08
 - 改了什么：收敛代理基分支机制的越权写入。删除 `references/agent-branches.md`（分支表、工作分支命名、cherry-pick 传播、一致性条款，含具体应用名）；`SKILL.md` § Git workflow 恢复基分支机制引入前的原条目，只在引言加一句「存在 agent 特定内容」的标明（指向 `references/project-rules.md` §1.0 与 § Agent-specific spec index）；删 agent-branches 路由行与 Layout 行；spec 索引行改「当前代理基分支」无名字表述。`references/project-rules.md` §1.0 分支存放段去掉 `<agent>/main` 字面与 agent-branches 指针，改为「分支机制属 agent 特定内容，由当前代理的规格与项目自身规则承载」；`references/rule-vs-skill.md` 归属测试第 1 条去掉 `/main` 字面；`references/cross-reference.md` 旧分支名 `agent/<agent>`、`agent/qoder` 改通用表述。两份代理专属 spec 开头删去「本文件在哪个分支」的自我介绍句（专属文件不写分支位置，存放规范由 spec 索引承载）；qoder-spec 第 5 步对已删 agent-branches 的引用改指 project-rules §1.0。任务台 stride-workbench 共用 dispatch 流程经查无具体应用名，未改。
 - 为何：Jeffrey 2026-11-21 直接指示：skill 全文禁止具体 agent 应用名（check skill `skill-authoring.md` § Agent-app names）；skill 对 agent 特定内容只承载「存放规范＋存在性标明」，具体内容由模型自己去当前代理的规格与项目规则里找；已有规范 homes 原地迭代，不新建重复文件；补充指示：agent 专属内容的文件不需要写文件在哪个分支。
