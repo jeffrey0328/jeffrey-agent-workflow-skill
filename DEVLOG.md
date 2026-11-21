@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-22 00:06 +08
+- 改了什么：`references/rule-vs-skill.md` § Judging agent-specific content 三处澄清占位边界：共用判定补「`<agent>` 式占位（各应用填自己的名字）」；试金石从「完全不替换」改「除把占位填成自己的名字与路径外无需替换」；归属测试第 1 条明确算点名的是具体实例，占位形态本身是共用词汇。
+- 为何：Jeffrey 2026-11-22 纠正暴露根因：旧试金石「原样照做、不替换任何内容」会把占位形态的共用机制判成专属，导致上一轮过度收敛。
+- 涉及：`references/rule-vs-skill.md`、`DEVLOG.md`；同步 main 与各代理基分支。另一会话的未提交改动原样保留、未随本次提交。
+
 ## 2026-11-22 00:02 +08
 - 改了什么：纠正上一轮过度收敛。分支机制本身是共用规则（用 `<agent>` 占位即可不带应用名写清楚），写回共用 homes：`SKILL.md` § Git workflow 恢复基分支机制条目（检出停基分支、不直接改主干／基分支、任务分支命名与合并请求方向、主干经 cherry-pick 收 squash、合并后回基分支并合入主干、trunk→基分支合并 --no-commit 恢复自有路径），补 `<hash4>` 定义、基分支只载自有文件、skill／plugin 仓同分支集；删上一轮「只标明存在」引言句。`references/project-rules.md` §1.0 分支存放段的机制指针改指 § Git workflow（共用规则、占位表述）；`references/rule-vs-skill.md` 归属测试第 1 条恢复 `<agent>/main` 占位示例。qoder-spec 第 5 步指针改指 § Git workflow。具体应用名与一致性条款仍保持删除。
 - 为何：Jeffrey 2026-11-22 纠正：Git 机制不用写进 agent 特定内容，可以不带 agent 名写清楚规则；存放规范同理。上一轮把机制整体推去特定内容属过度收敛。
