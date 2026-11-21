@@ -29,6 +29,8 @@ Under `.agents/`, only `.agents/skills/<name>/SKILL.md` is read across agents (c
 
 **Must not** put neutral content into an agent-specific directory. *(← Must: neutral content goes to `AGENTS.md` / `.agents`)*
 
+**Branch placement (Jeffrey 2026-11-21):** agent-specific directories and files are committed only on that agent's base branch `<agent>/main`, never on the trunk; the trunk stays neutral. Each agent's working checkout rests on its own base branch. Branch set, naming and propagation: `references/agent-branches.md`.
+
 ### 1.1 Instruction channels (`AGENTS.md` + `.agents/` + optional agent-specific adapters)
 
 **Default for new or migrating repos (cross-tool):** **Layout D** — **`AGENTS.md` canonical** + **plain `.md` satellites / `.agents/skills/`**; add a thin adapter file or agent-specific `.mdc` **only** per **§1.0**.
@@ -74,6 +76,8 @@ Treat each **single rule** (one concern) with this gate **before** creating a sa
 | **Not** scoped to only one specific directory / path tree | Rule applies **only** under a specific directory (e.g. `Plugins/<Plugin>/**`) |
 
 **Jump targets** — AGENTS only keeps a short pointer. **No prescribed folder layout** for satellites (not required under `docs/`, not required under the plugin, etc.) except when you intentionally create a agent-only **`.mdc`** (then use the project `.mdc` rules directory; see **§1.0**).
+
+**Skill-covered content is not restated** (Jeffrey 2026-11-21). `AGENTS.md` keeps only what is specific to this project or overrides a skill rule. Content a skill already states, with no project override, is removed from `AGENTS.md` and replaced by a short pointer to the skill and section. When it is unclear whether the project means to override the skill's wording, ask Jeffrey before keeping or removing the passage.
 
 Every AGENTS pointer **must** state **when** to open the target (trigger), not only the path:
 
