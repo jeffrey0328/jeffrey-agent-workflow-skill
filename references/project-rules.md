@@ -29,6 +29,8 @@ Under `.agents/`, only `.agents/skills/<name>/SKILL.md` is read across agents (c
 
 **Must not** put neutral content into an agent-specific directory. *(← Must: neutral content goes to `AGENTS.md` / `.agents`)*
 
+**Branch placement (Jeffrey 2026-11-21):** agent-specific directories and files are committed only on that agent's base branch `<agent>/main`, never on the trunk; the trunk stays neutral. Each agent's working checkout rests on its own base branch. Branch set, naming and propagation: `references/agent-branches.md`.
+
 ### 1.1 Instruction channels (`AGENTS.md` + `.agents/` + optional agent-specific adapters)
 
 **Default for new or migrating repos (cross-tool):** **Layout D** — **`AGENTS.md` canonical** + **plain `.md` satellites / `.agents/skills/`**; add a thin adapter file or agent-specific `.mdc` **only** per **§1.0**.
