@@ -92,15 +92,13 @@ Read a skill file only after you have confirmed it is the synced, latest version
 
 ## Git workflow
 
-Global rule (Jeffrey 2026-11-17, base branches 2026-11-21). Applies to every project repository. A project's `AGENTS.md` only adds what is specific to that project.
+Global rule (Jeffrey 2026-11-17). Applies to every project repository. A project's `AGENTS.md` only adds what is specific to that project. Some repositories carry agent-specific content on the current agent's base branch; this skill only marks that it exists — placement norm: `references/project-rules.md` §1.0; the content itself: the current agent's spec (**Agent-specific spec index**).
 
 - Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats.
-- The checkout rests on the current agent's base branch `<agent>/main` (`qoder/main`, `cursor/main`, …), which carries that agent's specific files on top of the trunk; the trunk `main` stays agent-neutral. Agent-specific directories and files live only on their agent's base branch, never on the trunk (Jeffrey 2026-11-21).
-- Never edit the trunk (`main`) or a base branch directly.
-- Before any piece of work, push any existing uncommitted changes (on their own branch and PR). Task work branches `<agent>/task-<task id>-<slug>-<hash4>` cut from the agent base branch, merge request into the base branch; the trunk receives the task's squash commit by cherry-pick onto a trunk-cut branch, so agent-specific files never reach the trunk. Non-task trunk-bound work cuts `<agent>/<slug>-<hash4>` from the trunk and PRs into the trunk. Naming shape and full propagation: `references/agent-branches.md`.
-- After the merge, switch back to the agent base branch, update it (`git pull --ff-only`), then merge the trunk into it so it carries the accepted work. Delete the merged work branches.
+- Never edit the default branch (`main`) directly.
+- Before any piece of work, push any existing uncommitted changes (on their own branch and PR). Then create a new branch from the latest default branch, do the work there, open a PR, and merge it (see **Pull requests**).
+- After the PR is merged, switch back to the default branch and update it to the latest (`git pull --ff-only`) before the next piece of work. Delete the merged branch.
 - Do not sweep unrelated changes into a commit: stage only the files that belong to this piece of work.
-- Branch set, naming shape and propagation detail: `references/agent-branches.md`.
 
 ## Pull requests
 
@@ -131,14 +129,13 @@ Read **one** reference per task (Grep `^## ` and read only the needed section); 
 | Project rules, AGENTS.md, agent-specific adapter files, the project rules directory. Projects keep neutral `AGENTS.md` + `.agents/`; agent-specific files only for content that agent alone needs (`§1.0`) | `references/project-rules.md` |
 | Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
 | Hand pure execution or a Stride task to a new chat (open it, watch it) | `references/delegate-new-chat.md` |
-| Agent base branches, work-branch naming, trunk propagation | `references/agent-branches.md` |
 | Create or edit a Skill (shape, README, companions) | `/jeffrey-agent-check-skill` |
 
 Routine UE C++ gameplay goes to `jeffrey-ue-dev-skill`, not here.
 
 ## Agent-specific spec index
 
-`<agent>-spec.md` in this folder (lowercase agent app name), on the `<agent>/main` base branch of this repo. Read the one for the current agent app if it exists.
+`<agent>-spec.md` in this folder (lowercase agent app name), on the current agent's base branch of this repo. Read the one for the current agent app if it exists.
 
 **Judge content ownership automatically.** Whenever reading or applying project or skill content, classify each passage as shared, current-app, or another app's, and apply only the shared and current-app parts. Criteria and actions: `references/rule-vs-skill.md` § Judging agent-specific content.
 
@@ -158,7 +155,7 @@ These are global commands, not part of any skill. Run them directly.
 | `README-EN.md` | English README; top link jumps to Chinese |
 | `DEVLOG.md` | 更新日志（全中文）：最新在前，每条 改了什么 / 为何 / 涉及 |
 | `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, pull requests, Rule vs Skill triage |
-| `references/` | `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`, `agent-branches.md`, `cross-reference.md` (关联记录) |
+| `references/` | `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`, `cross-reference.md` (关联记录) |
 | `examples/` | `agent-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
 | `kind.txt` | Rewrite policy: one line `演进` or `底本` |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
