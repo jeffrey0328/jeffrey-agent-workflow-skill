@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-21 22:05 +08
+- 改了什么：`qoder-spec.md` 成为 Qoder 派发执行细节的唯一承载（stride-workbench dispatch.md 对应正文已删）：§ Stride tasks 补看板流程指针；档位行位置由「描述第一行」修正为「最后一行」（与任务台规则一致）；补「交接单缺失由主对话先写」与看板写入分工（勾选、产出、结论归主对话；全部检查通过且无需判断时任务对话可自行提交）。§ Model selection 首次缺配置的提问卡补「列出当前可选模型、写入文件并提交 Git、之后直接读文件」。§ Opening and watching 补派发后一句话告知（任务、模型、sessionId）。
+- 为何：Jeffrey 2026-11-21：怎么开对话、档位标记、模型选择、监测这些执行细节全部都是当前 agent 专属内容；共用部分只留概念与指针。
+- 涉及：`qoder-spec.md`、`references/cross-reference.md`（Cites 行补看板流程指针）、`DEVLOG.md`；main 分支与 stride-workbench 另行提交。
+
 ## 2026-11-21 14:30 +08
 - 改了什么：派发规则专属化。`SKILL.md` 删去「派发窗口」整节，工作流程第 3 步与 `references/delegate-new-chat.md` § Stride tasks 改为通用指针（派发链、领取时机、档位模型选择属应用专属，读当前应用的 spec；共用派发流程指 `stride-workbench` `references/dispatch.md`）；spec 索引行补分支位置。新建 `agent/qoder` 分支，根目录 `qoder-spec.md` 承载：派发窗口（agent 独立任务仅 22:00–08:00 派发；白天默认只派需 Jeffrey 完成、辅助或审核的任务；登录/授权只让他做那一步，其余 agent 完成）、Stride 派发链四步、档位模型选择（`.qoder-customize/tier-models.json` 显示名经 getModels 解析 modelKey，机器本地键不进 Git）、内置会话工具开对话与 supervise 监测。`references/rule-vs-skill.md` § Where agent-specific content lives 的归属表移交 `jeffrey-agent-check-skill` `references/rule-norms.md` § Which home，本处只留指针。
 - 为何：Jeffrey 2026-11-21：派发窗口写进工作流程；需人完成/辅助/审核的任务可白天派发；白天默认只派非 agent 独立完成的任务；登录授权后的事不整段交给用户；派发与模型选择相关内容属 Qoder 专属；归属规范归 check skill。

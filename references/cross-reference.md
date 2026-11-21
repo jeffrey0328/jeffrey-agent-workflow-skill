@@ -76,4 +76,4 @@ Records **who references each tracked file** and whether the reference is to the
 | Referenced by | 范围 |
 |---------------|------|
 | `SKILL.md` § Agent-specific spec index (naming rule; file exists only on `agent/qoder`) | 整篇 |
-| **Cites:** `SKILL.md` § Pull requests; `references/delegate-new-chat.md` § When to delegate / § Agent-specific procedure; `stride-workbench` § Handoff and checks | 指针 |
+| **Cites:** `SKILL.md` § Pull requests; `references/delegate-new-chat.md` § When to delegate / § Agent-specific procedure; `stride-workbench` § Handoff and checks + `references/dispatch.md` (board flow) | 指针 |
