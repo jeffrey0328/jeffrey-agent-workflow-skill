@@ -49,7 +49,7 @@ Every 任务台 task runs in a new chat of its own. One **main chat** drives the
 
 ## Agent-specific procedure
 
-The exact way to open and watch a new chat belongs to each agent app, not to the default branch of this skill. Each app keeps it in its own `<agent>-spec.md` in this folder (on that app's branch; see `SKILL.md` § Agent-specific spec index), with any scripts it needs under `scripts/` on the same branch; placement rules are in `references/rule-vs-skill.md` § Where agent-specific content lives. Read that file first. The rule meets this contract:
+The exact way to open and watch a new chat belongs to each agent app, not to the default branch of this skill. Each app keeps it in its own `<agent>-spec.md` in this folder (on that app's branch; see `SKILL.md` § Agent-specific spec index), with any scripts it needs under `scripts/` on the same branch; placement rules are in `jeffrey-agent-check-skill/references/content-boundaries.md` § Where agent-specific content lives. Read that section first. The rule meets this contract:
 
 - Open the prompt once per chat. Never launch it twice for one chat.
 - After opening, the user creates the chat, picks the model and sends; handoff and watching start only after he confirms.

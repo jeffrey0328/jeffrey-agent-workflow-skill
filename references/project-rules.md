@@ -6,7 +6,7 @@ Deliverables are **`AGENTS.md`** (canonical hub) plus agent-neutral satellites (
 
 **读法**: placement principle → **§1.0**; channels → **§1.1**; inline vs jump → **§1.1.1**; consume/partial-read → **§1.2**; create `.mdc` (agent-specific only) → **§2–3**; DoD → **§11**.
 
-If the user has **not** already confirmed **Rule vs Skill**, read **`rule-vs-skill.md` first**, recommend, and **wait for confirmation**. This file assumes the deliverable is project **Rules / instructions**, not a Skill.
+If the user has **not** already confirmed **Rule vs Skill**, read **`jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage first**, recommend, and **wait for confirmation**. This file assumes the deliverable is project **Rules / instructions**, not a Skill.
 
 ---
 
@@ -90,7 +90,7 @@ When the task touches bake or `Content/<Plugin>/Baked/`: read only section `## S
 |-------------|--------|
 | Long and/or dir-scoped rule (default) | **Any `.md` path that fits the repo** — no mandated directory; use `##` + 读法 when the file is long |
 | Need agent-only **globs / alwaysApply** (cannot be done by an `AGENTS.md` path-trigger pointer) | **Then only**: `<name>.mdc` in the project `.mdc` rules directory, holding only the agent-specific part (§1.0) |
-| Multi-step workflow | **Skill** (project-shared: `.agents/skills/<name>/SKILL.md`), not a Rule — see **`rule-vs-skill.md`** |
+| Multi-step workflow | **Skill** (project-shared: `.agents/skills/<name>/SKILL.md`), not a Rule — see **`jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage** |
 
 **Pointer checklist** (required on every jump line/block in `AGENTS.md`):
 
@@ -322,7 +322,7 @@ If no code map exists yet, the Rule should say: **ask user for map path** or **c
 
 ## 7. Step-by-step creation workflow (agent)
 
-1. **Triage** — if not confirmed: **`rule-vs-skill.md`** → recommend Rule → wait.
+1. **Triage** — if not confirmed: **`jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage** → recommend Rule → wait.
 2. **Explore** — §2.1; read **`AGENTS.md`**, any adapter file, and the project `.mdc` rules directory.
 3. **Choose layout** — §1.1 (**default D** unless user says otherwise).
 4. **Plan** — apply **§1.1.1** per rule: inline vs satellite; optional adapter file.
@@ -425,7 +425,7 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 
 | Topic | File |
 |-------|------|
-| Rule vs Skill triage | `rule-vs-skill.md` |
+| Rule vs Skill triage | `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage |
 | Large repo exploration | `repo-exploration.md` |
 | Adapter file template | `../examples/agent-adapter.md` |
 | Copyable `.mdc` bootstrap (glob-rules fallback) | `../examples/project-rule-bootstrap.mdc` |
