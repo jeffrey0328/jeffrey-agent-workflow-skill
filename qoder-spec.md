@@ -1,0 +1,43 @@
+# Qoder spec: dispatch and model selection
+
+Read this only when the current agent app is Qoder. It is the Qoder part of the shared workflow: when 任务台 tasks may be claimed and dispatched, the dispatch chain, and how tier marks pick models. It lives on the `agent/qoder` branch of this skill repo; the shared default branch carries only generic pointers (`SKILL.md` § Agent-specific spec index).
+
+## Dispatch window
+
+Jeffrey 2026-11-20, extended 2026-11-21. Check the local clock (Asia/Shanghai) before every claim.
+
+- **Agent-only tasks dispatch overnight.** A task the agent can execute and pass without Jeffrey (`agent_auto`, no human step) is claimed and dispatched only between **22:00 and 08:00 the next morning**.
+- **Daytime dispatch defaults to tasks the agent cannot finish alone.** During the day, claim and dispatch only tasks that need Jeffrey to complete or assist (`human_agent`, or a step only he can do), or that need his review (`agent_human`, subjective visual/UX criteria) — he is available to act on them.
+- **Human steps stay minimal.** When a task needs Jeffrey to log in to an account or grant an authorization, ask him to do only that login/authorization step; the agent executes the rest of the task itself, before and after that step. Do not hand the whole post-login/post-authorization remainder of the task to him.
+- A task already in flight when the overnight window closes may be finished (verify, commit, merge, submit). Callbacks arriving outside the window only do the merge or review the event needs, then stop.
+- Creating tasks and recording decisions is allowed at any time.
+
+A project's own `AGENTS.md` may carry the same window as a project rule; that binds every agent on the project, this spec binds Qoder everywhere.
+
+## Stride tasks: one chat per task
+
+One **main chat** drives the progress and is the only chat that starts task chats; it does not do a task itself.
+
+1. **Pick the next task** (its dependencies are met; the claim time follows **Dispatch window** above) and read the mark from the task: the first description line `执行档位：纯执行` gives `【纯执行】`, `执行档位：高级` gives `【高级】`. Do not re-decide it at dispatch; to change a tier, edit that line and tell Jeffrey why. The mark picks the model tier (**Model selection** below). A `【纯执行】` task needs its `plan.md` and `checks.json` first (`references/delegate-new-chat.md` § When to delegate, case 3).
+2. **Open the task chat** programmatically, once (**Opening and watching** below). The prompt starts with the mark, then the task: `【纯执行】Stride 任务 <task_id>（项目 <project_id>）：用 show_task 读任务，按 jeffrey-agent-workflow-skill 的 Workflow 第 4 到 6 步做完并提交验收。`
+3. **The task chat owns the task** from execute through check and submit, and takes feedback on the same task in that same chat until the task is accepted. A new message on the same task is never a reason for another chat. A `【纯执行】` chat follows the executor protocol in `stride-workbench` § Handoff and checks: it follows the Handoff, runs the checks, ticks only what the script reports as passed, and submits only when every check passed and no criterion is left uncovered. When it meets an open decision, a failing check after two rounds, or an uncovered criterion, it stops and reports; the main chat (advanced) takes the task over from there.
+4. **The main chat watches to the turn end, verifies, then waits** for the `task.accepted` webhook. Merging the PR and moving on follow **Pull requests** in `SKILL.md`. Only after that, repeat from step 1 for the next task.
+
+## Model selection
+
+The tier→model map is configuration, not prose: `<project root>/.qoder-customize/tier-models.json`, keys `pure` / `advanced`. Values are Qoder **display names** only — never commit `modelKey` values: BYOK keys are `byok:<machine-local UUID>`, machine-local values forbidden in Git. Display names are stable and portable.
+
+Resolve a display name to an exact `modelKey` with `manage_app_setting` → `invoke chat.sessions/getModels` for the target workspace, and pass that key as `model` to `create_chat_session`. Never infer a key from a display name. The `workspaceId` is the workspace **UUID from `list_workspaces`** — passing the root path fails with `WORKSPACE_NOT_FOUND`; re-list if unsure.
+
+If the project file is missing (first dispatch in that project), ask Jeffrey on a question card which model each tier uses, write the file, then dispatch — never guess. Once he has settled the pair, do not re-ask.
+
+## Opening and watching the task chat
+
+Qoder opens task chats programmatically with the built-in session tools; the deeplink pre-fill is only a fallback.
+
+- `list_workspaces` → pick the workspace matching the project; pass its `workspaceId` exactly as returned.
+- `create_chat_session` with the prompt, the resolved `model` key, and `callbackMode: supervise`. Supervise delivers callbacks when the task chat needs a permission decision or asks a question (`respond_chat_session_interaction`) and when its turn completes — prefer it over polling `wait_chat_sessions`.
+- The returned `sessionId` confirms creation and dispatch, not completion. On the turn-end callback, verify the result yourself (`read_chat_session`, then run the checks); a stopped chat is not a passed task.
+- Follow-ups on the same task go to the same session with `send_message_to_chat_session`; never open a second chat for one task.
+
+The contract in `references/delegate-new-chat.md` § Agent-specific procedure still applies: open once per chat, a quiet transcript while running is normal, and the watcher finds the chat by its opening time.

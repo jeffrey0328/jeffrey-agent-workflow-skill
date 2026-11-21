@@ -69,3 +69,11 @@ Records **who references each tracked file** and whether the reference is to the
 |---------------|------|
 | `SKILL.md` § Layout | 整篇 |
 | sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Skill kind | 整篇 |
+
+## Root spec files (this branch only)
+
+### qoder-spec.md
+| Referenced by | 范围 |
+|---------------|------|
+| `SKILL.md` § Agent-specific spec index (naming rule; file exists only on `agent/qoder`) | 整篇 |
+| **Cites:** `SKILL.md` § Pull requests; `references/delegate-new-chat.md` § When to delegate / § Agent-specific procedure; `stride-workbench` § Handoff and checks | 指针 |
