@@ -1,6 +1,6 @@
 # Qoder spec: dispatch and model selection
 
-Read this only when the current agent app is Qoder. It is the Qoder part of the shared workflow: when 任务台 tasks may be claimed and dispatched, the dispatch chain, and how tier marks pick models. It lives on the `agent/qoder` branch of this skill repo; the shared default branch carries only generic pointers (`SKILL.md` § Agent-specific spec index).
+Read this only when the current agent app is Qoder. It is the Qoder part of the shared workflow: when 任务台 tasks may be claimed and dispatched, the dispatch chain, and how tier marks pick models. It lives on the `qoder/main` base branch of this skill repo; the trunk `main` stays agent-neutral and carries only generic pointers (`SKILL.md` § Agent-specific spec index).
 
 ## Dispatch window
 
@@ -39,6 +39,6 @@ Qoder opens task chats programmatically with the built-in session tools; the dee
 - `list_workspaces` → pick the workspace matching the project; pass its `workspaceId` exactly as returned.
 - `create_chat_session` with the prompt, the resolved `model` key, and `callbackMode: supervise`. Supervise delivers callbacks when the task chat needs a permission decision or asks a question (`respond_chat_session_interaction`) and when its turn completes — prefer it over polling `wait_chat_sessions`.
 - The returned `sessionId` confirms creation and dispatch, not completion. Tell Jeffrey in one sentence what was dispatched (task, model, sessionId). On the turn-end callback, verify the result yourself (`read_chat_session`, then run the checks); a stopped chat is not a passed task.
-- Follow-ups on the same task go to the same session with `send_message_to_chat_session`; never open a second chat for one task.
+- Follow-ups on the same task go to the same session with `send_message_to_chat_session`; never open a second chat for one task. **Re-arm `callbackMode: "supervise"` on every follow-up send** — the parameter defaults to `none` and the create-time setting does not carry over, so omitting it silently drops that turn's completion callback (validated 2026-11-19; repeated 2026-11-21).
 
 The contract in `references/delegate-new-chat.md` § Agent-specific procedure still applies: open once per chat, a quiet transcript while running is normal, and the watcher finds the chat by its opening time.
