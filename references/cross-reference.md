@@ -49,7 +49,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `SKILL.md` § Workflow steps 3–4 + § Unrelated input + route row | § Stride tasks: one chat per task (concept + pointer) / § When to delegate / § Agent-specific procedure |
 | `README.md` / `README-EN.md` (Workflow / Pure execution / 工作流程 / 纯执行 / 常见改动) | 整篇 |
 | `stride-workbench` `references/dispatch.md` (intro + § What to do) + `references/workflow.md` § Handoff and checks › Dispatch | 经 § Agent-specific procedure 指向应用 spec（指针） |
-| `<agent>-spec.md` on each `agent/<agent>` branch | § Agent-specific procedure（契约）；执行细节各自承载 |
+| `<agent>-spec.md` on each agent's base branch | § Agent-specific procedure（契约）；执行细节各自承载 |
 | **Cites:** `SKILL.md` § Agent-specific spec index; `references/rule-vs-skill.md` § Where agent-specific content lives; `stride-workbench` `references/dispatch.md` (board flow) | 指针 |
 
 ## examples/

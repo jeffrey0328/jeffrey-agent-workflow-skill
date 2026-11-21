@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-21 23:43 +08
+- 改了什么：收敛代理基分支机制的越权写入。删除 `references/agent-branches.md`（分支表、工作分支命名、cherry-pick 传播、一致性条款，含具体应用名）；`SKILL.md` § Git workflow 恢复基分支机制引入前的原条目，只在引言加一句「存在 agent 特定内容」的标明（指向 `references/project-rules.md` §1.0 与 § Agent-specific spec index）；删 agent-branches 路由行与 Layout 行；spec 索引行改「当前代理基分支」无名字表述。`references/project-rules.md` §1.0 分支存放段去掉 `<agent>/main` 字面与 agent-branches 指针，改为「分支机制属 agent 特定内容，由当前代理的规格与项目自身规则承载」；`references/rule-vs-skill.md` 归属测试第 1 条去掉 `/main` 字面；`references/cross-reference.md` 旧分支名 `agent/<agent>`、`agent/qoder` 改通用表述。两份代理专属 spec 开头删去「本文件在哪个分支」的自我介绍句（专属文件不写分支位置，存放规范由 spec 索引承载）；qoder-spec 第 5 步对已删 agent-branches 的引用改指 project-rules §1.0。任务台 stride-workbench 共用 dispatch 流程经查无具体应用名，未改。
+- 为何：Jeffrey 2026-11-21 直接指示：skill 全文禁止具体 agent 应用名（check skill `skill-authoring.md` § Agent-app names）；skill 对 agent 特定内容只承载「存放规范＋存在性标明」，具体内容由模型自己去当前代理的规格与项目规则里找；已有规范 homes 原地迭代，不新建重复文件；补充指示：agent 专属内容的文件不需要写文件在哪个分支。
+- 涉及：`SKILL.md`、`references/project-rules.md`、`references/rule-vs-skill.md`、`references/cross-reference.md`、`DEVLOG.md`、`cursor-spec.md`（cursor/main）、`qoder-spec.md`（qoder/main）；删除 `references/agent-branches.md`。同一收敛同步 main 与各代理基分支。另一会话的未提交改动（提问卡上下文、档案自动维护）原样保留、未随本次提交。
+
 <<<<<<< HEAD
 ## 2026-11-21 22:20 +08
 - 改了什么：新增「自动判断内容归属」规则。`SKILL.md` § Agent-specific spec index 补一段：读或应用项目与 skill 内容时，自动把每段分为共用／本应用／其他应用，只应用共用＋本应用部分；路由行补归属判断意图。`references/rule-vs-skill.md` 新增 § Judging agent-specific content：五条归属测试（点名该应用、只有该应用能执行、放在该应用的法定归属处、携带只有该应用懂的标识值、指定模型相关的一律算——模型名/键、档位→模型映射、选模型规则、模型配置都归其所指应用），共用判定（应用无关措辞＋共用归属处＋任何应用可照做），拿不准时的试金石（别的应用能否原样照做），以及按判断行动（只应用共用＋本应用、新专属内容写进该应用归属处、发现错放报告并归位、分类真模糊时问 Jeffrey）。判断标准由 agent 拟定，第五条按 Jeffrey 核对意见补入。

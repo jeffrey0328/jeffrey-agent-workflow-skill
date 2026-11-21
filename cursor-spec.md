@@ -1,6 +1,6 @@
 # Cursor spec: opening a new chat
 
-Read this only when the current agent app is Cursor. It is the Cursor part of `references/delegate-new-chat.md` (when to hand work to a new chat, Handoff) and the Cursor home of the Stride task-dispatch execution details; the board flow (claim, callbacks, wrap-up) is the Stride plugin's `stride-workbench` `references/dispatch.md`. It lives on the `agent/cursor` branch of this skill repo, with its scripts.
+Read this only when the current agent app is Cursor. It is the Cursor part of `references/delegate-new-chat.md` (when to hand work to a new chat, Handoff) and the Cursor home of the Stride task-dispatch execution details; the board flow (claim, callbacks, wrap-up) is the Stride plugin's `stride-workbench` `references/dispatch.md`.
 
 Windows only as written. The scripts are in this skill folder: `<skill dir>/scripts/`.
 
