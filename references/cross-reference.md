@@ -24,7 +24,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `SKILL.md` § Rules, Skills and repos (triage + route row) | § Decision criteria / § Triage and confirmation workflow / § Where agent-specific content lives |
 | `README.md` / `README-EN.md` (Rules, Skills and repos / 规则、Skill 和仓库) | 整篇 |
 | `references/delegate-new-chat.md` § Agent-specific procedure | § Where agent-specific content lives |
-| **Cites:** sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § File roles / § Positive / negative norms / § Agent-specific spec file; `references/project-rules.md` §1.1.1 | 指针 |
+| **Cites:** sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § File roles / § Positive / negative norms / § Agent-specific spec file; sibling `jeffrey-agent-check-skill/references/rule-norms.md` § Which home (placement); `references/project-rules.md` §1.1.1 | 指针 |
 
 ### project-rules.md
 | Referenced by | 范围 |
