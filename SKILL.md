@@ -77,15 +77,15 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 
 Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and skills on it can be hours behind GitHub (checked 2026-11-14: a fresh VM lacked PRs merged the same day, and this skill's newest rules). On the first turn of every conversation, before relying on any skill or project rule:
 
-1. Bring every checkout you will read or change up to the GitHub default branch (`git fetch`, then fast-forward only). That means this skill, other attached skills, and the project repository.
-2. Do not fast-forward over uncommitted work or from a non-default branch. Report that in one sentence and continue.
+1. Bring every checkout you will read or change up to its GitHub branch (`git fetch`, then fast-forward only): the trunk for trunk-resting checkouts, the current agent's base branch for checkouts resting there — the normal state for project and skill repositories. That means this skill, other attached skills, and the project repository.
+2. Do not fast-forward over uncommitted work or from a task work branch; resting on the trunk or an agent base branch is normal, not a dirty non-default branch. Report exceptions in one sentence and continue.
 3. If the sync changed this skill or the project's `AGENTS.md`, re-read it before acting.
 
 If the project or environment provides a sync script, run it instead of doing this by hand. It must run before the skill is loaded, so the project's `AGENTS.md` is what triggers it; this section is the reason for it.
 
 Read a skill file only after you have confirmed it is the synced, latest version. Having run the sync is not proof that it worked:
 
-- For each skill checkout, check that `git rev-parse HEAD` equals `origin/<default>` (after the fetch).
+- For each skill checkout, check that `git rev-parse HEAD` equals `origin/` plus the branch it rests on (after the fetch).
 - Check that `<skills path>/<name>` really points at that checkout.
 - If either check fails, what you would read is a stale copy. Do not treat it as current rules. Fix the sync first, then read.
 - Real case (2026-11-15): a snapshot about 8 hours old still carried the previous rule text although the new rule had already been pushed to `main`. A new conversation read the old text as current.
