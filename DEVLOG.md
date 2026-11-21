@@ -1,5 +1,15 @@
 # DEVLOG
 
+## 2026-11-22 01:10 +08
+- 改了什么：`references/rule-vs-skill.md` 整文件并入检查技能 `references/content-boundaries.md`（决策标准表、启发式、两条核心判断、分类确认流程、规则创建流程 A–F、应用专属内容存放指针、归属判断五条测试＋试金石＋行动），本仓删除该文件。指针全部改指边界文件对应节：`SKILL.md` § Rules, Skills and repos 正文与路由行、§ Agent-specific spec index 归属判断指针、§ Layout 参考清单；`references/project-rules.md` 四处（分类前置门、多步工作流行、创建步骤第 1 步、模板表）；`references/delegate-new-chat.md` § Agent-specific procedure 存放规则指针；两份 README 功能条；`references/cross-reference.md` 删原文件组、project-rules 与 delegate-new-chat 组的被引/引用行改指边界文件。
+- 为何：Jeffrey 2026-11-22：「有边界文件就不需要 rule vs skill 了吧，都写到一起就好了」——分类与归属判断本就是边界问题，单一文件承载，避免两处维护。
+- 涉及：删除 `references/rule-vs-skill.md`；`SKILL.md`、`references/project-rules.md`、`references/delegate-new-chat.md`、`references/cross-reference.md`、两份 README、`DEVLOG.md`。检查技能侧吸收与配套另记。本会话改动仍在 cursor/main 检出工作树，推送时按应用归属落分支。
+
+## 2026-11-22 00:50 +08
+- 改了什么：`references/rule-vs-skill.md` § Decision criteria 就地补「技能还是规则模糊时的核心判断」两条（Jeffrey 2026-11-22）：一看归属积累——该主题是否已有技能且里面已有很多条，有则就地迭代该技能，不另立平行规则；二看可步骤化——内容能否写成一步一步的执行步骤，能则技能（流程），不能、只是声明式约束则规则。
+- 为何：Jeffrey 审定记录边界草案时给出这两条核心判据。正典落在本文件（Rule vs Skill 决策标准的法定归属），检查技能 content-boundaries.md 只留指针。
+- 涉及：`references/rule-vs-skill.md`、`DEVLOG.md`；无文件/标题增删，cross-reference 不变；README 只述「先分类再创建」不列判据明细，无需改。注意：本会话改动暂存在 cursor/main 检出的工作树（并行会话切换了分支），推送时按应用归属落到 qoder/main。
+
 ## 2026-11-22 00:44 +08
 - 改了什么：三处纠正。§ Pull requests 撤掉两句长期偏好复述（合并内容逐条讲、已确认不再问），改指偏好页与 § Asking Jeffrey，只留机制；表里项目任务的合并方向从「进 main」纠正为「先合当前代理基分支、主干再经 cherry-pick 收 squash」，与 § Git workflow 对齐。§ Unrelated input 改为：跟本对话没有联系的新消息直接弹卡问要不要重开对话、由 Jeffrey 选，选了才按当前代理开对话规程预填；有联系继续本对话，拿不准按没有联系弹卡。两份 README 对应功能条同步。
 - 为何：Jeffrey 2026-11-22：那两句更像记忆（偏好）不像 skill 机制；无关消息要的就是直接弹卡让用户选要不要重开；工作分支必须先合基分支再操作主干，主干上不应有任何专属文件。
@@ -19,6 +29,11 @@
 - 改了什么：纠正上一轮过度收敛。分支机制本身是共用规则（用 `<agent>` 占位即可不带应用名写清楚），写回共用 homes：`SKILL.md` § Git workflow 恢复基分支机制条目（检出停基分支、不直接改主干／基分支、任务分支命名与合并请求方向、主干经 cherry-pick 收 squash、合并后回基分支并合入主干、trunk→基分支合并 --no-commit 恢复自有路径），补 `<hash4>` 定义、基分支只载自有文件、skill／plugin 仓同分支集；删上一轮「只标明存在」引言句。`references/project-rules.md` §1.0 分支存放段的机制指针改指 § Git workflow（共用规则、占位表述）；`references/rule-vs-skill.md` 归属测试第 1 条恢复 `<agent>/main` 占位示例。qoder-spec 第 5 步指针改指 § Git workflow。具体应用名与一致性条款仍保持删除。
 - 为何：Jeffrey 2026-11-22 纠正：Git 机制不用写进 agent 特定内容，可以不带 agent 名写清楚规则；存放规范同理。上一轮把机制整体推去特定内容属过度收敛。
 - 涉及：`SKILL.md`、`references/project-rules.md`、`references/rule-vs-skill.md`、`DEVLOG.md`、`qoder-spec.md`（qoder/main）。同一纠正同步 main 与各代理基分支。另一会话的未提交改动原样保留、未随本次提交。
+
+## 2026-11-21 23:55 +08
+- 改了什么：`SKILL.md` § Asking Jeffrey 就地补两条：提问卡必须自带上下文（主题＋一句背景＋问题本体，他冷读卡，禁止裸问「用哪个机制？」；原只存于记忆 feedback-question-card-context，按「规则进 skill 不靠记忆」收编后删除该记忆条目）；不让他重复（提问前先查本对话与记忆档案 user-decision-language-profile，已答过的不再问，开放决策合并成一轮卡片，只问真正归他且未定的）。§ Memory updates 就地补一条：自动维护 Jeffrey 档案——用户级记忆新建 user-decision-language-profile（决策倾向＋语言体系的活档案），对话每出现新信号当回合就地更新并通告，不等他开口；关于他的事实进档案，agent 行为规则进对应 skill。另清除本文件第 3 行残留的孤立合并冲突标记 `<<<<<<< HEAD`（只有开头行，无配对，已随上次提交入库）。
+- 为何：Jeffrey 2026-11-21：「通过记忆记住我的决策倾向、语言体系，每次检测到有可更新的就要更新进去，沟通要高效不要一个问题让我反复重复」。
+- 涉及：`SKILL.md`、`DEVLOG.md`；用户级记忆（档案新建、索引更新、question-card-context 条目删除）；check skill `references/preferences.md` 工作风格节同步（该仓另记）。无文件/标题增删，cross-reference 不变。
 
 ## 2026-11-21 23:43 +08
 - 改了什么：收敛代理基分支机制的越权写入。删除 `references/agent-branches.md`（分支表、工作分支命名、cherry-pick 传播、一致性条款，含具体应用名）；`SKILL.md` § Git workflow 恢复基分支机制引入前的原条目，只在引言加一句「存在 agent 特定内容」的标明（指向 `references/project-rules.md` §1.0 与 § Agent-specific spec index）；删 agent-branches 路由行与 Layout 行；spec 索引行改「当前代理基分支」无名字表述。`references/project-rules.md` §1.0 分支存放段去掉 `<agent>/main` 字面与 agent-branches 指针，改为「分支机制属 agent 特定内容，由当前代理的规格与项目自身规则承载」；`references/rule-vs-skill.md` 归属测试第 1 条去掉 `/main` 字面；`references/cross-reference.md` 旧分支名 `agent/<agent>`、`agent/qoder` 改通用表述。两份代理专属 spec 开头删去「本文件在哪个分支」的自我介绍句（专属文件不写分支位置，存放规范由 spec 索引承载）；qoder-spec 第 5 步对已删 agent-branches 的引用改指 project-rules §1.0。任务台 stride-workbench 共用 dispatch 流程经查无具体应用名，未改。
