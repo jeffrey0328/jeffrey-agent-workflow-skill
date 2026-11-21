@@ -37,15 +37,15 @@ Run this judgment **automatically**, without being asked, whenever reading or ap
 
 **Ownership tests** — a passage belongs to one app when any test names that app:
 
-1. **Named**: it names the app, its config directory (`.<agent>-customize/`), its spec file or base branch (`<agent>-spec.md`, `<agent>/main`), its tools or APIs, or its install paths.
+1. **Named**: it names the app concretely — its config directory, its spec file or base branch (the `.<agent>-customize/`, `<agent>-spec.md`, `<agent>/main` shapes with a real app name in them), its tools or APIs, or its install paths. The placeholder shapes alone are shared vocabulary, not naming.
 2. **Executable only there**: following it requires a capability only that app has (its session/chat tools, deeplink or watcher mechanism, transcript format, UI).
 3. **Homed**: it sits in that app's designated home per `jeffrey-agent-check-skill` `references/rule-norms.md` § Which home — the app's branch/spec, the app's config repo, or the project's thin adapter file for that app.
 4. **Values**: it carries identifiers only that app understands (its model keys or display names, its config keys).
 5. **Model-related**: anything that specifies a model — model names or keys, tier→model maps, model-selection rules, model config — belongs to the app whose models it names (Jeffrey 2026-11-21).
 
-A passage is **shared** when it is written app-agnostically ("the current agent app"), sits in a shared home (default branch, neutral `AGENTS.md`, plugin), and any app can follow it as-is. Project data such as `.stride/` is shared.
+A passage is **shared** when it is written app-agnostically ("the current agent app", or `<agent>`-style placeholders each app fills with its own name), sits in a shared home (default branch, neutral `AGENTS.md`, plugin), and any app can follow it as-is. Project data such as `.stride/` is shared.
 
-**Litmus when unclear**: could another agent app follow this passage as-is, with nothing substituted? Yes → shared. Only the current app can → current app. Only another app can → another app's.
+**Litmus when unclear**: could another agent app follow this passage as-is, substituting nothing but its own name and paths for `<agent>`-style placeholders? Yes → shared. Only the current app can → current app. Only another app can → another app's.
 
 **Act on the judgment**:
 
