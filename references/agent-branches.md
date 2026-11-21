@@ -20,6 +20,8 @@ Jeffrey 2026-11-21. Global mechanics live in `SKILL.md` § Git workflow; this fi
 3. Trunk propagation: cherry-pick the task's squash commit onto a fresh trunk-cut branch (`<agent>/trunk-<slug>-<hash4>`), open a merge request into `main`, merge it. The cherry-pick carries only the task's changes, so agent-specific files never reach the trunk.
 4. Merge `main` back into `<agent>/main` so the base branch carries the accepted trunk state; delete both work branches (local and remote).
 
+**Restoring agent-specific paths on trunk→base merges:** the trunk commit that removed the agent-specific directories deletes them on the base branch too when merged (silently, if the base side did not modify them). Merge with `--no-commit`, restore those paths from the base side (`git checkout HEAD -- <paths>`), then commit the merge. Later trunk merges carry no such deletion and need no restore.
+
 A task branch cut from the base branch carries the agent-specific directories; merging it straight into the trunk would re-add them there — hence the cherry-pick step instead of a direct trunk merge.
 
 ## Non-task work flow
