@@ -20,7 +20,7 @@ Jeffrey 2026-11-21. Global mechanics live in `SKILL.md` § Git workflow; this fi
 3. Trunk propagation: cherry-pick the task's squash commit onto a fresh trunk-cut branch (`<agent>/trunk-<slug>-<hash4>`), open a merge request into `main`, merge it. The cherry-pick carries only the task's changes, so agent-specific files never reach the trunk.
 4. Merge `main` back into `<agent>/main` so the base branch carries the accepted trunk state; delete both work branches (local and remote).
 
-**Restoring agent-specific paths on trunk→base merges:** the trunk commit that removed the agent-specific directories deletes them on the base branch too when merged (silently, if the base side did not modify them). Merge with `--no-commit`, restore those paths from the base side (`git checkout HEAD -- <paths>`), then commit the merge. Later trunk merges carry no such deletion and need no restore.
+**Restoring agent-specific paths on trunk→base merges:** the trunk commit that removed the agent-specific directories deletes them on the base branch too when merged (silently, if the base side did not modify them). Merge with `--no-commit`, restore **only the own agent's** paths from the base side (`git checkout HEAD -- <own paths>`), let other agents' path deletions apply, then commit the merge. Later trunk merges carry no such deletion and need no restore.
 
 A task branch cut from the base branch carries the agent-specific directories; merging it straight into the trunk would re-add them there — hence the cherry-pick step instead of a direct trunk merge.
 
@@ -30,7 +30,7 @@ Trunk-bound: cut `<agent>/<slug>-<hash4>` from `main`, PR into `main`, merge, th
 
 ## Agent-specific content
 
-Committed only on `<agent>/main`: for example `.qoder-customize/` on `qoder/main`, `.cursor/` and `.cursor-customize/` on `cursor/main`. Tier-model config is therefore read at the project root on the base-branch checkout; while a trunk-cut branch is checked out, read it with `git show origin/<agent>/main:<path>`. Placement principle: `references/project-rules.md` §1.0.
+Committed only on `<agent>/main`: for example `.qoder-customize/` on `qoder/main`, `.cursor/` and `.cursor-customize/` on `cursor/main`. A base branch carries **only its own agent's** specific files — other agents' directories and spec files must not exist there (Jeffrey 2026-11-21; applies to project, skill and plugin repositories alike). Tier-model config is therefore read at the project root on the base-branch checkout; while a trunk-cut branch is checked out, read it with `git show origin/<agent>/main:<path>`. Placement principle: `references/project-rules.md` §1.0.
 
 ## First-turn sync
 
