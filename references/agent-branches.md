@@ -13,6 +13,8 @@ Jeffrey 2026-11-21. Global mechanics live in `SKILL.md` § Git workflow; this fi
 
 `<hash4>` is the short hash of the commit the branch was cut from — the same shape as the existing `cursor/task-204-design-spec-7e75`-style branches. Examples: `qoder/task-323-group-engine-fix-5d62`, `cursor/main`, `qoder/main`.
 
+**Canonical wording:** this file is the source of the branch set, naming and propagation mechanics. The Qoder and Cursor specs, the stride-workbench dispatch flow, project `AGENTS.md` files and agent cloud rules restate the same set; when naming or mechanics change, update every carrier in the same change and propagate this file as shared content (trunk plus each base branch).
+
 ## Task work flow (base branch first, trunk by cherry-pick)
 
 1. Cut `<agent>/task-<id>-<slug>-<hash4>` from `<agent>/main`; do the work there; open the merge request **into `<agent>/main`**.
