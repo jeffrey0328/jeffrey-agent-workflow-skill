@@ -92,13 +92,17 @@ Read a skill file only after you have confirmed it is the synced, latest version
 
 ## Git workflow
 
-Global rule (Jeffrey 2026-11-17). Applies to every project repository. A project's `AGENTS.md` only adds what is specific to that project. Some repositories carry agent-specific content on the current agent's base branch; this skill only marks that it exists — placement norm: `references/project-rules.md` §1.0; the content itself: the current agent's spec (**Agent-specific spec index**).
+Global rule (Jeffrey 2026-11-17, base branches 2026-11-21). Applies to every project repository. A project's `AGENTS.md` only adds what is specific to that project.
 
 - Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats.
-- Never edit the default branch (`main`) directly.
-- Before any piece of work, push any existing uncommitted changes (on their own branch and PR). Then create a new branch from the latest default branch, do the work there, open a PR, and merge it (see **Pull requests**).
-- After the PR is merged, switch back to the default branch and update it to the latest (`git pull --ff-only`) before the next piece of work. Delete the merged branch.
+- The checkout rests on the current agent's base branch `<agent>/main`, which carries that agent's specific files on top of the trunk; the trunk `main` stays agent-neutral. Agent-specific directories and files live only on their agent's base branch, never on the trunk (Jeffrey 2026-11-21).
+- Never edit the trunk (`main`) or a base branch directly.
+- Before any piece of work, push any existing uncommitted changes (on their own branch and PR). Task work branches `<agent>/task-<task id>-<slug>-<hash4>` cut from the agent base branch, merge request into the base branch; the trunk receives the task's squash commit by cherry-pick onto a trunk-cut branch, so agent-specific files never reach the trunk. Non-task trunk-bound work cuts `<agent>/<slug>-<hash4>` from the trunk and PRs into the trunk.
+- After the merge, switch back to the agent base branch, update it (`git pull --ff-only`), then merge the trunk into it so it carries the accepted work. Delete the merged work branches.
+- Merging the trunk into a base branch: merge with `--no-commit`, restore only the own agent's paths from the base side (the trunk's deletion of agent-specific paths must not propagate), let other agents' path deletions apply, then commit.
 - Do not sweep unrelated changes into a commit: stage only the files that belong to this piece of work.
+
+`<hash4>` is the short hash of the commit the branch was cut from. A base branch carries only its own agent's specific files. Skill and plugin repositories use the same branch set: agent-specific work (an app spec) stays on that agent's base branch; shared content goes through a trunk-cut branch into the trunk and into each base branch, one copy each.
 
 ## Pull requests
 

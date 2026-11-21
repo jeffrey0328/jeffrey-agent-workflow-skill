@@ -37,7 +37,7 @@ Run this judgment **automatically**, without being asked, whenever reading or ap
 
 **Ownership tests** — a passage belongs to one app when any test names that app:
 
-1. **Named**: it names the app, its config directory (`.<agent>-customize/`), its spec file or base branch (`<agent>-spec.md`), its tools or APIs, or its install paths.
+1. **Named**: it names the app, its config directory (`.<agent>-customize/`), its spec file or base branch (`<agent>-spec.md`, `<agent>/main`), its tools or APIs, or its install paths.
 2. **Executable only there**: following it requires a capability only that app has (its session/chat tools, deeplink or watcher mechanism, transcript format, UI).
 3. **Homed**: it sits in that app's designated home per `jeffrey-agent-check-skill` `references/rule-norms.md` § Which home — the app's branch/spec, the app's config repo, or the project's thin adapter file for that app.
 4. **Values**: it carries identifiers only that app understands (its model keys or display names, its config keys).
