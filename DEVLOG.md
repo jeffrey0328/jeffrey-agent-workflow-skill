@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-21 15:10 +08
+- 改了什么：`references/project-rules.md` §1.1.1 新增「skill 已覆盖的内容不复述」原则：项目 AGENTS.md 只留项目专属与对 skill 规则的覆盖；skill 已有且无覆盖的删正文留指针；拿不准是否算覆盖时先问 Jeffrey。
+- 为何：Jeffrey 2026-11-21：「skill 里已有的且项目不需要覆盖的内容 AGENTS.md 还需要吗？」——不需要；「不确定要不要覆盖 skill 说法的可以提问」。起因是 AgentWorkbench AGENTS.md 全文审计瘦身（该仓另行提交）。
+- 涉及：`references/project-rules.md`、`DEVLOG.md`；无文件/标题增删，cross-reference 无需改；README 对无项目规则细节表述，无需改。
+
 ## 2026-11-21 14:30 +08
 - 改了什么：派发规则专属化。`SKILL.md` 删去「派发窗口」整节，工作流程第 3 步与 `references/delegate-new-chat.md` § Stride tasks 改为通用指针（派发链、领取时机、档位模型选择属应用专属，读当前应用的 spec；共用派发流程指 `stride-workbench` `references/dispatch.md`）；spec 索引行补分支位置。新建 `agent/qoder` 分支，根目录 `qoder-spec.md` 承载：派发窗口（agent 独立任务仅 22:00–08:00 派发；白天默认只派需 Jeffrey 完成、辅助或审核的任务；登录/授权只让他做那一步，其余 agent 完成）、Stride 派发链四步、档位模型选择（`.qoder-customize/tier-models.json` 显示名经 getModels 解析 modelKey，机器本地键不进 Git）、内置会话工具开对话与 supervise 监测。`references/rule-vs-skill.md` § Where agent-specific content lives 的归属表移交 `jeffrey-agent-check-skill` `references/rule-norms.md` § Which home，本处只留指针。
 - 为何：Jeffrey 2026-11-21：派发窗口写进工作流程；需人完成/辅助/审核的任务可白天派发；白天默认只派非 agent 独立完成的任务；登录授权后的事不整段交给用户；派发与模型选择相关内容属 Qoder 专属；归属规范归 check skill。
