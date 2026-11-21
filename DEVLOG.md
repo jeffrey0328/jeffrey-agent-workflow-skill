@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-22 01:03 +08
+- 改了什么：跨 skill 复述清成指针。§ Rules, Skills and repos 分类段与 § Agent-specific spec index 归属段只留触发句＋指向边界文件；§ Git workflow 基分支条的存放句改指 check skill rule-norms § Which home；`references/project-rules.md` §1.0 分支存放段改双指针（归属家＋机制家）。
+- 为何：Jeffrey 2026-11-22：不同 skill 里不要有同样的内容和同类内容；复述非必要不要复述；涉及对应 skill 的内容对话里会挂上该 skill，复述大多数情况下毫无意义。
+- 涉及：`SKILL.md`、`references/project-rules.md`、`DEVLOG.md`；同步 main 与各代理基分支。check skill 侧同轮另记。
+
 ## 2026-11-22 01:10 +08
 - 改了什么：`references/rule-vs-skill.md` 整文件并入检查技能 `references/content-boundaries.md`（决策标准表、启发式、两条核心判断、分类确认流程、规则创建流程 A–F、应用专属内容存放指针、归属判断五条测试＋试金石＋行动），本仓删除该文件。指针全部改指边界文件对应节：`SKILL.md` § Rules, Skills and repos 正文与路由行、§ Agent-specific spec index 归属判断指针、§ Layout 参考清单；`references/project-rules.md` 四处（分类前置门、多步工作流行、创建步骤第 1 步、模板表）；`references/delegate-new-chat.md` § Agent-specific procedure 存放规则指针；两份 README 功能条；`references/cross-reference.md` 删原文件组、project-rules 与 delegate-new-chat 组的被引/引用行改指边界文件。
 - 为何：Jeffrey 2026-11-22：「有边界文件就不需要 rule vs skill 了吧，都写到一起就好了」——分类与归属判断本就是边界问题，单一文件承载，避免两处维护。

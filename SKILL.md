@@ -100,7 +100,7 @@ Read a skill file only after you have confirmed it is the synced, latest version
 Global rule (Jeffrey 2026-11-17, base branches 2026-11-21). Applies to every project repository. A project's `AGENTS.md` only adds what is specific to that project.
 
 - Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats.
-- The checkout rests on the current agent's base branch `<agent>/main`, which carries that agent's specific files on top of the trunk; the trunk `main` stays agent-neutral. Agent-specific directories and files live only on their agent's base branch, never on the trunk (Jeffrey 2026-11-21).
+- The checkout rests on the current agent's base branch `<agent>/main`, which carries that agent's specific files on top of the trunk; the trunk `main` stays agent-neutral. Which content sits on which branch: `jeffrey-agent-check-skill` `references/rule-norms.md` § Which home.
 - Never edit the trunk (`main`) or a base branch directly.
 - Before any piece of work, push any existing uncommitted changes (on their own branch and PR). Task work branches `<agent>/task-<task id>-<slug>-<hash4>` cut from the agent base branch, merge request into the base branch; the trunk receives the task's squash commit by cherry-pick onto a trunk-cut branch, so agent-specific files never reach the trunk. Non-task trunk-bound work cuts `<agent>/<slug>-<hash4>` from the trunk and PRs into the trunk.
 - After the merge, switch back to the agent base branch, update it (`git pull --ff-only`), then merge the trunk into it so it carries the accepted work. Delete the merged work branches.
@@ -126,7 +126,7 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 
 ## Rules, Skills and repos
 
-**Triage before creating.** When Jeffrey asks for behavior guidance, decide Rule or Skill first, recommend one with a one-sentence reason, and wait for his confirmation. Create no files until he confirms. This holds even when the request would also match the built-in `create-rule` or `create-skill`. Criteria and the Rule creation steps: `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage.
+**Triage before creating.** Rule vs Skill decision, Jeffrey's confirmation and the rule-creation steps: `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage. This holds even when the request would also match the built-in `create-rule` or `create-skill`.
 
 Read **one** reference per task (Grep `^## ` and read only the needed section); do not preload them.
 
@@ -144,7 +144,7 @@ Routine UE C++ gameplay goes to `jeffrey-ue-dev-skill`, not here.
 
 `<agent>-spec.md` in this folder (lowercase agent app name), on the current agent's base branch of this repo. Read the one for the current agent app if it exists.
 
-**Judge content ownership automatically.** Whenever reading or applying project or skill content, classify each passage as shared, current-app, or another app's, and apply only the shared and current-app parts. Criteria and actions: `jeffrey-agent-check-skill/references/content-boundaries.md` § Judging agent-specific content.
+**Judge content ownership automatically.** Criteria and actions: `jeffrey-agent-check-skill/references/content-boundaries.md` § Judging agent-specific content.
 
 ## Global commands
 
