@@ -48,7 +48,7 @@ Records **who references each tracked file** and whether the reference is to the
 |---------------|------|
 | `SKILL.md` § Workflow steps 3–4 + § Unrelated input + route row | § Stride tasks / § When to delegate / § Agent-specific procedure |
 | `README.md` / `README-EN.md` (Workflow / Pure execution / 工作流程 / 纯执行) | 整篇 |
-| **Cites:** `SKILL.md` § Agent-specific spec index; `references/rule-vs-skill.md` § Where agent-specific content lives | 指针 |
+| **Cites:** `SKILL.md` § Agent-specific spec index + § Dispatch window; `references/rule-vs-skill.md` § Where agent-specific content lives | 指针 |
 
 ## examples/
 
