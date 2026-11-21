@@ -34,6 +34,10 @@ If Jeffrey raises a problem in conversation, that is feedback: record it, execut
 
 Global rule. When a question has a yes/no answer or a small set of likely answers, ask it with the question card (`AskQuestion`, where the agent has it) and preset those options. Jeffrey can still type his own answer on the card. Open-ended questions (for example asking for a name) stay as plain conversation.
 
+**Cards carry their own context (Jeffrey 2026-11-21).** Every card's question text names its subject and gives the minimal background — which skill/thing/task the question is about and why it is being asked — then the actual question. He reads cards cold; never a bare 「用哪个机制？」-style question that assumes he is tracking the thread. Options stay short; the context lives in the question text or one lead-in sentence before the card.
+
+**Never make him repeat (Jeffrey 2026-11-21).** Before asking, check this conversation and memory (start with the profile `user-decision-language-profile`) for an answer he already gave; a settled question is never asked again. Batch every open decision into one card round instead of serial single questions. Only ask what is genuinely his to decide and still unsettled; technical details the agent settles itself.
+
 ## Language
 
 Global rule (Jeffrey 2026-11-21). Conversation replies to Jeffrey are written in Simplified Chinese with zero English words in the prose. Code, commands, file paths, identifiers and link URLs keep their original form; everything else uses Chinese wording — terms, menus and tiers included (任务台, 标准档, 合并请求, 电脑端). This covers every user-visible reply: progress updates, summaries, question cards and review sheets. Task-board text is already Chinese per `stride-workbench`; this rule governs the conversation itself. Agent-facing artifacts (skills, rules, references) stay English per the authoring spec — the rule is about what Jeffrey reads in chat, not about file language.
@@ -71,6 +75,8 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 ## Memory updates
 
 **Tell Jeffrey what changed (Jeffrey 2026-11-20).** Every time you create, update, or delete a memory entry — user scope or project scope, topic file or index — say so in the conversation: which memory, what it now says in one plain-language line, and why. Batch several updates from one turn into one short list. No silent memory writes; the memory is his to see.
+
+**Auto-maintain Jeffrey's profile (Jeffrey 2026-11-21).** User-scope memory keeps a living profile of his decision tendencies and language system (`user-decision-language-profile`). Whenever his messages reveal a new or changed tendency, term, or communication preference, update that profile in place in the same turn — do not wait to be asked, and do not let him repeat himself. Announce the update per the rule above. Facts about him go to the profile; durable agent-behavior rules go to the fitting skill, not memory.
 
 ## Start of conversation
 
@@ -120,13 +126,13 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 
 ## Rules, Skills and repos
 
-**Triage before creating.** When Jeffrey asks for behavior guidance, decide Rule or Skill first, recommend one with a one-sentence reason, and wait for his confirmation. Create no files until he confirms. This holds even when the request would also match the built-in `create-rule` or `create-skill`. Criteria and the Rule creation steps: `references/rule-vs-skill.md`.
+**Triage before creating.** When Jeffrey asks for behavior guidance, decide Rule or Skill first, recommend one with a one-sentence reason, and wait for his confirmation. Create no files until he confirms. This holds even when the request would also match the built-in `create-rule` or `create-skill`. Criteria and the Rule creation steps: `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage.
 
 Read **one** reference per task (Grep `^## ` and read only the needed section); do not preload them.
 
 | User intent | Read first |
 | --- | --- |
-| Rule vs Skill, 创建规则, `.mdc`, where agent-specific content lives (config repo, per-agent skill branch), judging which content belongs to the current agent | `references/rule-vs-skill.md` |
+| Rule vs Skill, 创建规则, `.mdc`, where agent-specific content lives (config repo, per-agent skill branch), judging which content belongs to the current agent, which home recordable content goes to | `jeffrey-agent-check-skill/references/content-boundaries.md` |
 | Project rules, AGENTS.md, agent-specific adapter files, the project rules directory. Projects keep neutral `AGENTS.md` + `.agents/`; agent-specific files only for content that agent alone needs (`§1.0`) | `references/project-rules.md` |
 | Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
 | Hand pure execution or a Stride task to a new chat (open it, watch it) | `references/delegate-new-chat.md` |
@@ -138,7 +144,7 @@ Routine UE C++ gameplay goes to `jeffrey-ue-dev-skill`, not here.
 
 `<agent>-spec.md` in this folder (lowercase agent app name), on the current agent's base branch of this repo. Read the one for the current agent app if it exists.
 
-**Judge content ownership automatically.** Whenever reading or applying project or skill content, classify each passage as shared, current-app, or another app's, and apply only the shared and current-app parts. Criteria and actions: `references/rule-vs-skill.md` § Judging agent-specific content.
+**Judge content ownership automatically.** Whenever reading or applying project or skill content, classify each passage as shared, current-app, or another app's, and apply only the shared and current-app parts. Criteria and actions: `jeffrey-agent-check-skill/references/content-boundaries.md` § Judging agent-specific content.
 
 ## Global commands
 
@@ -156,7 +162,7 @@ These are global commands, not part of any skill. Run them directly.
 | `README-EN.md` | English README; top link jumps to Chinese |
 | `DEVLOG.md` | 更新日志（全中文）：最新在前，每条 改了什么 / 为何 / 涉及 |
 | `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, pull requests, Rule vs Skill triage |
-| `references/` | `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`, `cross-reference.md` (关联记录) |
+| `references/` | `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`, `cross-reference.md` (关联记录) |
 | `examples/` | `agent-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
 | `kind.txt` | Rewrite policy: one line `演进` or `底本` |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
