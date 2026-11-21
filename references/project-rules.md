@@ -29,6 +29,8 @@ Under `.agents/`, only `.agents/skills/<name>/SKILL.md` is read across agents (c
 
 **Must not** put neutral content into an agent-specific directory. *(← Must: neutral content goes to `AGENTS.md` / `.agents`)*
 
+**Branch placement (Jeffrey 2026-11-21):** agent-specific directories and files are committed only on that agent's base branch `<agent>/main`, never on the trunk; the trunk stays neutral. Each agent's working checkout rests on its own base branch. Branch set, naming and propagation: `references/agent-branches.md`.
+
 ### 1.1 Instruction channels (`AGENTS.md` + `.agents/` + optional agent-specific adapters)
 
 **Default for new or migrating repos (cross-tool):** **Layout D** — **`AGENTS.md` canonical** + **plain `.md` satellites / `.agents/skills/`**; add a thin adapter file or agent-specific `.mdc` **only** per **§1.0**.
@@ -74,6 +76,8 @@ Treat each **single rule** (one concern) with this gate **before** creating a sa
 | **Not** scoped to only one specific directory / path tree | Rule applies **only** under a specific directory (e.g. `Plugins/<Plugin>/**`) |
 
 **Jump targets** — AGENTS only keeps a short pointer. **No prescribed folder layout** for satellites (not required under `docs/`, not required under the plugin, etc.) except when you intentionally create a agent-only **`.mdc`** (then use the project `.mdc` rules directory; see **§1.0**).
+
+**Skill-covered content is not restated** (Jeffrey 2026-11-21). `AGENTS.md` keeps only what is specific to this project or overrides a skill rule. Content a skill already states, with no project override, is removed from `AGENTS.md` and replaced by a short pointer to the skill and section. When it is unclear whether the project means to override the skill's wording, ask Jeffrey before keeping or removing the passage.
 
 Every AGENTS pointer **must** state **when** to open the target (trigger), not only the path:
 
@@ -125,7 +129,7 @@ When an agent **consumes** project or plugin rules (not when the product auto-in
 - Default-Read an entire multi-section rules file into context only when the whole file is required. *(prefer Must above)*
 - Author long plugin-specific norms in a dedicated file with sectioned 读法; keep root `AGENTS.md` as thin pointers + always-on bootstrap (see **§1.1.1**).
 
-Same rule as Skills: **only needed content enters prompt cache**—see **`jeffrey-skills-check-skill/references/skill-authoring.md`** § Partial read.
+Same rule as Skills: **only needed content enters prompt cache**—see **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Partial read.
 
 When the user has a **legacy monolithic adapter file**:
 
@@ -208,7 +212,7 @@ Body: concise, actionable bullets and short good/bad examples.
 - Body stay focused (soft cap **&lt; 50 lines** excluding frontmatter); prefer AGENTS §1.1.1 so most short rules never become `.mdc`.
 - **One concern per file**; split when growing.
 - **Actionable** imperatives: Must / Must not / When / Then.
-- **Positive / negative pairing (required):** prefer affirmative Must. Write a Must not / Do not / Never / 禁止 **only when** the positive's range is too broad and part of it must be excluded; a positive Must in the same rule (or clearly cited) must **contain or overlap** that prohibition. Orphan negatives → rewrite as Must only. Same rule for Skills: **`jeffrey-skills-check-skill/references/skill-authoring.md`** § Positive / negative norms.
+- **Positive / negative pairing (required):** prefer affirmative Must. Write a Must not / Do not / Never / 禁止 **only when** the positive's range is too broad and part of it must be excluded; a positive Must in the same rule (or clearly cited) must **contain or overlap** that prohibition. Orphan negatives → rewrite as Must only. Same rule for Skills: **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Positive / negative norms.
 - **Concrete** good/bad snippets where helpful; no vague aspirations.
 - **No narration** that restates what code already says.
 - **English or Chinese**: match the project's human docs unless the user requests otherwise; keep `description` discoverable.
@@ -417,7 +421,7 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 - [ ] No Skill body duplication; triggers point to `@skill-name` only.
 - [ ] **`AGENTS.md`** includes tier discipline.
 - [ ] User told: edit **`AGENTS.md`** for short repo-wide rules; satellites for long / path-scoped; **adapter file** for agent-only notes.
-- [ ] **Positive/negative pairing**: every Must not overlaps a Must — **§ Writing norms** / **`jeffrey-skills-check-skill/references/skill-authoring.md`**.
+- [ ] **Positive/negative pairing**: every Must not overlaps a Must — **§ Writing norms** / **`jeffrey-agent-check-skill/references/skill-authoring.md`**.
 
 | Topic | File |
 |-------|------|

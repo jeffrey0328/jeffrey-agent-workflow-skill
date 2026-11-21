@@ -10,13 +10,13 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
 | **Length** | Prefer &lt; 10 lines inline in `AGENTS.md`; longer → satellite `.md` | Up to ~500 lines `SKILL.md` + `references/` |
 | **Scope** | Repo-wide (AGENTS) or path-scoped (satellite / optional `.mdc`) | Personal the current agent app's default skills path or the project skills path |
 | **Trigger** | AGENTS pointer trigger, or project `globs` / `alwaysApply` on `.mdc` | Description match or explicit `@skill-name` |
-| **Structure** | `AGENTS.md` ± any `.md` satellite ± optional project `.mdc` rules | Directory with `SKILL.md` plus the required companion files; the companion list lives in `jeffrey-skills-check-skill/references/skill-authoring.md` § File roles |
+| **Structure** | `AGENTS.md` ± any `.md` satellite ± optional project `.mdc` rules | Directory with `SKILL.md` plus the required companion files; the companion list lives in `jeffrey-agent-check-skill/references/skill-authoring.md` § File roles |
 | **Examples** | Naming, error-handling, path-scoped plugin norms | PR workflow, migrations, domain codegen |
 | **Analogy** | Traffic rules | Driving tutorial |
 
 **Heuristic**: A **few bullets** (&lt; 10 lines) that apply repo-wide → **inline in `AGENTS.md`**. Same length but **one directory only**, or **≥ 10 lines** → satellite **`.md` anywhere** + AGENTS pointer with **trigger** — no fixed `docs/` layout; **`.mdc` only** for globs/alwaysApply. **Steps / deep workflow** → **Skill**. Details: **`project-rules.md`** §1.1.1.
 
-**Writing norms (Skills and Rules):** prefer affirmative Must; Must not only when it **contains/overlaps** a Must — **`jeffrey-skills-check-skill/references/skill-authoring.md`** § Positive / negative norms.
+**Writing norms (Skills and Rules):** prefer affirmative Must; Must not only when it **contains/overlaps** a Must — **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Positive / negative norms.
 
 ## Triage and confirmation workflow
 
@@ -25,20 +25,34 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
 3. **Wait for confirmation**—no files until confirmed.
 4. **Execute**:
    - **Rule** → Rule creation workflow below.
-   - **Skill** → **`jeffrey-skills-check-skill/references/skill-authoring.md`**.
+   - **Skill** → **`jeffrey-agent-check-skill/references/skill-authoring.md`**.
 
 ## Where agent-specific content lives
 
-Content that only one agent app understands never goes into the shared parts. Shared parts hold only what every agent app reads: skills, plugins, and `AGENTS.md`.
+Placement is owned by `jeffrey-agent-check-skill`: `references/rule-norms.md` § Which home (which repo / branch each kind of content sits in) and `references/skill-authoring.md` § Agent-specific spec file (how to write the per-agent spec). Content that only one agent app understands never goes into the shared parts; a shared skill mentions an agent-specific procedure only generically ("the current agent app's procedure") and points to where it lives.
 
-| Content | Home |
-| --- | --- |
-| Rule, script, command or hook for one agent app, outside any skill | That app's own config repo (one repo per agent app, no branches), in its global config directory, not in a project |
-| Agent-only part of a skill that several agent apps share | A per-agent branch `agent/<agent>` of that skill's own repo (not `<agent>` alone: a remote can already hold `<agent>/...` branches, and git cannot hold both), as one `<agent>-spec.md` in the skill folder (naming rule: `jeffrey-skills-check-skill` `skill-authoring.md` § Agent-specific spec file). `SKILL.md` indexes it by the naming rule only. The skill repo is referenced by several skills parent repos (one per agent app); each parent pins its own branch. Files and rules that belong to that part go on the same branch |
-| Skill for one agent app only | That app's skills parent repo |
-| What every agent app reads | The shared parts: skill on the default branch, plugin, `AGENTS.md` |
+## Judging agent-specific content
 
-A shared skill mentions an agent-specific procedure only generically ("the current agent app's procedure") and points to where it lives.
+Run this judgment **automatically**, without being asked, whenever reading or applying project content (`AGENTS.md`, satellites, adapter files, per-app config directories) or skill content (hub, references, specs, scripts) — and before writing new content, to pick its home. Classify each passage into one of three owners: **shared**, **current app**, **another app**.
+
+**Ownership tests** — a passage belongs to one app when any test names that app:
+
+1. **Named**: it names the app, its config directory (`.<agent>-customize/`), its spec file or branch (`<agent>-spec.md`, `agent/<agent>`), its tools or APIs, or its install paths.
+2. **Executable only there**: following it requires a capability only that app has (its session/chat tools, deeplink or watcher mechanism, transcript format, UI).
+3. **Homed**: it sits in that app's designated home per `jeffrey-agent-check-skill` `references/rule-norms.md` § Which home — the app's branch/spec, the app's config repo, or the project's thin adapter file for that app.
+4. **Values**: it carries identifiers only that app understands (its model keys or display names, its config keys).
+5. **Model-related**: anything that specifies a model — model names or keys, tier→model maps, model-selection rules, model config — belongs to the app whose models it names (Jeffrey 2026-11-21).
+
+A passage is **shared** when it is written app-agnostically ("the current agent app"), sits in a shared home (default branch, neutral `AGENTS.md`, plugin), and any app can follow it as-is. Project data such as `.stride/` is shared.
+
+**Litmus when unclear**: could another agent app follow this passage as-is, with nothing substituted? Yes → shared. Only the current app can → current app. Only another app can → another app's.
+
+**Act on the judgment**:
+
+- Apply only shared + current-app content; read the current app's spec when it exists (`SKILL.md` § Agent-specific spec index). Another app's rules are never applied to the current app, even when found inside a shared file.
+- Write new agent-specific content into that app's home; keep shared content app-agnostic.
+- On misplacement (one app's content sitting in a shared home), report both locations and move it per § Which home; when it is unclear whether the placement is wrong or intentional, ask Jeffrey.
+- When the classification itself is genuinely ambiguous, ask Jeffrey rather than guess.
 
 ## Rule creation workflow
 

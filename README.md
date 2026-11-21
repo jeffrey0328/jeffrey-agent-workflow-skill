@@ -1,50 +1,68 @@
-[English](README.md) · [中文](README.zh.md)
+# 工作流程 skill
 
-# jeffrey-agent-workflow-skill
+[English](README-EN.md)
 
-Jeffrey's shared agent operating-workflow skill. Holds the operating rules Jeffrey supplied, including the end-to-end workflow, start-of-conversation sync, pull requests, and Rule vs Skill triage with project rules and repo exploration; remaining body TBD.
+Jeffrey 的共用 Agent 工作流 skill：从对需求到合并 PR 的端到端工作流程，以及全局操作规则——对话开头同步、Git 与 PR 处理、提问卡片、对话语言、无关输入、调研只认一手证据、纯执行派新对话、Rule 与 Skill 先分类再创建。
 
-**Default required:** load on the first turn of every conversation; do not wait to be named.
+## 安装
 
-**Workflow** (global): align requirements with Jeffrey and settle every decision up front (he is asked the ones that are his, so execution makes no decisions) → split into as many small pure-execution tasks as possible and few advanced ones, each with a Handoff and script checks → do tasks one at a time → execute → check (scripts run by the pure-execution model; the advanced model judges only what no script covers) → submit for review → merge the PR once review passes; feedback in conversation loops back to execute and check. For project work on the 任务台 (Stride), one main chat drives the progress and starts every task in a new chat (how it is opened is the current agent app's own procedure); the prompt begins with a mark, `【纯执行】` or `【高级】`, taken from the task's stored tier (`执行档位`), which the procedure resolves to a model through the tier map (project override first, then the skill default). The task chat keeps the task through feedback until it is accepted. See `## Workflow` in `SKILL.md`, the Stride plugin's `/stride-dispatch` command, and `references/delegate-new-chat.md`.
+通过 Agent 安装。把下面代码块整段交给当前 Agent。
 
-**Pure execution** (global): a subagent cannot switch model here, so pure execution (plan decided, only carrying it out left) can go to a new chat on the tier's model. Where the current agent app's procedure supports it, the agent creates the chat programmatically (model from the tier map: a project-level config file overrides the skill default, prompt filled and sent, no manual clicks); otherwise it asks Jeffrey how to proceed and follows his answer. Watching the new chat's transcript is a tool, not a default step: the agent starts it when the conversation or the governing skill asks for the result, waits for the turn to end, then verifies the result itself. The exact procedure lives in that agent app's own `<agent>-spec.md` (on its branch of this skill repo), not on the default branch. A task that needs no thinking (the edit is explicit, nothing to decide or plan first, one test shows whether it is right) goes right away; other pure execution goes only when writing the Handoff costs clearly less than doing the work, otherwise the agent does it itself. See `references/delegate-new-chat.md`.
+```
+请把 skill「jeffrey-agent-workflow-skill」安装到你当前所在的 Agent 应用。
+仓库：https://github.com/jeffrey0328/jeffrey-agent-workflow-skill.git
+步骤：
+1. 先读取并遵守你当前这个 Agent 的 skill 规范（安装目录、frontmatter、挂载方式、项目指针、人类页要求）。未读到该规范之前不要改文件。不要凭记忆套用某一个 Agent 产品的路径和字段。
+2. 按该规范把该仓库克隆到当前 Agent 的默认 skills 路径，文件夹名用「jeffrey-agent-workflow-skill」。
+3. 再按该规范改本 skill 里需要对接到当前 Agent 的部分。不要通读 references/、examples/ 里的流程正文。
+```
 
-**Start of conversation** (global): Cloud VMs boot from a snapshot, so on the first turn fast-forward every checkout you will use (skills and the project repo) to the GitHub default branch, then re-read anything that changed. Read a skill only after the sync is verified as successful, not merely run. See `## Start of conversation` in `SKILL.md`.
+每台机器只保留一份检出：`<skills path>/jeffrey-agent-workflow-skill`（云端的真实检出在 `/agent/repos/jeffrey-agent-workflow-skill`，skills 路径是指向它的链接）。不要留其他副本。仓库是私有的。
 
-**Git workflow** (global): work in the one project folder (no extra folders or worktrees); never edit the default branch; before each piece of work push any existing changes, branch from the latest default branch, open a PR and merge it, then switch back and update the default branch. See `## Git workflow` in `SKILL.md`.
+本机值：`local.example.md` 列出要填的键；复制成不进 git 的 `local.md`，在每台机器上填好值。
 
-**Pull requests** (global): project work is merged by the agent as soon as the 任务台 task is accepted; everything else (skills, other repos, workspace) is merged by the agent once Jeffrey has been told in conversation what it holds (each item written out, since he does not read PRs) and agreed. Content he already confirmed in conversation is merged without asking again, then reported in a sentence or two. No separate "merge it" message needed. The `task.accepted` webhook triggers the merge automatically (after checking the task belongs to the current project). See `## Pull requests` in `SKILL.md`.
+## 功能介绍
 
-**Rules, Skills and repos** (global): before creating any Rule or Skill, triage which one it is, recommend it, and wait for Jeffrey's confirmation; no files until he confirms. Project rules (`AGENTS.md`, agent-specific adapter files, `.mdc`) and large-repo exploration are routed from `SKILL.md` to `references/project-rules.md` and `references/repo-exploration.md`, one reference per task. Agent-specific content stays out of the shared parts (skills, plugins, `AGENTS.md`): an agent app's own rules, scripts and commands go in its own config repo (one repo per agent app, no branches); the agent-only part of a skill shared by several agent apps goes on a per-agent branch of that skill's repo as one `<agent>-spec.md` in the skill folder (indexed from `SKILL.md` by the naming rule only; the rule lives in `jeffrey-skills-check-skill`), pinned by that app's skills parent repo (see `references/rule-vs-skill.md`). Skill shape and companion files belong to `jeffrey-skills-check-skill`, not here. Skills 总览 (`/skill-review`) and token usage (`/tokenreview`) are global commands, not part of this skill. See `## Rules, Skills and repos` and `## Global commands` in `SKILL.md`.
+- 项目工作端到端推进：先对需求并把决策全部前置定下来，拆成尽可能多的小纯执行任务和少量高级任务（每个带交接单和脚本检查），再一个一个执行 → 检查 → 审核 → 合并；反馈回到执行。
+- 每条对话开头先同步：把要用到的检出快进到 GitHub 默认分支，确认同步成功后才读 skill。
+- Git 工作有规矩：只在主目录工作，不另开工作树，不直接改默认分支；每件事单独开分支和 PR，合并后删掉用完的分支。
+- PR 不在 GitHub 上审：项目工作由任务台验收触发合并（含回调）；其他工作在对话里逐条告知内容、Jeffrey 同意后由 agent 合并。
+- 纯执行可以派给 Jeffrey 手选模型开的新对话：agent 写交接单、预填提示词，他确认后才交接和监测；不需要思考的任务直接派，其他只有写交接单明显更省事才派。
+- 任务派发的执行细节全部是应用专属内容：怎么开任务对话、档位标记、模型选择、监测与验证，连同派发时间窗和派发链，都写在本 skill 仓库对应应用分支的 spec 文件里；共用部分只留「一任务一对话、主对话管看板、任务对话管执行」的概念和指针。任务台的看板流程（领任务、回调、收尾）在 Stride 插件的 stride-workbench skill。
+- 创建 Rule 或 Skill 前先分类并等确认；项目规则和大仓库探索路由到专门参考文件；某个 Agent 独有的内容不进共用部分。读项目或 skill 内容时自动判断归属（共用／本应用／其他应用），只应用共用和本应用的部分，判断标准在 references/rule-vs-skill.md。
+- 对话有纪律：是／否问题用提问卡片；明显无关的新消息预填进新对话，不在本对话里做。
+- 对话一律用简体中文：给 Jeffrey 的每条回复正文零英文词，代码、命令、路径、标识符和网址保留原样；术语、菜单、档位都用中文说法（任务台、标准档、合并请求、电脑端）。
+- 调研和查证只认一手证据：无论视频、文档还是代码仓库，结论都来自 agent 亲自读过／看过的原文，并给出出处；第三方测评和转述只当找原文的线索。原文拿不到就明说，并把结论标注为未验证。
+- 更新 skill 有规矩：在唯一正式检出里改原文，推送前先问 Jeffrey；项目仓库保持中文 README.md（配英文 README-EN.md，双向跳转）和中文 DEVLOG。
+- 记忆更新必告知：每次新建、修改或删除记忆（用户级或项目级），都在对话里告诉 Jeffrey 改了哪条、现在写的是什么、为什么；一轮里多条合并成一份短清单，不静默写记忆。
 
-**Asking Jeffrey** (global): a question with a yes/no answer or a few likely answers goes on the question card with preset options; open-ended questions stay as plain conversation. See `## Asking Jeffrey` in `SKILL.md`.
+## 怎么用
 
-**Unrelated input** (global): one conversation does one thing, or a few related things. When a new message is clearly unrelated to what this conversation has done, the agent does not do it: it says why, asks on the card which model the new chat should use (a few options the agent judges fitting for the message, plus a type-your-own option), then opens the new chat on the chosen model with the current agent app's new-chat procedure and Jeffrey's message as the prompt. When unsure it asks on the card (new chat or continue here); when related it carries on. The first message of a conversation never counts as unrelated. See `## Unrelated input` in `SKILL.md`.
+**常驻（默认必载）**——每条对话第一轮自动加载，不需要 `@` 或关键词，之后整条对话持续生效。仍然可以说 `/jeffrey-agent-workflow-skill` 或 `@jeffrey-agent-workflow-skill`。
 
-**After every skill update, the agent asks Jeffrey** (as a card) whether to push; it commits and pushes to GitHub only after he agrees (creating a missing repo is asked first too). A push command he types himself (`/push-git`, `/cursor-config-push`) already counts as agreement. Read the current text first; if the topic exists, edit it in place (do not append).
+| 你说 | 会发生什么 |
+|------|------------|
+| （任何对话的第一条消息） | skill 自动加载，并先同步检出 |
+| 「这个项目从零开始做」 | 走七步工作流程：定决策 → 拆任务 → 执行 → 检查 → 审核 → 合并 |
+| 「建一个规则 / skill 做…」 | 先分类、给建议，等你确认后才建文件 |
+| 「这个派给新对话做」 | 判断纯执行、写交接单、预填提示词等你发送 |
+| 「帮我调研／查一下…」 | 亲自读原文（文档、代码、视频）后给结论并附出处；第三方测评只当线索 |
+| 「改一下这个 skill」 | 就地改原文，然后问你要不要推送 |
 
-**Skill shape, README and companion files, 叫法 and file language** are decided by `/jeffrey-skills-check-skill` (`skill-authoring.md`), not here.
+## 常见改动
 
-**Product / project repos** (not skills): Chinese `README.md` says what the project is for; Chinese `DEVLOG.md` (开发日志) records how far it has gotten; everything else is English. Check both on every update. Do not add an English README unless Jeffrey asks.
+下面这些话直接对 Agent 说，它自己去找并改对应文件。
 
-- Skill id / frontmatter `name`: `jeffrey-agent-workflow-skill`
-- Spoken names: see the YAML `description` in this repo's `SKILL.md`
-- Repo: https://github.com/jeffrey0328/jeffrey-agent-workflow-skill (private)
-
-## Install paths
-
-| Fleet | Path |
-| --- | --- |
-| Current agent app | `<skills path>/jeffrey-agent-workflow-skill` |
-
-One checkout per machine. On Jeffrey's machine it is that path (clone it there if missing). On Cloud the checkout is `/agent/repos/jeffrey-agent-workflow-skill` and that path is a link to it. Do not keep other copies (project hooks, other agent apps).
-
-## Layout
-
-- `README.md` — English (this file; GitHub default)
-- `README.zh.md` — 中文
-- `SKILL.md` — entry (operating rules, workflow, pull requests and Rule vs Skill triage in; rest TBD)
-- `references/` — `rule-vs-skill.md`, `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`
-- `examples/` — `agent-adapter.md`, `project-rule-bootstrap.mdc`
-- `local.example.md` → per-machine `local.md`
+| 想改什么 | 对 Agent 说 |
+|----------|-------------|
+| 工作流程的阶段或决策前置 | 「改一下工作流程：`<新规则>`」 |
+| 纯执行什么时候派新对话 | 「改一下派新对话的条件：`<规则>`」 |
+| 派发执行细节／时间窗（应用专属：开对话、档位标记、模型选择、监测、派发链） | 「改一下派发规则：`<规则>`」（改对应应用分支的 spec 文件） |
+| Git 工作方式或 PR 合并规矩 | 「改一下 git / PR 规矩：`<规则>`」 |
+| 对话开头同步 | 「改一下同步规则：`<规则>`」 |
+| 对话语言 | 「改一下对话语言规则：`<规则>`」 |
+| 调研证据标准 | 「改一下调研证据规则：`<规则>`」 |
+| Rule 与 Skill 的分类标准 | 「改一下分类标准：`<规则>`」 |
+| 内容归属的判断标准（共用／本应用／其他应用） | 「改一下归属判断标准：`<规则>`」 |
+| 项目 README / DEVLOG 规矩 | 「改一下项目文档规矩：`<规则>`」 |
+| skill 形态、配套文件、叫法、文件语言 | 这些归 `jeffrey-agent-check-skill` 管，对它说 |
