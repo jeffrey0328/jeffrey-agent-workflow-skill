@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-22 01:03 +08
+- 改了什么：跨 skill 复述清成指针。§ Rules, Skills and repos 分类段与 § Agent-specific spec index 归属段只留触发句＋指向边界文件；§ Git workflow 基分支条的存放句改指 check skill rule-norms § Which home；`references/project-rules.md` §1.0 分支存放段改双指针（归属家＋机制家）。
+- 为何：Jeffrey 2026-11-22：不同 skill 里不要有同样的内容和同类内容；复述非必要不要复述；涉及对应 skill 的内容对话里会挂上该 skill，复述大多数情况下毫无意义。
+- 涉及：`SKILL.md`、`references/project-rules.md`、`DEVLOG.md`；同步 main 与各代理基分支。check skill 侧同轮另记。
+
 ## 2026-11-22 00:44 +08
 - 改了什么：三处纠正。§ Pull requests 撤掉两句长期偏好复述（合并内容逐条讲、已确认不再问），改指偏好页与 § Asking Jeffrey，只留机制；表里项目任务的合并方向从「进 main」纠正为「先合当前代理基分支、主干再经 cherry-pick 收 squash」，与 § Git workflow 对齐。§ Unrelated input 改为：跟本对话没有联系的新消息直接弹卡问要不要重开对话、由 Jeffrey 选，选了才按当前代理开对话规程预填；有联系继续本对话，拿不准按没有联系弹卡。两份 README 对应功能条同步。
 - 为何：Jeffrey 2026-11-22：那两句更像记忆（偏好）不像 skill 机制；无关消息要的就是直接弹卡让用户选要不要重开；工作分支必须先合基分支再操作主干，主干上不应有任何专属文件。
