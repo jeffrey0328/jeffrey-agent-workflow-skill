@@ -138,7 +138,7 @@ Routine UE C++ gameplay goes to `jeffrey-ue-dev-skill`, not here.
 
 ## Agent-specific spec index
 
-`<agent>-spec.md` in this folder (lowercase agent app name), on the `agent/<agent>` branch of this repo. Read the one for the current agent app if it exists.
+`<agent>-spec.md` in this folder (lowercase agent app name), on the `<agent>/main` base branch of this repo. Read the one for the current agent app if it exists.
 
 **Judge content ownership automatically.** Whenever reading or applying project or skill content, classify each passage as shared, current-app, or another app's, and apply only the shared and current-app parts. Criteria and actions: `references/rule-vs-skill.md` § Judging agent-specific content.
 
