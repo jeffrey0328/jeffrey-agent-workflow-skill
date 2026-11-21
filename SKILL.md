@@ -97,8 +97,8 @@ Global rule (Jeffrey 2026-11-17, base branches 2026-11-21). Applies to every pro
 - Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats.
 - The checkout rests on the current agent's base branch `<agent>/main` (`qoder/main`, `cursor/main`, …), which carries that agent's specific files on top of the trunk; the trunk `main` stays agent-neutral. Agent-specific directories and files live only on their agent's base branch, never on the trunk (Jeffrey 2026-11-21).
 - Never edit the trunk (`main`) or a base branch directly.
-- Before any piece of work, push any existing uncommitted changes (on their own branch and PR). Then cut a work branch from the latest trunk so trunk PRs carry only that work's changes: task branches `<agent>/task-<task id>-<slug>-<base short hash>` (same shape as the existing `cursor/task-*` branches), other work `<agent>/<slug>-<base short hash>`. Do the work there, open a PR into the trunk, and merge it (see **Pull requests**).
-- After the PR is merged, switch back to the agent base branch, update it (`git pull --ff-only`), then merge the trunk into it so it carries the accepted work. Delete the merged work branch.
+- Before any piece of work, push any existing uncommitted changes (on their own branch and PR). Task work branches `<agent>/task-<task id>-<slug>-<hash4>` cut from the agent base branch, merge request into the base branch; the trunk receives the task's squash commit by cherry-pick onto a trunk-cut branch, so agent-specific files never reach the trunk. Non-task trunk-bound work cuts `<agent>/<slug>-<hash4>` from the trunk and PRs into the trunk. Naming shape and full propagation: `references/agent-branches.md`.
+- After the merge, switch back to the agent base branch, update it (`git pull --ff-only`), then merge the trunk into it so it carries the accepted work. Delete the merged work branches.
 - Do not sweep unrelated changes into a commit: stage only the files that belong to this piece of work.
 - Branch set, naming shape and propagation detail: `references/agent-branches.md`.
 
