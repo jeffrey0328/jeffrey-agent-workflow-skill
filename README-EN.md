@@ -28,7 +28,7 @@ Per-machine values: `local.example.md` lists the keys; copy it to a git-ignored 
 - Keeps Git work tidy: one project folder, no extra worktrees, never edit the default branch; each piece of work gets its own branch and PR, and merged branches are deleted.
 - Merges PRs without GitHub review: project work merges when the 任务台 task is accepted (webhook included); everything else merges after Jeffrey agrees in conversation to an item-by-item report.
 - Hands pure execution to a new chat Jeffrey starts on his chosen model: the agent writes a Handoff, pre-fills the prompt, and watches only after he confirms; tasks that need no thinking go right away, others only when the Handoff is clearly cheaper.
-- Dispatches tasks on a time window: tasks the agent can finish and pass alone go out only between 22:00 and 08:00 the next morning; daytime dispatch defaults to tasks the agent cannot finish alone (needing Jeffrey to complete, assist, or review); when a task needs a login or authorization, Jeffrey is asked to do only that step and the agent does the rest; in-flight tasks finish normally, and creating tasks or recording decisions is allowed any time.
+- Dispatch time window, the dispatch chain, and tier model selection are agent-specific: they live in the spec file on that agent app's branch of this skill repo, while the shared parts keep only a generic pointer; the shared dispatch flow is in the Stride plugin's stride-workbench skill.
 - Triages Rule vs Skill before creating either, and routes project rules and large-repo exploration to dedicated references; agent-only content stays out of the shared parts.
 - Keeps conversation discipline: yes/no questions go on question cards; clearly unrelated messages are pre-filled into a new chat instead of being done here.
 - Speaks Simplified Chinese to Jeffrey: every reply's prose carries zero English words; code, commands, paths, identifiers and link URLs keep their original form, while terms, menus and tiers use Chinese wording (任务台, 标准档, 合并请求, 电脑端).
@@ -57,7 +57,7 @@ Say one of these to the agent; it finds and edits the right file itself.
 |----------------|------------------|
 | The workflow stages or the decision sweep | “Change the workflow: `<new rule>`” |
 | When pure execution goes to a new chat | “Change the delegation rule: `<rule>`” |
-| The task dispatch time window | “Change the dispatch-window rule: `<rule>`” |
+| Dispatch time window / tier models (agent-specific) | “Change the dispatch-window / tier-model rule: `<rule>`” (edits the spec file on that app's branch) |
 | Git workflow or PR merge rules | “Change the git / PR rule: `<rule>`” |
 | Start-of-conversation sync | “Change the sync rule: `<rule>`” |
 | Conversation language | “Change the conversation-language rule: `<rule>`” |

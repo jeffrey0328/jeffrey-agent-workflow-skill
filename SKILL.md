@@ -22,23 +22,13 @@ How a project runs from zero to merged. Follow these stages in order.
 
 1. **Align requirements, then settle the decisions.** Starting from nothing, the agent works through the requirements with Jeffrey in conversation until they are agreed. Before splitting, it lists every decision that execution would otherwise have to make (scope, architecture route, interface, library or tool choice, edge-case behavior, anything that needs his environment) and asks Jeffrey the ones that are his, on the question card or numbered in conversation, until none blocks the split. Technical details the agent settles itself and records. The goal: execution makes no decisions.
 2. **Split into tasks.** Once the decisions are settled, the agent splits the work into as many small pure-execution tasks as possible and few advanced ones, from the requirements plus this skill and `stride-workbench` (§ Split into tasks, § Handoff and checks). For project work the tasks live on the 任务台. Each task carries its tier (`执行档位：纯执行` or `执行档位：高级`); each pure-execution task gets a Handoff plan and script checks written by the advanced model, and project-only check scripts are decided right after the split. No confirmation from Jeffrey is needed after the split: agreeing the big direction and answering the decision questions in step 1 is enough. If a split turns out wrong, iterate; the aim is to keep improving this skill and `stride-workbench` so splitting gets more automatic.
-3. **Do the tasks one at a time.** Take a task, finish it through the stages below, then take the next. For project work tracked on the 任务台 (Stride), one main chat drives the progress and starts every task in a new chat of its own, with a marked prompt: `references/delegate-new-chat.md` § Stride tasks. When a task may be claimed and dispatched follows **Dispatch window**.
+3. **Do the tasks one at a time.** Take a task, finish it through the stages below, then take the next. For project work tracked on the 任务台 (Stride), one main chat drives the progress and starts every task in a new chat of its own, with a marked prompt. The dispatch chain, claim timing, and tier model selection are agent-specific: read the current agent app's spec (**Agent-specific spec index**); the shared dispatch flow is `stride-workbench` `references/dispatch.md`.
 4. **Execute.** Do the task. Pure execution can go to a new chat that Jeffrey starts on the model he picks: a task that needs no thinking (explicit edit, nothing to decide or plan first, one test shows right or wrong) goes right away; other pure execution (plan decided, only carrying it out is left) goes only when writing the Handoff costs clearly less than doing it yourself; a 任务台 task tagged 纯执行 always goes, because its Handoff was written at split time: `references/delegate-new-chat.md`. An executor that meets a decision the Handoff does not settle stops and reports.
 5. **Check.** When execution is done, run a check pass on the result. Checks a script can settle are run by the pure-execution model with the prepared script (`stride-toolbox` `run_checks.py`); the advanced model judges only what no script covers.
 6. **Submit for review.** Only a task whose check passes goes to review. For project work, review is acceptance on the 任务台. For anything else, review is Jeffrey agreeing in conversation.
 7. **Merge.** Once review passes, the agent merges the PR (see **Pull requests**).
 
 If Jeffrey raises a problem in conversation, that is feedback: record it, execute against it, run the check again, then submit again. For project work, recording feedback on the 任务台 is `stride-workbench` § Feedback, not repeated here.
-
-## Dispatch window
-
-Global rule (Jeffrey 2026-11-20, extended 2026-11-21). Governs when 任务台 tasks may be claimed and dispatched (Workflow step 3; `references/delegate-new-chat.md` § Stride tasks). Check the local clock (Asia/Shanghai) before every claim.
-
-- **Agent-only tasks dispatch overnight.** A task the agent can execute and pass without Jeffrey (`agent_auto`, no human step) is claimed and dispatched only between **22:00 and 08:00 the next morning**.
-- **Daytime dispatch defaults to tasks the agent cannot finish alone.** During the day, claim and dispatch only tasks that need Jeffrey to complete or assist (`human_agent`, or a step only he can do), or that need his review (`agent_human`, subjective visual/UX criteria) — he is available to act on them.
-- **Human steps stay minimal.** When a task needs Jeffrey to log in to an account or grant an authorization, ask him to do only that login/authorization step; the agent executes the rest of the task itself, before and after that step. Do not hand the whole post-login/post-authorization remainder of the task to him.
-- A task already in flight when the overnight window closes may be finished (verify, commit, merge, submit). Callbacks arriving outside the window only do the merge or review the event needs, then stop.
-- Creating tasks and recording decisions is allowed at any time.
 
 ## Asking Jeffrey
 
@@ -145,7 +135,7 @@ Routine UE C++ gameplay goes to `jeffrey-ue-dev-skill`, not here.
 
 ## Agent-specific spec index
 
-`<agent>-spec.md` in this folder (lowercase agent app name). Read the one for the current agent app if it exists.
+`<agent>-spec.md` in this folder (lowercase agent app name), on the `agent/<agent>` branch of this repo. Read the one for the current agent app if it exists.
 
 ## Global commands
 

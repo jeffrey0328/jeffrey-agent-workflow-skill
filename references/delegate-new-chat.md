@@ -1,6 +1,6 @@
 # Hand pure execution or a Stride task to a new chat
 
-Use this for **pure execution**: the plan is decided and what is left is carrying it out (copy, move, edit, run, report). A subagent cannot switch model here, so the executor is a new chat that Jeffrey starts on the model he picks, on the desktop agent app. The same procedure also starts every Stride task in its own chat: see **Stride tasks**. How a new chat is opened and watched is specific to each agent app: see **Agent-specific procedure**.
+Use this for **pure execution**: the plan is decided and what is left is carrying it out (copy, move, edit, run, report). A subagent cannot switch model here, so the executor is a new chat that Jeffrey starts on the model he picks, on the desktop agent app. Stride task dispatch (one chat per task, claim timing, tier marks and model selection) is agent-specific: read the current agent app's spec (`SKILL.md` § Agent-specific spec index); the shared flow is `stride-workbench` `references/dispatch.md`. How a new chat is opened and watched is specific to each agent app: see **Agent-specific procedure**.
 
 ## When to delegate
 
@@ -45,12 +45,7 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 
 ## Stride tasks: one chat per task
 
-For project work on the 任务台, every task runs in a new chat of its own. One **main chat** drives the progress and is the only chat that starts task chats; it does not do a task itself.
-
-1. **Pick the next task** (its dependencies are met; the claim time follows `SKILL.md` § Dispatch window) and read the mark from the task: the first description line `执行档位：纯执行` gives `【纯执行】`, `执行档位：高级` gives `【高级】`. Do not re-decide it at dispatch; to change a tier, edit that line and tell Jeffrey why. Jeffrey reads the mark to choose the model: a pure-execution model for `【纯执行】`, an advanced model for `【高级】`. A `【纯执行】` task needs its `plan.md` and `checks.json` first (**When to delegate** case 3).
-2. **Open the task chat** with the current agent app's new-chat procedure, once. The prompt starts with the mark, then the task: `【纯执行】Stride 任务 <task_id>（项目 <project_id>）：用 show_task 读任务，按 jeffrey-agent-workflow-skill 的 Workflow 第 4 到 6 步做完并提交验收。` Tell Jeffrey to create the chat, pick the model the mark names, and send; watch only after he confirms (Steps 3 and 4 above).
-3. **The task chat owns the task** from execute through check and submit, and takes feedback on the same task in that same chat until the task is accepted. A new message on the same task is never a reason for another chat. A `【纯执行】` chat follows the executor protocol in `stride-workbench` § Handoff and checks: it follows the Handoff, runs the checks, ticks only what the script reports as passed, and submits only when every check passed and no criterion is left uncovered. When it meets an open decision, a failing check after two rounds, or an uncovered criterion, it stops and reports; the main chat (advanced) takes the task over from there.
-4. **The main chat waits** for the `task.accepted` webhook. Merging the PR and moving on follow **Pull requests** in `SKILL.md`. Only after that, repeat from step 1 for the next task.
+Every 任务台 task runs in a new chat of its own. One **main chat** drives the progress: it claims tasks, opens the task chats, and does the 任务台 ticking and submission; it does not execute tasks itself. The dispatch chain, claim timing (dispatch window), tier marks and model selection are agent-specific and live in the current agent app's spec (`SKILL.md` § Agent-specific spec index). The shared flow — pick, mark, open, watch, merge on acceptance — is `stride-workbench` `references/dispatch.md`.
 
 ## Agent-specific procedure
 
