@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-21 22:05 +08
+- 改了什么：`cursor-spec.md` 新增 § Stride tasks: one chat per task（五步链条：读描述最后一行档位并打标、交接单前置、标记提示词经 -PromptFile 一次发出并按 -Tier 选模型、监测到 TURN_ENDED 再亲自验证、任务对话归属与执行者协议、看板写入归主对话、验收后合并再领下一条）；开头过时的 `/stride-dispatch` 命令指针改为指向看板流程（stride-workbench `references/dispatch.md`）与本 spec。
+- 为何：Jeffrey 2026-11-21：派发执行细节全部是当前 agent 专属内容，从 stride-workbench dispatch.md 移入各应用分支的 spec；Cursor 侧补齐任务链条。
+- 涉及：`cursor-spec.md`、`DEVLOG.md`；本分支旧布局无 cross-reference.md，本次不补建；main 分支与 stride-workbench 另行提交。
+
 ## 2026-11-18
 
 - Fixed >60s new-chat creation timeout, multi-window misrouting, and watcher wake-up on `agent/cursor` (paired with `cursor-customize` v0.2.0): `scripts/open-new-chat.ps1` now resolves the bridge matching `-ProjectRoot` from `%USERPROFILE%\.cursor-customize\windows\bridge-*.json` (failing explicitly instead of silently dispatching into another project's window), writes `$env:TEMP\cursor-new-chat-launch.json` (`composerId`, `port`, `projectRoot`), and recovers an already-created chat via `GET /chat/list` if an un-reloaded v0.1.0 window times out; `scripts/watch-new-chat.ps1` fixes the missing-folder `ItemNotFoundException` before first transcript flush, ignores `subagents\*.jsonl`, and cross-checks live `GET /chat/status` (with `/chat/list` fallback) so settled turns always emit `TURN_ENDED`; `cursor-spec.md` documents passing `-ChatId <composerId>` with background `Shell` (`notify_on_output` on `^TURN_ENDED `) and ending the turn so the parent conversation wakes automatically on completion.

@@ -1,6 +1,6 @@
 # Cursor spec: opening a new chat
 
-Read this only when the current agent app is Cursor. It is the Cursor part of `references/delegate-new-chat.md` (when to hand work to a new chat, Handoff; Stride task dispatch rules live in the Stride plugin's `/stride-dispatch` command). It lives on the `agent/cursor` branch of this skill repo, with its scripts.
+Read this only when the current agent app is Cursor. It is the Cursor part of `references/delegate-new-chat.md` (when to hand work to a new chat, Handoff) and the Cursor home of the Stride task-dispatch execution details; the board flow (claim, callbacks, wrap-up) is the Stride plugin's `stride-workbench` `references/dispatch.md`. It lives on the `agent/cursor` branch of this skill repo, with its scripts.
 
 Windows only as written. The scripts are in this skill folder: `<skill dir>/scripts/`.
 
@@ -27,6 +27,16 @@ Pass the tier as `-Tier pure|advanced`; the script merges the two files and prin
 4. Watching is opt-in (Jeffrey 2026-11-18): start `scripts/watch-new-chat.ps1` only when the conversation or the governing skill asks for it (e.g. the parent must verify the result before continuing). When started: pass `-TranscriptsDir <project agent-transcripts dir> -ChatId <composerId> -ProjectRoot <project root> -SelfId <this chat id>` via the `Shell` tool in the background (`block_until_ms: 3000` so initial `WATCHING` output is confirmed before Cursor backgrounds the job, with `notify_on_output: { pattern: "^TURN_ENDED ", reason: "child chat finished", debounce_ms: 5000 }`), then **end the current turn** without polling `AwaitShell` and without leaving an open `AskQuestion` card. When the child chat finishes, `watch-new-chat.ps1` prints `TURN_ENDED <status> <id>` and exits `0`; Cursor delivers the notification and automatically wakes this parent chat on a new turn. A quiet transcript while running is normal (batched writes, approval waits). Once woken on `TURN_ENDED`, verify the result yourself.
 
 Watcher events: `WATCHING`, `NEW_CHAT <id>`, `ACTIVE lines=<n> size=<bytes>`, `TURN_ENDED <status> <id>`. `TURN_ENDED` says the chat stopped, not that the task worked; verify the result.
+
+## Stride tasks: one chat per task
+
+One **main chat** drives the progress and is the only chat that starts task chats; it does not do a task itself. The board flow — pick a ready task, claim, callbacks, wrap-up — is `stride-workbench` `references/dispatch.md`.
+
+1. **Read the tier and mark.** The description's last line `执行档位：纯执行` gives `【纯执行】`, `执行档位：高级` gives `【高级】` (written below the plain-language job; task-shape rules in `stride-workbench` § Handoff and checks). Do not re-decide it at dispatch; to change a tier, edit that line and tell Jeffrey why. A `【纯执行】` task needs its `.stride/<task id>/plan.md` and `checks.json` first; if missing, the main chat writes them before dispatching.
+2. **Open the task chat once** through the autochat API (**Steps** above): write the prompt to a file — it starts with the mark, then the task: `【纯执行】Stride 任务 <task_id>（项目 <project_id>）：用 show_task 读任务，按 jeffrey-agent-workflow-skill 的 Workflow 第 4 到 6 步做完并提交验收。` — then `open-new-chat.ps1 -PromptFile <file> -Tier <pure|advanced> -ProjectRoot <project root>`. The model comes from **Model selection** above. Tell Jeffrey in one sentence what was dispatched (task, model, composerId).
+3. **Watch to the turn end and verify.** Stride dispatch asks for the watcher (**Steps** step 4): start `watch-new-chat.ps1`, and on `TURN_ENDED` verify the result yourself before wrapping up; a stopped chat is not a passed task.
+4. **The task chat owns the task** from execute through check and submit, and takes feedback on the same task in that same chat until the task is accepted. A new message on the same task is never a reason for another chat. A `【纯执行】` chat follows the executor protocol in `stride-workbench` § Handoff and checks: follow the Handoff, run the checks, tick only what the script reports as passed, submit only when every check passed and no criterion is left uncovered; on an open decision, a failing check after two rounds, or an uncovered criterion, stop and report — the main chat (advanced) takes over. Board ticking, outputs and conclusions stay with the main chat; the task chat may submit itself when every check passed and no criterion needs judgment.
+5. **Merge, then next.** After acceptance, merging the PR and moving on follow **Pull requests** in `SKILL.md`; only then pick the next ready task.
 
 ## Rules
 
