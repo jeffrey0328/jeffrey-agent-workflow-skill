@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-22 14:04 +08
+- 改了什么：新增全局规则 § Design work：任务涉及页面／网站／界面的视觉设计（新建、重设计、换风格、观感评审）时，动手设计前先弹提问卡片问 Jeffrey 按哪个设计 skill 的原则执行——`frontend-design`（从题材长出独特身份，判断力主导）或 `taste-skill`（design-taste-frontend 流水线：发牌定令牌、一套系统、浏览器检查收尾）；项目 AGENTS.md 已写明用哪个、他在需求里点名或本对话已选过即为准，不再问；整个任务只按选中的一套原则，不混用。两份 README 的简介、功能条、怎么用表、常见改动表同步。
+- 为何：Jeffrey 2026-11-22 对比 frontend-design 与 taste-skill 原文后指示：安装 taste-skill，并在工作流程 skill 里加上做设计时询问按哪个 skill 的原则执行；随后补充：项目 AGENTS.md 已写明用哪个就不用问。两套原则在动效与版式自由度上直接冲突，必须先选边再动手。
+- 涉及：`SKILL.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；无 references／scripts／examples 文件或标题增删，cross-reference 不变；kind.txt 不变。
+
 ## 2026-11-22 01:03 +08
 - 改了什么：跨 skill 复述清成指针。§ Rules, Skills and repos 分类段与 § Agent-specific spec index 归属段只留触发句＋指向边界文件；§ Git workflow 基分支条的存放句改指 check skill rule-norms § Which home；`references/project-rules.md` §1.0 分支存放段改双指针（归属家＋机制家）。
 - 为何：Jeffrey 2026-11-22：不同 skill 里不要有同样的内容和同类内容；复述非必要不要复述；涉及对应 skill 的内容对话里会挂上该 skill，复述大多数情况下毫无意义。
