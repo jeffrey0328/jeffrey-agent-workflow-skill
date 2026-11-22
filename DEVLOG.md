@@ -1,5 +1,11 @@
 # DEVLOG
 
+## 2026-11-22 23:35 +08
+- 改了什么：`qoder-spec.md` 新增 § External CLI dispatch (Cursor and Claude Code)：固化两条触发语——「使用 cursor 跑 <模型> 执行 <任务>」走 Cursor CLI（`%LOCALAPPDATA%\cursor-agent\agent.cmd -p --trust … --model <key>`，cwd 设到目标项目；模型键先 `agent models` 查不许猜；未登录跑 `agent login` 只请 Jeffrey 点浏览器授权），「用 claude」走 Claude Code CLI（`claude -p`，npm 全局）。附 Cursor Premium 费用纪律：周池只烧 Grok/Composer 且每周清零、$12 第三方信用只用于定向硬会话不跑量。两条流程当日在本机实测通过（Cursor 已登录、composer-2.5 一次性执行 OK；claude 2.1.330 端到端 OK）。
+- 为何：Jeffrey 2026-11-22 指示：能固定的流程固定进工作流程，此内容属当前 agent 专属；他说触发语时代理直接执行，他本人从不手敲命令。
+- 涉及：`qoder-spec.md`、`DEVLOG.md`。README 为人用页面、skill 职责未变不同步；无 references／scripts／examples 增删，cross-reference 不变；kind.txt 不变。
+
+
 ## 2026-11-22 14:57 +08
 - 改了什么：新增全局规则 § Installing external skills and plugins：安装任何外部 skill 或插件时，首次安装先查当前 Agent 怎么适配（读本应用规范、验证安装真的可用），把验证过的适配与安装流程写进记忆（一项一条）；之后安装同一项直接按记忆里的流程，不再重查，除非 Jeffrey 反馈有问题；反馈有问题就重新查适配，新流程安装成功后才更新对应记忆条目。两份 README 的简介、功能条、怎么用表、常见改动表同步。
 - 为何：Jeffrey 2026-11-22 指示：所有外部 skill／插件安装时都要查一遍当前 agent 怎么适配并写进记忆，后续按记忆流程安装，反馈有问题再查、新流程安装成功后更新记忆。规则本体是持久行为指令，按记录边界规则进本 skill；记忆里存的是每个外部项的具体安装流程，安装时逐条写入。

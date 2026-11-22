@@ -41,3 +41,23 @@ Qoder opens task chats programmatically with the built-in session tools; the dee
 - Follow-ups on the same task go to the same session with `send_message_to_chat_session`; never open a second chat for one task. **Re-arm `callbackMode: "supervise"` on every follow-up send** — the parameter defaults to `none` and the create-time setting does not carry over, so omitting it silently drops that turn's completion callback (validated 2026-11-19; repeated 2026-11-21).
 
 The contract in `references/delegate-new-chat.md` § Agent-specific procedure still applies: open once per chat, a quiet transcript while running is normal, and the watcher finds the chat by its opening time.
+
+## External CLI dispatch (Cursor and Claude Code)
+
+Jeffrey 2026-11-22. Trigger phrases: **「使用 cursor 跑 <模型> 执行 <任务>」** dispatches through the Cursor CLI; **「用 claude」/「使用 claude 执行 <任务>」** through the Claude Code CLI. Jeffrey never types CLI commands himself — the agent runs them. Files and images are forwarded as absolute paths inside the prompt. Both flows verified end-to-end on 2026-11-22.
+
+**Cursor CLI**
+
+- Launcher: `%LOCALAPPDATA%\cursor-agent\agent.cmd`. In Git Bash call the full path — bare `agent` does not resolve (the folder is not on the session PATH).
+- One-shot run: `"$LOCALAPPDATA/cursor-agent/agent.cmd" -p --trust "<task>" --model <key>`, executed with cwd set to the target project. `--trust` is required in print mode; without it the workspace-trust prompt blocks silently forever.
+- Model keys come from `agent models` — check it before first use and pass the exact key; never guess. Pool keys: `composer-2.5`, `grok-4.7-*`, `cursor-grok-4.5-high`. Third-party keys look like `claude-opus-5-thinking-high`, `gpt-5.6-sol-high`.
+- Auth: `agent status` first; when not logged in run `agent login` and ask Jeffrey to approve only the browser page (minimal human step), then continue.
+
+**Claude Code CLI**
+
+- One-shot run: `claude -p "<task>"` (npm global, on PATH; verified v2.1.330).
+
+**Cost policy (Cursor Premium, Jeffrey 2026-11-22)**
+
+- The weekly pool covers Grok/Composer keys — burn it every week; it resets weekly and does not carry.
+- Third-party keys (Claude/GPT/Gemini) bill from the one-time $12 prepaid credit, which dies at cancellation (~Dec 2026): spend credit only on targeted hard third-party sessions, never on volume.
