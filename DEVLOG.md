@@ -1,14 +1,14 @@
 # DEVLOG
 
+## 2026-11-22 14:04 +08
+- 改了什么：新增全局规则 § Design work：任务涉及页面／网站／界面的视觉设计（新建、重设计、换风格、观感评审）时，动手设计前先弹提问卡片问 Jeffrey 按哪个设计 skill 的原则执行——`frontend-design`（从题材长出独特身份，判断力主导）或 `taste-skill`（design-taste-frontend 流水线：发牌定令牌、一套系统、浏览器检查收尾）；项目 AGENTS.md 已写明用哪个、他在需求里点名或本对话已选过即为准，不再问；整个任务只按选中的一套原则，不混用。两份 README 的简介、功能条、怎么用表、常见改动表同步。
+- 为何：Jeffrey 2026-11-22 对比 frontend-design 与 taste-skill 原文后指示：安装 taste-skill，并在工作流程 skill 里加上做设计时询问按哪个 skill 的原则执行；随后补充：项目 AGENTS.md 已写明用哪个就不用问。两套原则在动效与版式自由度上直接冲突，必须先选边再动手。
+- 涉及：`SKILL.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；无 references／scripts／examples 文件或标题增删，cross-reference 不变；kind.txt 不变。
+
 ## 2026-11-22 01:03 +08
 - 改了什么：跨 skill 复述清成指针。§ Rules, Skills and repos 分类段与 § Agent-specific spec index 归属段只留触发句＋指向边界文件；§ Git workflow 基分支条的存放句改指 check skill rule-norms § Which home；`references/project-rules.md` §1.0 分支存放段改双指针（归属家＋机制家）。
 - 为何：Jeffrey 2026-11-22：不同 skill 里不要有同样的内容和同类内容；复述非必要不要复述；涉及对应 skill 的内容对话里会挂上该 skill，复述大多数情况下毫无意义。
 - 涉及：`SKILL.md`、`references/project-rules.md`、`DEVLOG.md`；同步 main 与各代理基分支。check skill 侧同轮另记。
-
-## 2026-11-22 00:44 +08
-- 改了什么：三处纠正。§ Pull requests 撤掉两句长期偏好复述（合并内容逐条讲、已确认不再问），改指偏好页与 § Asking Jeffrey，只留机制；表里项目任务的合并方向从「进 main」纠正为「先合当前代理基分支、主干再经 cherry-pick 收 squash」，与 § Git workflow 对齐。§ Unrelated input 改为：跟本对话没有联系的新消息直接弹卡问要不要重开对话、由 Jeffrey 选，选了才按当前代理开对话规程预填；有联系继续本对话，拿不准按没有联系弹卡。两份 README 对应功能条同步。
-- 为何：Jeffrey 2026-11-22：那两句更像记忆（偏好）不像 skill 机制；无关消息要的就是直接弹卡让用户选要不要重开；工作分支必须先合基分支再操作主干，主干上不应有任何专属文件。
-- 涉及：`SKILL.md`、两份 README、`DEVLOG.md`；同步 main 与各代理基分支。另一会话的未提交改动原样保留、未随本次提交。
 
 ## 2026-11-22 01:10 +08
 - 改了什么：`references/rule-vs-skill.md` 整文件并入检查技能 `references/content-boundaries.md`（决策标准表、启发式、两条核心判断、分类确认流程、规则创建流程 A–F、应用专属内容存放指针、归属判断五条测试＋试金石＋行动），本仓删除该文件。指针全部改指边界文件对应节：`SKILL.md` § Rules, Skills and repos 正文与路由行、§ Agent-specific spec index 归属判断指针、§ Layout 参考清单；`references/project-rules.md` 四处（分类前置门、多步工作流行、创建步骤第 1 步、模板表）；`references/delegate-new-chat.md` § Agent-specific procedure 存放规则指针；两份 README 功能条；`references/cross-reference.md` 删原文件组、project-rules 与 delegate-new-chat 组的被引/引用行改指边界文件。
@@ -19,6 +19,11 @@
 - 改了什么：`references/rule-vs-skill.md` § Decision criteria 就地补「技能还是规则模糊时的核心判断」两条（Jeffrey 2026-11-22）：一看归属积累——该主题是否已有技能且里面已有很多条，有则就地迭代该技能，不另立平行规则；二看可步骤化——内容能否写成一步一步的执行步骤，能则技能（流程），不能、只是声明式约束则规则。
 - 为何：Jeffrey 审定记录边界草案时给出这两条核心判据。正典落在本文件（Rule vs Skill 决策标准的法定归属），检查技能 content-boundaries.md 只留指针。
 - 涉及：`references/rule-vs-skill.md`、`DEVLOG.md`；无文件/标题增删，cross-reference 不变；README 只述「先分类再创建」不列判据明细，无需改。注意：本会话改动暂存在 cursor/main 检出的工作树（并行会话切换了分支），推送时按应用归属落到 qoder/main。
+
+## 2026-11-22 00:44 +08
+- 改了什么：三处纠正。§ Pull requests 撤掉两句长期偏好复述（合并内容逐条讲、已确认不再问），改指偏好页与 § Asking Jeffrey，只留机制；表里项目任务的合并方向从「进 main」纠正为「先合当前代理基分支、主干再经 cherry-pick 收 squash」，与 § Git workflow 对齐。§ Unrelated input 改为：跟本对话没有联系的新消息直接弹卡问要不要重开对话、由 Jeffrey 选，选了才按当前代理开对话规程预填；有联系继续本对话，拿不准按没有联系弹卡。两份 README 对应功能条同步。
+- 为何：Jeffrey 2026-11-22：那两句更像记忆（偏好）不像 skill 机制；无关消息要的就是直接弹卡让用户选要不要重开；工作分支必须先合基分支再操作主干，主干上不应有任何专属文件。
+- 涉及：`SKILL.md`、两份 README、`DEVLOG.md`；同步 main 与各代理基分支。另一会话的未提交改动原样保留、未随本次提交。
 
 ## 2026-11-22 00:22 +08
 - 改了什么：删 qoder-spec 派发链第 5 步「Base branch」（Git 管理机制共用工作流已写清楚，各代理仅命名不同，spec 不再带名复述）；该步承载的「首回合同步快进基分支」细节通用化移入 `SKILL.md` § Start of conversation：同步按检出所停分支快进（主干或当前代理基分支，后者是项目／skill 仓的正常状态）、不在未提交改动或任务工作分支上快进、HEAD 校验改比对 origin／所停分支。
@@ -35,20 +40,21 @@
 - 为何：Jeffrey 2026-11-22 纠正：Git 机制不用写进 agent 特定内容，可以不带 agent 名写清楚规则；存放规范同理。上一轮把机制整体推去特定内容属过度收敛。
 - 涉及：`SKILL.md`、`references/project-rules.md`、`references/rule-vs-skill.md`、`DEVLOG.md`、`qoder-spec.md`（qoder/main）。同一纠正同步 main 与各代理基分支。另一会话的未提交改动原样保留、未随本次提交。
 
-## 2026-11-21 23:43 +08
-- 改了什么：收敛代理基分支机制的越权写入。删除 `references/agent-branches.md`（分支表、工作分支命名、cherry-pick 传播、一致性条款，含具体应用名）；`SKILL.md` § Git workflow 恢复基分支机制引入前的原条目，只在引言加一句「存在 agent 特定内容」的标明（指向 `references/project-rules.md` §1.0 与 § Agent-specific spec index）；删 agent-branches 路由行与 Layout 行；spec 索引行改「当前代理基分支」无名字表述。`references/project-rules.md` §1.0 分支存放段去掉 `<agent>/main` 字面与 agent-branches 指针，改为「分支机制属 agent 特定内容，由当前代理的规格与项目自身规则承载」；`references/rule-vs-skill.md` 归属测试第 1 条去掉 `/main` 字面；`references/cross-reference.md` 旧分支名 `agent/<agent>`、`agent/qoder` 改通用表述。两份代理专属 spec 开头删去「本文件在哪个分支」的自我介绍句（专属文件不写分支位置，存放规范由 spec 索引承载）；qoder-spec 第 5 步对已删 agent-branches 的引用改指 project-rules §1.0。任务台 stride-workbench 共用 dispatch 流程经查无具体应用名，未改。
-- 为何：Jeffrey 2026-11-21 直接指示：skill 全文禁止具体 agent 应用名（check skill `skill-authoring.md` § Agent-app names）；skill 对 agent 特定内容只承载「存放规范＋存在性标明」，具体内容由模型自己去当前代理的规格与项目规则里找；已有规范 homes 原地迭代，不新建重复文件；补充指示：agent 专属内容的文件不需要写文件在哪个分支。
-- 涉及：`SKILL.md`、`references/project-rules.md`、`references/rule-vs-skill.md`、`references/cross-reference.md`、`DEVLOG.md`、`cursor-spec.md`（cursor/main）、`qoder-spec.md`（qoder/main）；删除 `references/agent-branches.md`。同一收敛同步 main 与各代理基分支。另一会话的未提交改动（提问卡上下文、档案自动维护）原样保留、未随本次提交。
-
 ## 2026-11-21 23:55 +08
 - 改了什么：`SKILL.md` § Asking Jeffrey 就地补两条：提问卡必须自带上下文（主题＋一句背景＋问题本体，他冷读卡，禁止裸问「用哪个机制？」；原只存于记忆 feedback-question-card-context，按「规则进 skill 不靠记忆」收编后删除该记忆条目）；不让他重复（提问前先查本对话与记忆档案 user-decision-language-profile，已答过的不再问，开放决策合并成一轮卡片，只问真正归他且未定的）。§ Memory updates 就地补一条：自动维护 Jeffrey 档案——用户级记忆新建 user-decision-language-profile（决策倾向＋语言体系的活档案），对话每出现新信号当回合就地更新并通告，不等他开口；关于他的事实进档案，agent 行为规则进对应 skill。另清除本文件第 3 行残留的孤立合并冲突标记 `<<<<<<< HEAD`（只有开头行，无配对，已随上次提交入库）。
 - 为何：Jeffrey 2026-11-21：「通过记忆记住我的决策倾向、语言体系，每次检测到有可更新的就要更新进去，沟通要高效不要一个问题让我反复重复」。
 - 涉及：`SKILL.md`、`DEVLOG.md`；用户级记忆（档案新建、索引更新、question-card-context 条目删除）；check skill `references/preferences.md` 工作风格节同步（该仓另记）。无文件/标题增删，cross-reference 不变。
 
+## 2026-11-21 23:43 +08
+- 改了什么：收敛代理基分支机制的越权写入。删除 `references/agent-branches.md`（分支表、工作分支命名、cherry-pick 传播、一致性条款，含具体应用名）；`SKILL.md` § Git workflow 恢复基分支机制引入前的原条目，只在引言加一句「存在 agent 特定内容」的标明（指向 `references/project-rules.md` §1.0 与 § Agent-specific spec index）；删 agent-branches 路由行与 Layout 行；spec 索引行改「当前代理基分支」无名字表述。`references/project-rules.md` §1.0 分支存放段去掉 `<agent>/main` 字面与 agent-branches 指针，改为「分支机制属 agent 特定内容，由当前代理的规格与项目自身规则承载」；`references/rule-vs-skill.md` 归属测试第 1 条去掉 `/main` 字面；`references/cross-reference.md` 旧分支名 `agent/<agent>`、`agent/qoder` 改通用表述。两份代理专属 spec 开头删去「本文件在哪个分支」的自我介绍句（专属文件不写分支位置，存放规范由 spec 索引承载）；qoder-spec 第 5 步对已删 agent-branches 的引用改指 project-rules §1.0。任务台 stride-workbench 共用 dispatch 流程经查无具体应用名，未改。
+- 为何：Jeffrey 2026-11-21 直接指示：skill 全文禁止具体 agent 应用名（check skill `skill-authoring.md` § Agent-app names）；skill 对 agent 特定内容只承载「存放规范＋存在性标明」，具体内容由模型自己去当前代理的规格与项目规则里找；已有规范 homes 原地迭代，不新建重复文件；补充指示：agent 专属内容的文件不需要写文件在哪个分支。
+- 涉及：`SKILL.md`、`references/project-rules.md`、`references/rule-vs-skill.md`、`references/cross-reference.md`、`DEVLOG.md`、`cursor-spec.md`（cursor/main）、`qoder-spec.md`（qoder/main）；删除 `references/agent-branches.md`。同一收敛同步 main 与各代理基分支。另一会话的未提交改动（提问卡上下文、档案自动维护）原样保留、未随本次提交。
+
 ## 2026-11-21 22:20 +08
 - 改了什么：新增「自动判断内容归属」规则。`SKILL.md` § Agent-specific spec index 补一段：读或应用项目与 skill 内容时，自动把每段分为共用／本应用／其他应用，只应用共用＋本应用部分；路由行补归属判断意图。`references/rule-vs-skill.md` 新增 § Judging agent-specific content：五条归属测试（点名该应用、只有该应用能执行、放在该应用的法定归属处、携带只有该应用懂的标识值、指定模型相关的一律算——模型名/键、档位→模型映射、选模型规则、模型配置都归其所指应用），共用判定（应用无关措辞＋共用归属处＋任何应用可照做），拿不准时的试金石（别的应用能否原样照做），以及按判断行动（只应用共用＋本应用、新专属内容写进该应用归属处、发现错放报告并归位、分类真模糊时问 Jeffrey）。判断标准由 agent 拟定，第五条按 Jeffrey 核对意见补入。
 - 为何：Jeffrey 2026-11-21：工作流程里还要写需要让模型自动判断项目里和 skill 里属于当前 agent 的内容，判断标准先由 agent 拟定、写完核对；核对时补「指定模型相关的都算」。
 - 涉及：`SKILL.md`、`references/rule-vs-skill.md`、`references/cross-reference.md`、两份 README（功能条与常见改动行）、`DEVLOG.md`。
+
 ## 2026-11-21 22:05 +08
 - 改了什么：`cursor-spec.md` 新增 § Stride tasks: one chat per task（五步链条：读描述最后一行档位并打标、交接单前置、标记提示词经 -PromptFile 一次发出并按 -Tier 选模型、监测到 TURN_ENDED 再亲自验证、任务对话归属与执行者协议、看板写入归主对话、验收后合并再领下一条）；开头过时的 `/stride-dispatch` 命令指针改为指向看板流程（stride-workbench `references/dispatch.md`）与本 spec。
 - 为何：Jeffrey 2026-11-21：派发执行细节全部是当前 agent 专属内容，从 stride-workbench dispatch.md 移入各应用分支的 spec；Cursor 侧补齐任务链条。
@@ -83,14 +89,6 @@
 - 配套形态落地（Jeffrey）：新增 `kind.txt`（`演进`）与 `references/cross-reference.md`，Layout 表登记两者。两份 README 重写为现行必备形态（简介 → 安装 Agent 提示词 → 功能介绍 → 怎么用 → 常见改动）；旧 Install paths / Layout 块并入安装注记与面向 agent 的 Layout 表；早期 DEVLOG 条目中的具体应用名通用化。同日早些时候引入的飞书 Review 机制（review 页、`tag.txt`、`/skill-review` 行、`scripts/open-review.ps1`）随 #17 退役——规范移居 `jeffrey-agent-check-skill`，本仓不再保留任何相关文件。
 
 - skill 分支规则去重（Jeffrey）：`references/rule-vs-skill.md` § Where agent-specific content lives 只保留分类答案（共用 skill 的专属部分放该 skill 仓库的应用分支，根目录一个 `<agent>-spec.md`），分支命名、`SKILL.md` 索引规则、更新时一致性检查指向 `jeffrey-agent-check-skill` `skill-authoring.md` § Agent-specific spec file（每次更新 skill 先对照当前应用的 spec；通用修复进默认分支，仅当前应用需要的修复进 `agent/<agent>` 分支的 `<agent>-spec.md`）。skill 相关细节只留在 `jeffrey-agent-check-skill`。
-
-## 2026-11-18
-
-- Fixed >60s new-chat creation timeout, multi-window misrouting, and watcher wake-up on `agent/cursor` (paired with `cursor-customize` v0.2.0): `scripts/open-new-chat.ps1` now resolves the bridge matching `-ProjectRoot` from `%USERPROFILE%\.cursor-customize\windows\bridge-*.json` (failing explicitly instead of silently dispatching into another project's window), writes `$env:TEMP\cursor-new-chat-launch.json` (`composerId`, `port`, `projectRoot`), and recovers an already-created chat via `GET /chat/list` if an un-reloaded v0.1.0 window times out; `scripts/watch-new-chat.ps1` fixes the missing-folder `ItemNotFoundException` before first transcript flush, ignores `subagents\*.jsonl`, and cross-checks live `GET /chat/status` (with `/chat/list` fallback) so settled turns always emit `TURN_ENDED`; `cursor-spec.md` documents passing `-ChatId <composerId>` with background `Shell` (`notify_on_output` on `^TURN_ENDED `) and ending the turn so the parent conversation wakes automatically on completion.
-
-- New-chat procedure reworked on `agent/cursor` (Jeffrey): (1) the deeplink pre-fill fallback is removed — `open-new-chat.ps1` is API-only and fails with a re-apply message when the API is unreachable; `cursor-spec.md` now documents one path. (2) Where the app cannot create a chat programmatically, the agent asks Jeffrey how to proceed instead of assuming he manually creates it and picks a model (intro, pieces table, Steps 3, contract and Limits in `delegate-new-chat.md`; Workflow step 4 in `SKILL.md`). (3) Unrelated input now asks which model the new chat should use before opening it: question card with a few agent-judged options (one-line reason each) plus a type-your-own option (`SKILL.md`, both READMEs). (4) Tier map is two-level: the skill's `scripts/tier-models.json` stays the default, a project's `.cursor-customize/tier-models.json` overrides it per tier key; `open-new-chat.ps1` gained `-ProjectRoot` (defaults to cwd) and prints which file the model came from. Both READMEs updated.
-
-- Stride dispatch rules moved to the Stride plugin's `/stride-dispatch` command (Jeffrey): § Stride tasks removed from `references/delegate-new-chat.md` (the file is now pure-execution handoff only); the command absorbs what it did not already carry (model resolution via the tier map with project override / ask otherwise, dispatch watches the task chat, task chat owns the task until accepted, main chat waits for `task.accepted` before the next dispatch). Pointers updated in `SKILL.md` Workflow step 3 and route row, `cursor-spec.md` intro, both READMEs; `stride-workbench` § Dispatch and cross-reference point at the command.
 
 ## 2026-11-17
 
