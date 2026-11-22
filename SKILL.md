@@ -61,6 +61,14 @@ Global rule (Jeffrey 2026-11-20). Applies to every research or lookup task, what
 
 Global rule (Jeffrey 2026-11-22). When a task sets or reshapes the visual design of a page, site or UI — a new build, redesign, restyle or look-and-feel review — ask Jeffrey on a question card which design skill's principles to follow before designing: `frontend-design` (a distinctive identity grown from the brief, judgment-led) or `taste-skill` (the `design-taste-frontend` pipeline: dealt tokens, one system, browser-checked finish). A skill named in the project's `AGENTS.md`, a skill he names in the request, or a choice already made in this conversation, is the answer; do not re-ask. Follow the chosen skill's principles for the whole task; do not mix the two principle sets.
 
+## Installing external skills and plugins
+
+Global rule (Jeffrey 2026-11-22). Applies whenever an external skill or plugin is installed into the current agent app.
+
+- **First install of an item: research the adaptation, then record it.** Check how the item adapts to the current agent app — read the app's own spec, carry out the install, verify it works in the app — then write the verified adaptation and install procedure into a memory entry, one entry per item.
+- **Later installs of the same item: follow the memory entry.** Install by the recorded procedure without re-researching, unless Jeffrey reports a problem with it.
+- **On a reported problem: re-research, verify, then update the entry.** Research the adaptation again, get the install working with the new procedure, and update that memory entry only after the new procedure has installed successfully.
+
 ## Updating skills
 
 **After every skill update, ask Jeffrey** (as a yes/no card, see **Asking Jeffrey**). Tell him what changed and ask whether to push. Commit and push to GitHub only after he agrees; the same goes for creating a missing repo (give the intended repo name/URL and ask first). Running a push command Jeffrey typed himself (`/push-git`, `/cursor-config-push`, and the like) already counts as his agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).

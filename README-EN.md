@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-Jeffrey's shared agent operating-workflow skill: the end-to-end workflow from requirements to merged PR, plus the global operating rules — start-of-conversation sync, Git and PR handling, question cards, conversation language, unrelated input, primary-source research evidence, asking which design principles to follow, pure-execution delegation, and Rule vs Skill triage.
+Jeffrey's shared agent operating-workflow skill: the end-to-end workflow from requirements to merged PR, plus the global operating rules — start-of-conversation sync, Git and PR handling, question cards, conversation language, unrelated input, primary-source research evidence, asking which design principles to follow, external skill/plugin install procedures researched once and kept in memory, pure-execution delegation, and Rule vs Skill triage.
 
 ## Install
 
@@ -34,6 +34,7 @@ Per-machine values: `local.example.md` lists the keys; copy it to a git-ignored 
 - Speaks Simplified Chinese to Jeffrey: every reply's prose carries zero English words; code, commands, paths, identifiers and link URLs keep their original form, while terms, menus and tiers use Chinese wording (任务台, 标准档, 合并请求, 电脑端).
 - Research and lookups rest on primary evidence only: for videos, docs, code repos, or any content type, the conclusion comes from the original the agent read or watched itself, with a citation; third-party reviews and retellings are only leads to the original. If the original is unreachable, the agent says so and labels the conclusion unverified.
 - Design work asks which principles first: when a task sets or reshapes the visual design of a page, site or UI (new build, redesign, restyle, look-and-feel review), a question card asks Jeffrey before designing whether to follow `frontend-design` (a distinctive identity grown from the brief, judgment-led) or `taste-skill` (the design-taste-frontend pipeline: dealt tokens, one system, browser-checked finish); a skill named in the project's AGENTS.md, a skill he names in the request, or a choice already made in the conversation stands, and the whole task follows the one chosen set without mixing.
+- External skill/plugin installs research the adaptation once and keep it in memory: the first install checks how the item adapts to the current agent app (reads the app's spec, verifies the install works) and records the verified procedure as a memory entry, one per item; later installs of the same item follow the recorded procedure without re-researching; only a problem Jeffrey reports triggers fresh research, and the memory entry is updated only after the new procedure installs successfully.
 - Updates skills safely: edit the original in place in the one canonical checkout, then ask Jeffrey before pushing; project repos keep a Chinese README.md (with an English README-EN.md companion, linked both ways) and a Chinese DEVLOG.
 - Reports every memory update: creating, changing, or deleting any memory entry (user or project scope) is told to Jeffrey in the conversation — which entry, what it now says, and why; several updates in one turn become one short list, never silent writes.
 - Auto-maintains Jeffrey's profile: user-scope memory keeps a living profile of his decision tendencies and language system (user-decision-language-profile); every new signal in conversation updates it in place in the same turn, announced, without waiting to be asked.
@@ -50,6 +51,7 @@ Per-machine values: `local.example.md` lists the keys; copy it to a git-ignored 
 | “hand this to a new chat” | Pure-execution check, Handoff file, pre-filled prompt for you to send |
 | “research / look up …” | Reads the original (doc, code, video) itself, then concludes with citations; third-party reviews are only leads |
 | “build a company site / redesign this page” | A card asks whether to follow frontend-design or taste-skill principles; the whole task then follows the chosen one |
+| “install this skill / plugin” | First install: research the adaptation, verify, record the procedure in memory; later installs follow the recorded procedure |
 | “update this skill” | Edits the original in place, then asks whether to push |
 
 ## Common changes
@@ -66,6 +68,7 @@ Say one of these to the agent; it finds and edits the right file itself.
 | Conversation language | “Change the conversation-language rule: `<rule>`” |
 | Research evidence standard | “Change the research-evidence rule: `<rule>`” |
 | Which design principles to follow, and when to ask | “Change the design-question rule: `<rule>`” |
+| External skill/plugin install adaptation and the memory procedure | “Change the install-adaptation rule: `<rule>`” |
 | Rule vs Skill criteria | “Change the triage criteria: `<rule>`” |
 | Content-ownership judgment criteria (shared / current app / another app) | “Change the ownership-judgment criteria: `<rule>`” |
 | Project README / DEVLOG rules | “Change the project-doc rule: `<rule>`” |
