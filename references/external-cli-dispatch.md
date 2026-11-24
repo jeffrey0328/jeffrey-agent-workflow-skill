@@ -20,15 +20,20 @@ For **every** external-CLI dispatch: if Jeffrey's request does not name a model,
 ## Claude Code CLI
 
 - One-shot run: `claude -p "<task>"` (npm global, on PATH). Model via `--model <alias|full name>`; aliases listed by `claude --help` (e.g. `sonnet`, `opus`, `haiku`, `fable`).
-- The connection can be persisted in `~/.claude/settings.json` (`env` block: base URL, token, model); when present, no environment export is needed. Channel rules (what the configured provider forbids) are machine/channel facts kept in memory, not here.
+- The connection can be persisted in `~/.claude/settings.json` (`env` block: base URL, token, model); when present, no environment export is needed.
+- **Channel rule — never probe.** His configured channel (currently apinebula.ai) forbids probe / pressure-test / model-identity requests (provider announcement; probing risks token throttling or a ban). Never send `/v1/models` or a minimal test completion — run the real business request directly. On a 403 from a real request, report and let Jeffrey choose (wait / contact the provider); no probing loops, no reworded prompts to test the block.
 - Images: write the local absolute path into the prompt so its Read tool reads the file. If the answer ignores an image, verify it actually read the file.
 
 ## Codex CLI
 
-- Launcher: `codex` on PATH (npm global `@openai/codex`, `~/.codex/auth.json` holds the login). One-shot run: `codex exec -s workspace-write -C <project dir> "<prompt>"`; the sandbox confines shell writes to the workspace. `-m <slug>` picks the model, `-c key=value` gives TOML overrides; subcommands: resume / fork / review / queue. Image generation is a built-in model tool (one call per asset), unaffected by the shell sandbox.
+- Launcher: `codex` on PATH (npm global `@openai/codex`, `~/.codex/auth.json` holds the login). Billing channel: his OpenAI/ChatGPT auth — not the Cursor pool, not the Qianwen plan. One-shot run: `codex exec -s workspace-write -C <project dir> "<prompt>"`; the sandbox confines shell writes to the workspace. `-m <slug>` picks the model, `-c key=value` gives TOML overrides; subcommands: resume / fork / review / queue. Image generation is a built-in model tool (one call per asset), unaffected by the shell sandbox.
 - Model catalog: `codex debug models` (raw JSON slugs); pass the exact slug via `-m`.
 - **Resume** (verified 2026-11-24): `codex exec resume --last -i <img>… -c sandbox_mode="workspace-write" -c model="<slug>" "<prompt>"` continues the newest session in cwd — run with cwd = target project (resume filters by cwd). Resume does **not** accept `-s`, `-C` or `-m` (exit 2); use `-c` overrides. `-i` attaches reference images to the resumed prompt — the mechanism for fidelity reworks. Same session/model, so the model-ask rule is not re-triggered.
 - **Sandbox vs Gradle** (verified 2026-11-24): `-s workspace-write` denies writes outside the project tree, so a Gradle build dies during startup — before compiling or testing — failing to load its native library. That is the harness, not the code. `--add-dir` does **not** fix it (tested in both MSYS and Windows path forms). Any isolated Codex **build/test checker** must launch with `codex exec -s danger-full-access`, keeping the proxy env, or it reports a false FAIL. Add `--rerun-tasks` to the test invocation: without it Gradle answers `UP-TO-DATE` and silently reuses the implementation session's results, so the "independent" check is not independent.
+
+## Progress watchdog (Jeffrey 2026-11-24)
+
+Every external-CLI dispatch runs on another provider's API, and the process can be killed silently mid-run. **While a run is in flight, check its progress every 30 minutes.** When a run has gone 30 minutes without finishing and without any callback or notification, actively probe once instead of waiting: is the log's mtime advancing, does the CLI process still exist, are the expected side effects (files, git, PR, 任务台) appearing? A quiet log is not proof of death — print-mode logs may flush only at exit. If the probes say stalled, follow the proxy diagnosis below.
 
 ## Proxy env (all three CLIs)
 
@@ -37,5 +42,7 @@ For **every** external-CLI dispatch: if Jeffrey's request does not name a model,
 
 ## Cost policy (Cursor Premium, Jeffrey 2026-11-22)
 
-- The weekly pool covers Grok/Composer keys — burn it every week; it resets weekly and does not carry.
-- Third-party keys (Claude/GPT/Gemini) bill from the one-time $12 prepaid credit, which dies at cancellation (~Dec 2026): spend credit only on targeted hard third-party sessions, never on volume.
+- Subscription: **Premium** ($30/month, X subscription system), **cancelling around Dec 2026** — try the bundled features (Bugbot, Cloud Agents, Automations, Origin) before then; whether Cloud Agents/Automations can carry his overnight volume decides renewal.
+- The weekly pool (4× Plus) covers native Grok/Composer keys only — burn it to near zero every week; it resets weekly and does not carry. Pool size and reset day: editor settings or grok.com/dashboard.
+- Third-party keys (Claude/GPT/Gemini) bill from the one-time **~$12 prepaid credit** (additional usage, API list prices, no Max Mode gate), which dies at cancellation: spend credit only on targeted hard third-party sessions, never on volume (Qianwen flash night price is ~1/7 of it). Agreed split (2026-11-22): ~$7 Claude Opus 5.5 for architecture reviews and cross-family adversarial re-review, ~$3 Claude Fable 5.2 for the 1–2 hardest systemic issues, ~$2 Gemini 4 Carbon intro price (**doubles after 2026-11-30**). Verify the first real billing with one small session.
+- Qianwen linkage: during a Qianwen pool gap (2026-11-26 → 12-08, two weekly pool resets inside), shift overnight pure-execution volume to the Grok weekly pool (sunk free quota); flagship credit sessions replace the max tier for advanced work.
