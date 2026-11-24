@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-24 14:02 +08
+- 改了什么：`references/external-cli-dispatch.md` 新增 § Progress watchdog：外部命令行派单运行期间每半小时主动查一次进度；连续运行半小时未完成、无回调无通知就主动探一次（日志 mtime、进程是否还在、预期副作用是否出现），防进程被静默杀掉；静默日志不等于死亡，探明卡住走代理诊断。记忆条目整条撤销前的有效事实并入本文件：Claude Code 节补通道禁探测规则（apinebula.ai 禁探针/压测/身份检测，403 报告由 Jeffrey 选），Codex 节补计费通道（他的 OpenAI/ChatGPT auth），§ Cost policy 补订阅全貌（Premium $30/月、约 2026-12 退订、周池 4× Plus、$12 信用分配计划、千问真空期联动）。两份 README 功能条同步看门狗。
+- 为何：Jeffrey 2026-11-24：流程进了工作流记忆就不用留了；跑命令行用别家 API 都可能被静默杀掉，必须每半小时查一次进度，半小时没做完没回调没通知就主动查。
+- 涉及：`references/external-cli-dispatch.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；记忆侧 reference-cursor-cli／reference-codex-cli／feedback-claude-code-proxy 三条目删除、索引与交叉链接改指本文件（config 仓库）；cross-reference 无文件/被引标题增删，不变；kind.txt 不变。
+
 ## 2026-11-24 13:41 +08
 - 改了什么：新增共享参考文件 `references/external-cli-dispatch.md`：Cursor／Claude Code／Codex 三个外部命令行的派单流程从 qoder-spec.md（Qoder 基分支）迁到主干，所有代理共用；合并记忆中未迁的实测细节——Cursor 每次派单带 `--yolo`、多行提示词在首个换行处被静默截断（单行提示词＋指令文件＋`.ps1` 包装）、会话真实模型验证；Codex「用codex」触发词、`exec resume --last -i` 续跑（不认 `-s`/`-C`/`-m`，用 `-c` 覆盖）、Gradle 构建/测试检查必须 `-s danger-full-access`＋`--rerun-tasks`（`--add-dir` 两种路径形式实测无效）；代理环境变量保留与「代理应用本身必须开着」的诊断步骤写成宿主无关表述。未点名模型必须先弹卡列全部选项的规则随迁。SKILL.md 加路由行与 Layout 行；cross-reference.md 加新文件行组；两份 README 简介、功能条、怎么用表、常见改动表同步。
 - 为何：Jeffrey 2026-11-24 指示把跑 codex、cursor、claudecode 的流程都迁进本 skill，选定落点为共享参考文件；配套给 jeffrey-agent-check-skill 的命名禁令加「外部命令行派单目标」豁免（另仓库分支）。qoder-spec 侧收缩为指针＋Qoder 注入代理细节，在 qoder/main 侧另走分支 PR。
