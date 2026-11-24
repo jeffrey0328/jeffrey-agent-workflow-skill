@@ -60,7 +60,7 @@ Jeffrey 2026-11-22. Trigger phrases: **「使用 cursor 跑 <模型> 执行 <任
 **Codex CLI**
 
 - Launcher: `codex` on PATH (npm global `@openai/codex`, verified 0.170.0, `~/.codex/auth.json` logged in). One-shot run: `codex exec -s workspace-write -C <project dir> "<prompt>"`; the sandbox confines shell writes to the workspace. Image generation is a built-in model tool (one call per asset), unaffected by the shell sandbox.
-- **Keep the Qoder-injected `HTTP_PROXY`/`HTTPS_PROXY` env for Codex** (this PC cannot reach OpenAI directly; clearing them — as npm/gradle runs require — makes Codex loop `ERROR: Reconnecting... n/5`). Verified 2026-11-23 on task 339.
+- **Keep the Qoder-injected `HTTP_PROXY`/`HTTPS_PROXY` env for Codex** (this PC cannot reach OpenAI directly; clearing them — as npm/gradle runs require — makes Codex loop `ERROR: Reconnecting... n/5`). Verified 2026-11-23 on task 339. The same loop appears when the vars are set but the proxy **service itself** is down — Jeffrey controls that app, so on a stalled run past 30 minutes, ask him about it before assuming the model or the task is stuck (2026-11-24: a task-339 Android batch retried for ~1h45m and resumed the moment he reopened the proxy).
 - Model catalog: `codex debug models` (raw JSON); pass the exact slug via `-m <slug>`.
 
 **Model choice — required ask (Jeffrey 2026-11-24)**

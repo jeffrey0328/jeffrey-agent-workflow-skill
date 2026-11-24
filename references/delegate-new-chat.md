@@ -56,6 +56,7 @@ The exact way to open and watch a new chat belongs to each agent app, not to the
 - The watcher finds the chat by the opening time, not by a baseline taken before the chat exists.
 - The transcript may be written in batches, so a quiet watcher is normal.
 - If the app cannot pre-fill, write the prompt to a file, give the user the path, and tell him to paste it into a new chat.
+- **Watchdog at 30 minutes (Jeffrey 2026-11-24).** A dispatched run (new chat or external CLI job) that has not reported done within 30 minutes of launch must be inspected proactively, never waited on silently: check the log or transcript for recent writes, whether the process is alive, and what the last line was doing. A long wait with no result reads as ignored work. Install a monitor when the job outlives the turn so the check is not left to memory.
 
 ## Limits
 
