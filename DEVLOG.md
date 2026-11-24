@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-24 13:52 +08
+- 改了什么：`qoder-spec.md` § External CLI dispatch 收缩为指针＋Qoder 专属细节：三个命令行的完整派单流程（触发词、命令、模型必问、代理处理、成本策略）已迁到主干共享文件 `references/external-cli-dispatch.md`（PR #25），spec 只留「Qoder 向 shell 会话注入 `HTTP_PROXY`/`HTTPS_PROXY`（回环认证代理），外部命令行派单必须保留、npm/gradle/node-test 运行清除」这一宿主专属事实。`references/cross-reference.md` qoder-spec 行组 Cites 加共享文件指针。
+- 为何：Jeffrey 2026-11-24 指示把三个命令行派单流程迁进本 skill 共享部分（选定共享参考文件落点），共享迁移合入后按「不复述」规矩把 spec 侧收缩为指针。
+- 涉及：`qoder-spec.md`、`references/cross-reference.md`、`DEVLOG.md`（本条）；README 对为人用页面不描述 spec 细节，无需改；kind.txt 不变。
+
 ## 2026-11-24 13:41 +08
 - 改了什么：新增共享参考文件 `references/external-cli-dispatch.md`：Cursor／Claude Code／Codex 三个外部命令行的派单流程从 qoder-spec.md（Qoder 基分支）迁到主干，所有代理共用；合并记忆中未迁的实测细节——Cursor 每次派单带 `--yolo`、多行提示词在首个换行处被静默截断（单行提示词＋指令文件＋`.ps1` 包装）、会话真实模型验证；Codex「用codex」触发词、`exec resume --last -i` 续跑（不认 `-s`/`-C`/`-m`，用 `-c` 覆盖）、Gradle 构建/测试检查必须 `-s danger-full-access`＋`--rerun-tasks`（`--add-dir` 两种路径形式实测无效）；代理环境变量保留与「代理应用本身必须开着」的诊断步骤写成宿主无关表述。未点名模型必须先弹卡列全部选项的规则随迁。SKILL.md 加路由行与 Layout 行；cross-reference.md 加新文件行组；两份 README 简介、功能条、怎么用表、常见改动表同步。
 - 为何：Jeffrey 2026-11-24 指示把跑 codex、cursor、claudecode 的流程都迁进本 skill，选定落点为共享参考文件；配套给 jeffrey-agent-check-skill 的命名禁令加「外部命令行派单目标」豁免（另仓库分支）。qoder-spec 侧收缩为指针＋Qoder 注入代理细节，在 qoder/main 侧另走分支 PR。
