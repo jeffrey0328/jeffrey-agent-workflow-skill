@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-24 14:08 +08
+- 改了什么：agent 面向文件标题与正文英文化（仅语言转换，零语义／规则改动，文件名不改）。`references/cross-reference.md` 标题「# 关联记录 / Cross-reference map」改为「# Cross-reference map」，表头「范围」译 Scope，行内 整篇／模板／指针 译 Whole file／Templates／Pointer，中文说明句译英文，被引用的中文 README 章节名加「」引号保留以便引用仍可解析；`references/project-rules.md` 的 读法 译 how-to-read（line）、验收单元 译 acceptance unit，禁止 作为关键词加反引号保留；`references/delegate-new-chat.md` 的 任务台 作为口头专名加「」引号、纯执行 作为档位令牌加反引号保留。引号内触发语、模板令牌（执行档位：纯执行 等）与样例模板内引用的外部中文章节名按规范原样保留。
+- 为何：Jeffrey 要求全舰队 agent 面向文件标题与正文英文化。
+- 涉及：`references/cross-reference.md`、`references/project-rules.md`、`references/delegate-new-chat.md`、`DEVLOG.md`（本条）。`qoder-spec.md` 的同类修复在 qoder/main 侧另走分支 PR；README 两文件为人用页面不动；SKILL.md 标题本已英文未动；kind.txt 不变。
+
 ## 2026-11-22 14:57 +08
 - 改了什么：新增全局规则 § Installing external skills and plugins：安装任何外部 skill 或插件时，首次安装先查当前 Agent 怎么适配（读本应用规范、验证安装真的可用），把验证过的适配与安装流程写进记忆（一项一条）；之后安装同一项直接按记忆里的流程，不再重查，除非 Jeffrey 反馈有问题；反馈有问题就重新查适配，新流程安装成功后才更新对应记忆条目。两份 README 的简介、功能条、怎么用表、常见改动表同步。
 - 为何：Jeffrey 2026-11-22 指示：所有外部 skill／插件安装时都要查一遍当前 agent 怎么适配并写进记忆，后续按记忆流程安装，反馈有问题再查、新流程安装成功后更新记忆。规则本体是持久行为指令，按记录边界规则进本 skill；记忆里存的是每个外部项的具体安装流程，安装时逐条写入。

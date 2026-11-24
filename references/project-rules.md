@@ -4,7 +4,7 @@ Read this when the user asks to **create or update project-level agent instructi
 
 Deliverables are **`AGENTS.md`** (canonical hub) plus agent-neutral satellites (plain `.md`, or skills under `.agents/skills/`). Agent-specific files (thin adapter file, project `.mdc` glob rules) exist only when that agent needs them; see **§1.0** first, then **§1.1** / **§1.1.1**.
 
-**读法**: placement principle → **§1.0**; channels → **§1.1**; inline vs jump → **§1.1.1**; consume/partial-read → **§1.2**; create `.mdc` (agent-specific only) → **§2–3**; DoD → **§11**.
+**How to read**: placement principle → **§1.0**; channels → **§1.1**; inline vs jump → **§1.1.1**; consume/partial-read → **§1.2**; create `.mdc` (agent-specific only) → **§2–3**; DoD → **§11**.
 
 If the user has **not** already confirmed **Rule vs Skill**, read **`jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage first**, recommend, and **wait for confirmation**. This file assumes the deliverable is project **Rules / instructions**, not a Skill.
 
@@ -88,7 +88,7 @@ When the task touches bake or `Content/<Plugin>/Baked/`: read only section `## S
 
 | Prefer when | Target |
 |-------------|--------|
-| Long and/or dir-scoped rule (default) | **Any `.md` path that fits the repo** — no mandated directory; use `##` + 读法 when the file is long |
+| Long and/or dir-scoped rule (default) | **Any `.md` path that fits the repo** — no mandated directory; use `##` + a how-to-read line when the file is long |
 | Need agent-only **globs / alwaysApply** (cannot be done by an `AGENTS.md` path-trigger pointer) | **Then only**: `<name>.mdc` in the project `.mdc` rules directory, holding only the agent-specific part (§1.0) |
 | Multi-step workflow | **Skill** (project-shared: `.agents/skills/<name>/SKILL.md`), not a Rule — see **`jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage** |
 
@@ -125,9 +125,9 @@ When the task touches bake or `Content/<Plugin>/Baked/`: read only section `## S
 
 When an agent **consumes** project or plugin rules (not when the product auto-injects a short `AGENTS.md` / `.mdc`):
 
-- **Must**: Grep `^## ` (or follow 读法), then Read **only** the matching section; entry files **point** ≤1 hop.
+- **Must**: Grep `^## ` (or follow the how-to-read line), then Read **only** the matching section; entry files **point** ≤1 hop.
 - Default-Read an entire multi-section rules file into context only when the whole file is required. *(prefer Must above)*
-- Author long plugin-specific norms in a dedicated file with sectioned 读法; keep root `AGENTS.md` as thin pointers + always-on bootstrap (see **§1.1.1**).
+- Author long plugin-specific norms in a dedicated file with a sectioned how-to-read guide; keep root `AGENTS.md` as thin pointers + always-on bootstrap (see **§1.1.1**).
 
 Same rule as Skills: **only needed content enters prompt cache**—see **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Partial read.
 
@@ -212,7 +212,7 @@ Body: concise, actionable bullets and short good/bad examples.
 - Body stay focused (soft cap **&lt; 50 lines** excluding frontmatter); prefer AGENTS §1.1.1 so most short rules never become `.mdc`.
 - **One concern per file**; split when growing.
 - **Actionable** imperatives: Must / Must not / When / Then.
-- **Positive / negative pairing (required):** prefer affirmative Must. Write a Must not / Do not / Never / 禁止 **only when** the positive's range is too broad and part of it must be excluded; a positive Must in the same rule (or clearly cited) must **contain or overlap** that prohibition. Orphan negatives → rewrite as Must only. Same rule for Skills: **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Positive / negative norms.
+- **Positive / negative pairing (required):** prefer affirmative Must. Write a Must not / Do not / Never / `禁止` **only when** the positive's range is too broad and part of it must be excluded; a positive Must in the same rule (or clearly cited) must **contain or overlap** that prohibition. Orphan negatives → rewrite as Must only. Same rule for Skills: **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Positive / negative norms.
 - **Concrete** good/bad snippets where helpful; no vague aspirations.
 - **No narration** that restates what code already says.
 - **English or Chinese**: match the project's human docs unless the user requests otherwise; keep `description` discoverable.
@@ -263,7 +263,7 @@ User may always override with explicit `/skill-name`.
 
 ## Context
 
-- **One conversation = one [验收单元]** (compile-passing chunk); **new chat** for the next unit.
+- **One conversation = one [acceptance unit]** (compile-passing chunk); **new chat** for the next unit.
 
 ## Must not
 
@@ -327,7 +327,7 @@ If no code map exists yet, the Rule should say: **ask user for map path** or **c
 3. **Choose layout** — §1.1 (**default D** unless user says otherwise).
 4. **Plan** — apply **§1.1.1** per rule: inline vs satellite; optional adapter file.
 5. **Draft** — short non–dir rules in **`AGENTS.md`**; satellites only when the gate fails; thin adapter file only if §1.0 allows.
-6. **Verify** — no duplicate bootstrap; no satellite for &lt; 10 line repo-wide rules; every AGENTS jump has **trigger + path (+ section) + 读法**; globs match if `.mdc`.
+6. **Verify** — no duplicate bootstrap; no satellite for &lt; 10 line repo-wide rules; every AGENTS jump has **trigger + path (+ section) + how to read**; globs match if `.mdc`.
 7. **Summarize** — what landed in **`AGENTS.md`** vs which pointers/satellites; adapter file is adapter-only if used.
 
 ---
@@ -417,7 +417,7 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 - [ ] **§1.0 gate**: no neutral content in agent-specific files; every agent-specific directory or file exists only because that agent alone needs it, and holds only that part.
 - [ ] **Adapter file** (only if the repo is used with an agent that needs it) is a thin adapter—see **`agent-adapter.md`**.
 - [ ] Long / dir-scoped rules as plain `.md` satellites (**any path**) when they fail the inline gate; project-shared skills in `.agents/skills/`; `.mdc` only for agent-only globs/alwaysApply.
-- [ ] Each satellite: one concern; long `.md` has 读法 / `##` when useful; `.mdc` has valid frontmatter.
+- [ ] Each satellite: one concern; long `.md` has a how-to-read line / `##` when useful; `.mdc` has valid frontmatter.
 - [ ] No Skill body duplication; triggers point to `@skill-name` only.
 - [ ] **`AGENTS.md`** includes tier discipline.
 - [ ] User told: edit **`AGENTS.md`** for short repo-wide rules; satellites for long / path-scoped; **adapter file** for agent-only notes.
