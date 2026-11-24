@@ -1,5 +1,15 @@
 # DEVLOG
 
+## 2026-11-24 13:41 +08
+- 改了什么：新增共享参考文件 `references/external-cli-dispatch.md`：Cursor／Claude Code／Codex 三个外部命令行的派单流程从 qoder-spec.md（Qoder 基分支）迁到主干，所有代理共用；合并记忆中未迁的实测细节——Cursor 每次派单带 `--yolo`、多行提示词在首个换行处被静默截断（单行提示词＋指令文件＋`.ps1` 包装）、会话真实模型验证；Codex「用codex」触发词、`exec resume --last -i` 续跑（不认 `-s`/`-C`/`-m`，用 `-c` 覆盖）、Gradle 构建/测试检查必须 `-s danger-full-access`＋`--rerun-tasks`（`--add-dir` 两种路径形式实测无效）；代理环境变量保留与「代理应用本身必须开着」的诊断步骤写成宿主无关表述。未点名模型必须先弹卡列全部选项的规则随迁。SKILL.md 加路由行与 Layout 行；cross-reference.md 加新文件行组；两份 README 简介、功能条、怎么用表、常见改动表同步。
+- 为何：Jeffrey 2026-11-24 指示把跑 codex、cursor、claudecode 的流程都迁进本 skill，选定落点为共享参考文件；配套给 jeffrey-agent-check-skill 的命名禁令加「外部命令行派单目标」豁免（另仓库分支）。qoder-spec 侧收缩为指针＋Qoder 注入代理细节，在 qoder/main 侧另走分支 PR。
+- 涉及：`references/external-cli-dispatch.md`（新）、`SKILL.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；kind.txt 不变。
+
+## 2026-11-24 14:08 +08
+- 改了什么：agent 面向文件标题与正文英文化（仅语言转换，零语义／规则改动，文件名不改）。`references/cross-reference.md` 标题「# 关联记录 / Cross-reference map」改为「# Cross-reference map」，表头「范围」译 Scope，行内 整篇／模板／指针 译 Whole file／Templates／Pointer，中文说明句译英文，被引用的中文 README 章节名加「」引号保留以便引用仍可解析；`references/project-rules.md` 的 读法 译 how-to-read（line）、验收单元 译 acceptance unit，禁止 作为关键词加反引号保留；`references/delegate-new-chat.md` 的 任务台 作为口头专名加「」引号、纯执行 作为档位令牌加反引号保留。引号内触发语、模板令牌（执行档位：纯执行 等）与样例模板内引用的外部中文章节名按规范原样保留。
+- 为何：Jeffrey 要求全舰队 agent 面向文件标题与正文英文化。
+- 涉及：`references/cross-reference.md`、`references/project-rules.md`、`references/delegate-new-chat.md`、`DEVLOG.md`（本条）。`qoder-spec.md` 的同类修复在 qoder/main 侧另走分支 PR；README 两文件为人用页面不动；SKILL.md 标题本已英文未动；kind.txt 不变。
+
 ## 2026-11-22 14:57 +08
 - 改了什么：新增全局规则 § Installing external skills and plugins：安装任何外部 skill 或插件时，首次安装先查当前 Agent 怎么适配（读本应用规范、验证安装真的可用），把验证过的适配与安装流程写进记忆（一项一条）；之后安装同一项直接按记忆里的流程，不再重查，除非 Jeffrey 反馈有问题；反馈有问题就重新查适配，新流程安装成功后才更新对应记忆条目。两份 README 的简介、功能条、怎么用表、常见改动表同步。
 - 为何：Jeffrey 2026-11-22 指示：所有外部 skill／插件安装时都要查一遍当前 agent 怎么适配并写进记忆，后续按记忆流程安装，反馈有问题再查、新流程安装成功后更新记忆。规则本体是持久行为指令，按记录边界规则进本 skill；记忆里存的是每个外部项的具体安装流程，安装时逐条写入。

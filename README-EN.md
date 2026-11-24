@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-Jeffrey's shared agent operating-workflow skill: the end-to-end workflow from requirements to merged PR, plus the global operating rules — start-of-conversation sync, Git and PR handling, question cards, conversation language, unrelated input, primary-source research evidence, asking which design principles to follow, external skill/plugin install procedures researched once and kept in memory, pure-execution delegation, and Rule vs Skill triage.
+Jeffrey's shared agent operating-workflow skill: the end-to-end workflow from requirements to merged PR, plus the global operating rules — start-of-conversation sync, Git and PR handling, question cards, conversation language, unrelated input, primary-source research evidence, asking which design principles to follow, external skill/plugin install procedures researched once and kept in memory, pure-execution delegation, external-CLI dispatch, and Rule vs Skill triage.
 
 ## Install
 
@@ -29,6 +29,7 @@ Per-machine values: `local.example.md` lists the keys; copy it to a git-ignored 
 - Merges PRs without GitHub review: project work merges when the 任务台 task is accepted (webhook included); everything else merges after Jeffrey agrees in conversation to an item-by-item report.
 - Hands pure execution to a new chat Jeffrey starts on his chosen model: the agent writes a Handoff, pre-fills the prompt, and watches only after he confirms; tasks that need no thinking go right away, others only when the Handoff is clearly cheaper.
 - All task-dispatch execution details are agent-specific: how to open the task chat, tier marks, model selection, watching and verifying, together with the dispatch time window and dispatch chain, live in the spec file on that agent app's branch of this skill repo; the shared parts keep only the concept (one chat per task, main chat owns the board, task chat owns execution) and a pointer. The board flow (claim, callbacks, wrap-up) is in the Stride plugin's stride-workbench skill.
+- External-CLI dispatch has pinned flows: on 「使用 cursor 跑…」/「用 claude」/「用codex cli」 the agent runs the corresponding CLI for Jeffrey (he never types commands himself); when no model is named, a card lists every available model before launching. Cursor always carries `--yolo` and a single-line prompt pointing at an instruction file; Codex build/test checkers use the full-access sandbox and force a rerun, and resume continues a session; the proxy env stays set, and a run stalled past 30 minutes triggers a question about the proxy app first. The flows live in references/external-cli-dispatch.md, shared by every agent; host-specific details (e.g. proxy injection) stay in each app's spec.
 - Triages Rule vs Skill before creating either, and routes project rules and large-repo exploration to dedicated references; agent-only content stays out of the shared parts. When reading project or skill content it judges ownership automatically (shared / current app / another app) and applies only the shared and current-app parts. The criteria, rule-creation steps and ownership judgment live in jeffrey-agent-check-skill's references/content-boundaries.md (the boundary file).
 - Keeps conversation discipline: yes/no questions go on question cards, and every card carries its own context (subject + one-line background + the question — he reads cards cold); a question he already answered is never asked again, open decisions are batched into one card round; a message with no connection to this conversation raises a card asking whether to open a new chat, and Jeffrey chooses.
 - Speaks Simplified Chinese to Jeffrey: every reply's prose carries zero English words; code, commands, paths, identifiers and link URLs keep their original form, while terms, menus and tiers use Chinese wording (任务台, 标准档, 合并请求, 电脑端).
@@ -49,6 +50,7 @@ Per-machine values: `local.example.md` lists the keys; copy it to a git-ignored 
 | “run this project from scratch” | The seven-stage workflow: decisions → split → execute → check → review → merge |
 | “create a rule / skill that …” | Triage first, recommend, wait for your confirmation before any file |
 | “hand this to a new chat” | Pure-execution check, Handoff file, pre-filled prompt for you to send |
+| “run this with cursor / claude / codex” | Runs the CLI per references/external-cli-dispatch.md; no model named → a card lists every option for you to pick |
 | “research / look up …” | Reads the original (doc, code, video) itself, then concludes with citations; third-party reviews are only leads |
 | “build a company site / redesign this page” | A card asks whether to follow frontend-design or taste-skill principles; the whole task then follows the chosen one |
 | “install this skill / plugin” | First install: research the adaptation, verify, record the procedure in memory; later installs follow the recorded procedure |
@@ -63,6 +65,7 @@ Say one of these to the agent; it finds and edits the right file itself.
 | The workflow stages or the decision sweep | “Change the workflow: `<new rule>`” |
 | When pure execution goes to a new chat | “Change the delegation rule: `<rule>`” |
 | Dispatch execution details / time window (agent-specific: opening chats, tier marks, model selection, watching, dispatch chain) | “Change the dispatch rule: `<rule>`” (edits the spec file on that app's branch) |
+| External-CLI dispatch flows (Cursor / Claude Code / Codex) | “Change the external-dispatch flow: `<rule>`” (edits references/external-cli-dispatch.md) |
 | Git workflow or PR merge rules | “Change the git / PR rule: `<rule>`” |
 | Start-of-conversation sync | “Change the sync rule: `<rule>`” |
 | Conversation language | “Change the conversation-language rule: `<rule>`” |
