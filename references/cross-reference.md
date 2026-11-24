@@ -78,4 +78,4 @@ Records **who references each tracked file** and whether the reference is to the
 | Referenced by | Scope |
 |---------------|------|
 | `SKILL.md` § Agent-specific spec index (naming rule; file exists only on that agent's base branch) | Whole file |
-| **Cites:** `SKILL.md` § Pull requests; `references/delegate-new-chat.md` § When to delegate / § Agent-specific procedure; `stride-workbench` § Handoff and checks + `references/dispatch.md` (board flow) | Pointer |
+| **Cites:** `SKILL.md` § Pull requests; `references/delegate-new-chat.md` § When to delegate / § Agent-specific procedure; `references/external-cli-dispatch.md` (shared CLI flows; spec keeps only the Qoder-injected proxy detail); `stride-workbench` § Handoff and checks + `references/dispatch.md` (board flow) | Pointer |

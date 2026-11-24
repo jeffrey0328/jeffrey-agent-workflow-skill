@@ -42,32 +42,8 @@ Qoder opens task chats programmatically with the built-in session tools; the dee
 
 The contract in `references/delegate-new-chat.md` § Agent-specific procedure still applies: open once per chat, a quiet transcript while running is normal, and the watcher finds the chat by its opening time.
 
-## External CLI dispatch (Cursor, Claude Code, Codex)
+## External CLI dispatch
 
-Jeffrey 2026-11-22. Trigger phrases: **「使用 cursor 跑 <模型> 执行 <任务>」** dispatches through the Cursor CLI; **「用 claude」/「使用 claude 执行 <任务>」** through the Claude Code CLI. Jeffrey never types CLI commands himself — the agent runs them. Files and images are forwarded as absolute paths inside the prompt. Both flows verified end-to-end on 2026-11-22.
+The shared flows (Cursor, Claude Code, Codex) live in `references/external-cli-dispatch.md` — read it for every external-CLI dispatch (trigger phrases, per-CLI commands, the model-ask rule, proxy handling, cost policy).
 
-**Cursor CLI**
-
-- Launcher: `%LOCALAPPDATA%\cursor-agent\agent.cmd`. In Git Bash call the full path — bare `agent` does not resolve (the folder is not on the session PATH).
-- One-shot run: `"$LOCALAPPDATA/cursor-agent/agent.cmd" -p --trust "<task>" --model <key>`, executed with cwd set to the target project. `--trust` is required in print mode; without it the workspace-trust prompt blocks silently forever.
-- Model keys come from `agent models` — check it before first use and pass the exact key; never guess. Pool keys: `composer-2.5`, `grok-4.7-*`, `cursor-grok-4.5-high`. Third-party keys look like `claude-opus-5-thinking-high`, `gpt-5.6-sol-high`.
-- Auth: `agent status` first; when not logged in run `agent login` and ask Jeffrey to approve only the browser page (minimal human step), then continue.
-
-**Claude Code CLI**
-
-- One-shot run: `claude -p "<task>"` (npm global, on PATH; verified v2.1.330). Model via `--model <alias|full name>`; aliases listed by `claude --help` (e.g. `sonnet`, `opus`, `haiku`, `fable`).
-
-**Codex CLI**
-
-- Launcher: `codex` on PATH (npm global `@openai/codex`, verified 0.170.0, `~/.codex/auth.json` logged in). One-shot run: `codex exec -s workspace-write -C <project dir> "<prompt>"`; the sandbox confines shell writes to the workspace. Image generation is a built-in model tool (one call per asset), unaffected by the shell sandbox.
-- **Keep the Qoder-injected `HTTP_PROXY`/`HTTPS_PROXY` env for Codex** (this PC cannot reach OpenAI directly; clearing them — as npm/gradle runs require — makes Codex loop `ERROR: Reconnecting... n/5`). Verified 2026-11-23 on task 339. The same loop appears when the vars are set but the proxy **service itself** is down — Jeffrey controls that app, so on a stalled run past 30 minutes, ask him about it before assuming the model or the task is stuck (2026-11-24: a task-339 Android batch retried for ~1h45m and resumed the moment he reopened the proxy).
-- Model catalog: `codex debug models` (raw JSON); pass the exact slug via `-m <slug>`.
-
-**Model choice — required ask (Jeffrey 2026-11-24)**
-
-For **every** external-CLI dispatch (Cursor, Claude Code, Codex): if Jeffrey's request does not name a model, the agent **must ask him which model before launching**, on a question card that **lists all available options**, enumerated live from the CLI: Cursor `agent models`; Codex `codex debug models`; Claude the `--help` alias list plus full names. Never silently run the CLI default. A recommended option may be marked with a one-line reason; his pick (or his standing instruction, e.g. the Cursor tier policy) wins. Record the chosen model in the task notes/dispatch log.
-
-**Cost policy (Cursor Premium, Jeffrey 2026-11-22)**
-
-- The weekly pool covers Grok/Composer keys — burn it every week; it resets weekly and does not carry.
-- Third-party keys (Claude/GPT/Gemini) bill from the one-time $12 prepaid credit, which dies at cancellation (~Dec 2026): spend credit only on targeted hard third-party sessions, never on volume.
+Qoder-specific part: Qoder injects `HTTP_PROXY`/`HTTPS_PROXY` (a loopback authenticated proxy) into the shell session. **Keep them for every external-CLI run**; npm/gradle/node-test runs clear them. This PC cannot reach OpenAI directly, so clearing the vars makes the CLIs loop `ERROR: Reconnecting... n/5` (verified 2026-11-23). The proxy app itself must also be running — the shared file's stalled-run diagnosis applies.
