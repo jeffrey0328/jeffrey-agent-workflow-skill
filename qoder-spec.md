@@ -1,6 +1,6 @@
 # Qoder spec: dispatch and model selection
 
-Read this only when the current agent app is Qoder. It is the Qoder part of the shared workflow: when 任务台 tasks may be claimed and dispatched, the dispatch chain, and how tier marks pick models.
+Read this only when the current agent app is Qoder. It is the Qoder part of the shared workflow: when 「任务台」 tasks may be claimed and dispatched, the dispatch chain, and how tier marks pick models.
 
 ## Dispatch window
 
