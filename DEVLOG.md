@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-24 14:08 +08
+- 改了什么：agent 面向文件标题与正文英文化（仅语言转换，零语义／规则改动，文件名不改）。`references/cross-reference.md` 标题「# 关联记录 / Cross-reference map」改为「# Cross-reference map」，表头「范围」译 Scope，行内 整篇／模板／指针 译 Whole file／Templates／Pointer，中文说明句译英文，被引用的中文 README 章节名加「」引号保留以便引用仍可解析；`references/project-rules.md` 的 读法 译 how-to-read（line）、验收单元 译 acceptance unit，禁止 作为关键词加反引号保留；`references/delegate-new-chat.md` 的 任务台 作为口头专名加「」引号、纯执行 作为档位令牌加反引号保留。引号内触发语、模板令牌（执行档位：纯执行 等）与样例模板内引用的外部中文章节名按规范原样保留。
+- 为何：Jeffrey 要求全舰队 agent 面向文件标题与正文英文化。
+- 涉及：`references/cross-reference.md`、`references/project-rules.md`、`references/delegate-new-chat.md`、`DEVLOG.md`（本条）。`qoder-spec.md` 的同类修复在 qoder/main 侧另走分支 PR；README 两文件为人用页面不动；SKILL.md 标题本已英文未动；kind.txt 不变。
+
 ## 2026-11-22 01:03 +08
 - 改了什么：跨 skill 复述清成指针。§ Rules, Skills and repos 分类段与 § Agent-specific spec index 归属段只留触发句＋指向边界文件；§ Git workflow 基分支条的存放句改指 check skill rule-norms § Which home；`references/project-rules.md` §1.0 分支存放段改双指针（归属家＋机制家）。
 - 为何：Jeffrey 2026-11-22：不同 skill 里不要有同样的内容和同类内容；复述非必要不要复述；涉及对应 skill 的内容对话里会挂上该 skill，复述大多数情况下毫无意义。

@@ -4,7 +4,7 @@ Use this for **pure execution**: the plan is decided and what is left is carryin
 
 ## When to delegate
 
-Delegate only pure execution. Three cases qualify. Case 3 is the normal one for project work on the 任务台; cases 1 and 2 cover ad-hoc work outside it.
+Delegate only pure execution. Three cases qualify. Case 3 is the normal one for project work on the 「任务台」; cases 1 and 2 cover ad-hoc work outside it.
 
 1. **No thinking needed.** Delegate right away, without comparing Handoff cost, when the task needs no judgment and no plan drawn up beforehand. All of these hold:
    - The edit is already explicit (what to change, where, to what).
@@ -13,7 +13,7 @@ Delegate only pure execution. Three cases qualify. Case 3 is the normal one for 
 2. **Plan decided, Handoff cheaper.** Any other pure execution (plan decided, only carrying it out is left) goes only when writing the Handoff costs clearly less than doing the work yourself. Estimate both first.
    - If you already know the exact edits, or the Handoff would have to spell out every step, path, and check, the Handoff is about as much work as the task (or more). Do it yourself.
    - Mechanical work with a short Handoff (copy, move, rename, bulk edit, run and report) goes.
-3. **A 任务台 task tagged 纯执行.** Delegate right away, without comparing Handoff cost: the advanced model already made the decisions, wrote the Handoff (`.stride/<task id>/plan.md`) and the script checks (`checks.json`) when it split the work, so the cost was paid there. The tag and its rules are `stride-workbench` § Handoff and checks. A tagged task without a Handoff is not delegated until the Handoff is written.
+3. **A 「任务台」 task tagged `纯执行`.** Delegate right away, without comparing Handoff cost: the advanced model already made the decisions, wrote the Handoff (`.stride/<task id>/plan.md`) and the script checks (`checks.json`) when it split the work, so the cost was paid there. The tag and its rules are `stride-workbench` § Handoff and checks. A tagged task without a Handoff is not delegated until the Handoff is written.
 
 Judgment calls, design, and skill edits are not pure execution. The parent does them, whatever the Handoff size.
 
@@ -45,7 +45,7 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 
 ## Stride tasks: one chat per task
 
-Every 任务台 task runs in a new chat of its own. One **main chat** drives the progress: it claims tasks on the board, opens the task chats, and does the 任务台 ticking and submission; it does not execute tasks itself. The task chat owns execution, checks and submission; feedback on the same task returns to the same chat until acceptance. The execution details — tier mark, handoff prerequisite, opening the chat, model selection, watching to the turn end and verifying — are agent-specific and live in the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow — pick a ready task, claim, callbacks, wrap-up, merge on acceptance — is `stride-workbench` `references/dispatch.md`.
+Every 「任务台」 task runs in a new chat of its own. One **main chat** drives the progress: it claims tasks on the board, opens the task chats, and does the 「任务台」 ticking and submission; it does not execute tasks itself. The task chat owns execution, checks and submission; feedback on the same task returns to the same chat until acceptance. The execution details — tier mark, handoff prerequisite, opening the chat, model selection, watching to the turn end and verifying — are agent-specific and live in the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow — pick a ready task, claim, callbacks, wrap-up, merge on acceptance — is `stride-workbench` `references/dispatch.md`.
 
 ## Agent-specific procedure
 
