@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-24 14:02 +08
+- 改了什么：`references/external-cli-dispatch.md` 新增 § Progress watchdog：外部命令行派单运行期间每半小时主动查一次进度；连续运行半小时未完成、无回调无通知就主动探一次（日志 mtime、进程是否还在、预期副作用是否出现），防进程被静默杀掉；静默日志不等于死亡，探明卡住走代理诊断。记忆条目整条撤销前的有效事实并入本文件：Claude Code 节补通道禁探测规则（apinebula.ai 禁探针/压测/身份检测，403 报告由 Jeffrey 选），Codex 节补计费通道（他的 OpenAI/ChatGPT auth），§ Cost policy 补订阅全貌（Premium $30/月、约 2026-12 退订、周池 4× Plus、$12 信用分配计划、千问真空期联动）。两份 README 功能条同步看门狗。
+- 为何：Jeffrey 2026-11-24：流程进了工作流记忆就不用留了；跑命令行用别家 API 都可能被静默杀掉，必须每半小时查一次进度，半小时没做完没回调没通知就主动查。
+- 涉及：`references/external-cli-dispatch.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；记忆侧 reference-cursor-cli／reference-codex-cli／feedback-claude-code-proxy 三条目删除、索引与交叉链接改指本文件（config 仓库）；cross-reference 无文件/被引标题增删，不变；kind.txt 不变。
+
 ## 2026-11-24 13:52 +08
 - 改了什么：`qoder-spec.md` § External CLI dispatch 收缩为指针＋Qoder 专属细节：三个命令行的完整派单流程（触发词、命令、模型必问、代理处理、成本策略）已迁到主干共享文件 `references/external-cli-dispatch.md`（PR #25），spec 只留「Qoder 向 shell 会话注入 `HTTP_PROXY`/`HTTPS_PROXY`（回环认证代理），外部命令行派单必须保留、npm/gradle/node-test 运行清除」这一宿主专属事实。`references/cross-reference.md` qoder-spec 行组 Cites 加共享文件指针。
 - 为何：Jeffrey 2026-11-24 指示把三个命令行派单流程迁进本 skill 共享部分（选定共享参考文件落点），共享迁移合入后按「不复述」规矩把 spec 侧收缩为指针。
