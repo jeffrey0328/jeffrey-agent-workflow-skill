@@ -44,6 +44,14 @@ Records **who references each tracked file** and whether the reference is to the
 | `<agent>-spec.md` on each agent's base branch | § Agent-specific procedure (contract); each spec carries its own execution details |
 | **Cites:** `SKILL.md` § Agent-specific spec index; sibling `jeffrey-agent-check-skill/references/content-boundaries.md` § Where agent-specific content lives; `stride-workbench` `references/dispatch.md` (board flow) | Pointer |
 
+### external-cli-dispatch.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Rules, Skills and repos route row + § Layout | Whole file |
+| `README.md` / `README-EN.md` (Features / How to use / Common changes / 「功能介绍」/「怎么用」/「常见改动」) | Whole file |
+| `<agent>-spec.md` on each agent's base branch (external-CLI section) | Pointer to the shared flows; the spec keeps only host-specific details |
+| **Cites:** sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Agent-app names (dispatch-target exemption); the current agent app's spec (host-injected proxy env) | Pointer |
+
 ## examples/
 
 ### agent-adapter.md
