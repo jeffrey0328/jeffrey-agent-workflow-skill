@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-24 14:08 +08
+- 改了什么：agent 面向文件标题与正文英文化（仅语言转换，零语义／规则改动，文件名不改）。`references/cross-reference.md` 标题「# 关联记录 / Cross-reference map」改为「# Cross-reference map」，表头「范围」译 Scope，行内 整篇／模板／指针 译 Whole file／Templates／Pointer，中文说明句译英文，被引用的中文 README 章节名加「」引号保留以便引用仍可解析；`references/project-rules.md` 的 读法 译 how-to-read（line）、验收单元 译 acceptance unit，禁止 作为关键词加反引号保留；`references/delegate-new-chat.md` 的 任务台 作为口头专名加「」引号、纯执行 作为档位令牌加反引号保留。引号内触发语、模板令牌（执行档位：纯执行 等）与样例模板内引用的外部中文章节名按规范原样保留。
+- 为何：Jeffrey 要求全舰队 agent 面向文件标题与正文英文化。
+- 涉及：`references/cross-reference.md`、`references/project-rules.md`、`references/delegate-new-chat.md`、`DEVLOG.md`（本条）。`qoder-spec.md` 的同类修复在 qoder/main 侧另走分支 PR；README 两文件为人用页面不动；SKILL.md 标题本已英文未动；kind.txt 不变。
+
 ## 2026-11-24 08:53 +08
 - 改了什么：`qoder-spec.md` § External CLI dispatch 标题扩为 (Cursor, Claude Code, Codex)；新增 Codex 通道（`codex exec -s workspace-write -C <项目> "<prompt>"`，0.170.0 实测；必须保留 Qoder 注入的代理变量否则重连失败；出图走内置图像工具；模型目录 `codex debug models`、`-m` 传 slug）；Claude 补 `--model` 别名说明；新增「模型必问」规则：凡 CLI 派单 Jeffrey 未点名模型，启动前必须问题卡询问且列全可用选项（Cursor `agent models`／Codex `codex debug models`／Claude `--help` 别名＋全名），不许静默用默认。
 - 为何：Jeffrey 2026-11-24 指示「以后所有使用 cli 调用其他 agent，如果没有说模型，都必须询问使用什么模型，询问需要把可用的选项都列出来」；Codex 通道与代理坑为 2026-11-23 任务 339 派单实测所得。
@@ -9,7 +14,6 @@
 - 改了什么：`qoder-spec.md` 新增 § External CLI dispatch (Cursor and Claude Code)：固化两条触发语——「使用 cursor 跑 <模型> 执行 <任务>」走 Cursor CLI（`%LOCALAPPDATA%\cursor-agent\agent.cmd -p --trust … --model <key>`，cwd 设到目标项目；模型键先 `agent models` 查不许猜；未登录跑 `agent login` 只请 Jeffrey 点浏览器授权），「用 claude」走 Claude Code CLI（`claude -p`，npm 全局）。附 Cursor Premium 费用纪律：周池只烧 Grok/Composer 且每周清零、$12 第三方信用只用于定向硬会话不跑量。两条流程当日在本机实测通过（Cursor 已登录、composer-2.5 一次性执行 OK；claude 2.1.330 端到端 OK）。
 - 为何：Jeffrey 2026-11-22 指示：能固定的流程固定进工作流程，此内容属当前 agent 专属；他说触发语时代理直接执行，他本人从不手敲命令。
 - 涉及：`qoder-spec.md`、`DEVLOG.md`。README 为人用页面、skill 职责未变不同步；无 references／scripts／examples 增删，cross-reference 不变；kind.txt 不变。
-
 
 ## 2026-11-22 14:57 +08
 - 改了什么：新增全局规则 § Installing external skills and plugins：安装任何外部 skill 或插件时，首次安装先查当前 Agent 怎么适配（读本应用规范、验证安装真的可用），把验证过的适配与安装流程写进记忆（一项一条）；之后安装同一项直接按记忆里的流程，不再重查，除非 Jeffrey 反馈有问题；反馈有问题就重新查适配，新流程安装成功后才更新对应记忆条目。两份 README 的简介、功能条、怎么用表、常见改动表同步。
