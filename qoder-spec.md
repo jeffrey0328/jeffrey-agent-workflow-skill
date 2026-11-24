@@ -42,7 +42,7 @@ Qoder opens task chats programmatically with the built-in session tools; the dee
 
 The contract in `references/delegate-new-chat.md` § Agent-specific procedure still applies: open once per chat, a quiet transcript while running is normal, and the watcher finds the chat by its opening time.
 
-## External CLI dispatch (Cursor and Claude Code)
+## External CLI dispatch (Cursor, Claude Code, Codex)
 
 Jeffrey 2026-11-22. Trigger phrases: **「使用 cursor 跑 <模型> 执行 <任务>」** dispatches through the Cursor CLI; **「用 claude」/「使用 claude 执行 <任务>」** through the Claude Code CLI. Jeffrey never types CLI commands himself — the agent runs them. Files and images are forwarded as absolute paths inside the prompt. Both flows verified end-to-end on 2026-11-22.
 
@@ -55,7 +55,17 @@ Jeffrey 2026-11-22. Trigger phrases: **「使用 cursor 跑 <模型> 执行 <任
 
 **Claude Code CLI**
 
-- One-shot run: `claude -p "<task>"` (npm global, on PATH; verified v2.1.330).
+- One-shot run: `claude -p "<task>"` (npm global, on PATH; verified v2.1.330). Model via `--model <alias|full name>`; aliases listed by `claude --help` (e.g. `sonnet`, `opus`, `haiku`, `fable`).
+
+**Codex CLI**
+
+- Launcher: `codex` on PATH (npm global `@openai/codex`, verified 0.170.0, `~/.codex/auth.json` logged in). One-shot run: `codex exec -s workspace-write -C <project dir> "<prompt>"`; the sandbox confines shell writes to the workspace. Image generation is a built-in model tool (one call per asset), unaffected by the shell sandbox.
+- **Keep the Qoder-injected `HTTP_PROXY`/`HTTPS_PROXY` env for Codex** (this PC cannot reach OpenAI directly; clearing them — as npm/gradle runs require — makes Codex loop `ERROR: Reconnecting... n/5`). Verified 2026-11-23 on task 339.
+- Model catalog: `codex debug models` (raw JSON); pass the exact slug via `-m <slug>`.
+
+**Model choice — required ask (Jeffrey 2026-11-24)**
+
+For **every** external-CLI dispatch (Cursor, Claude Code, Codex): if Jeffrey's request does not name a model, the agent **must ask him which model before launching**, on a question card that **lists all available options**, enumerated live from the CLI: Cursor `agent models`; Codex `codex debug models`; Claude the `--help` alias list plus full names. Never silently run the CLI default. A recommended option may be marked with a one-line reason; his pick (or his standing instruction, e.g. the Cursor tier policy) wins. Record the chosen model in the task notes/dispatch log.
 
 **Cost policy (Cursor Premium, Jeffrey 2026-11-22)**
 
