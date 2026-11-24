@@ -148,6 +148,7 @@ Read **one** reference per task (Grep `^## ` and read only the needed section); 
 | Project rules, AGENTS.md, agent-specific adapter files, the project rules directory. Projects keep neutral `AGENTS.md` + `.agents/`; agent-specific files only for content that agent alone needs (`§1.0`) | `references/project-rules.md` |
 | Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
 | Hand pure execution or a Stride task to a new chat (open it, watch it) | `references/delegate-new-chat.md` |
+| Run a task through an external CLI — 「使用 cursor 跑…」/「用 claude」/「用codex…」(Cursor, Claude Code, Codex as dispatch targets) | `references/external-cli-dispatch.md` |
 | Create or edit a Skill (shape, README, companions) | `/jeffrey-agent-check-skill` |
 
 Routine UE C++ gameplay goes to `jeffrey-ue-dev-skill`, not here.
@@ -174,7 +175,7 @@ These are global commands, not part of any skill. Run them directly.
 | `README-EN.md` | English README; top link jumps to Chinese |
 | `DEVLOG.md` | 更新日志（全中文）：最新在前，每条 改了什么 / 为何 / 涉及 |
 | `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, pull requests, Rule vs Skill triage |
-| `references/` | `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`, `cross-reference.md` (关联记录) |
+| `references/` | `project-rules.md`, `repo-exploration.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `cross-reference.md` (关联记录) |
 | `examples/` | `agent-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
 | `kind.txt` | Rewrite policy: one line `演进` or `底本` |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
