@@ -48,6 +48,8 @@ Every external-CLI dispatch runs on another provider's API, and the process can 
 
 ## Proxy env (all three CLIs)
 
+**System proxy by default (Jeffrey 2026-11-25):** every external-CLI run uses the machine's system proxy by default — never run these CLIs direct unless Jeffrey explicitly says so.
+
 - **Keep the `HTTP_PROXY`/`HTTPS_PROXY` env the host session injects** for every external-CLI run on a proxied machine; clearing them (as npm/gradle/node-test runs require) makes the CLI loop `ERROR: Reconnecting... n/5` then time out. Rule of thumb: npm/gradle/node-test runs clear the proxy vars; CLI dispatch keeps them. Which env the host injects is app-specific — read the current agent app's spec.
 - **Right env vars are not enough — the proxy app itself must be running.** The same reconnect loop appears when the vars are set but the proxy service is down. On a stalled run, check the log mtime first (is it advancing?); past 30 minutes, ask Jeffrey whether the proxy app is up before concluding the model or the task is stuck. A stalled session is not dead: it resumes on its own the moment the proxy returns — no re-dispatch needed (verified 2026-11-24: a batch retried ~1h45m and finished normally after he reopened the proxy).
 
