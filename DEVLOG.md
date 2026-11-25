@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-25 06:18 +08
+- 改了什么：`references/external-cli-dispatch.md` § Model choice 扩为 § Dispatch choices — required ask：Jeffrey 要求用 Cursor／Claude Code／Codex 命令行时，启动前一卡问齐三件事（已说定的不再问）——① 模型（列全可选，实时枚举）；② 思考档位（Cursor 编在模型键的 `-thinking-high`/`-high` 变体；Codex `-c model_reasoning_effort`，实测其 config.toml 默认 high；Claude Code `--effort low|medium|high|xhigh|max`，实测 --help）；③ 转发方式（原文转发：只把要转发的问题原样发过去；优化后转发：先理解再重写成简洁易懂的指令，不罗嗦，省磨损和输入费，要求与约束一条不丢、不加范围）。三项选择记入派单日志；续跑同会话不重新触发。文内 model-ask 措辞统一为 required-ask；两份 README 功能条与怎么用表同步（并补额度用尽规则概述）。
+- 为何：Jeffrey 2026-11-25 指示：跑各家 agent cli 除了问模型还要问思考档位、问原文转发还是优化后转发；并澄清范围是他要求用这些命令行的场景，不是任务台派单。
+- 涉及：`references/external-cli-dispatch.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；被引标题 § Model choice 改名，已 grep 全舰队与记忆无 § 级引用，cross-reference 按整文件记无需改；kind.txt 不变。
+
 ## 2026-11-25 03:30 +08
 - 改了什么：`references/external-cli-dispatch.md` § Codex CLI 新增「额度用尽」条：运行因用量/额度上限停下时先读命令行提示的额度恢复时间——5 小时内：记下时间告知 Jeffrey，等到点后用 `codex exec resume --last …` 续跑同一会话，不废弃任务、不另开新会话，该等待是计划内暂停、看门狗不按卡住探测；超过 5 小时：不干等，弹卡问 Jeffrey 三选一（改派 Cursor CLI／改派 Claude Code CLI／当前 agent 对话自己做完），改派其他命令行走新派单的模型必问规则。
 - 为何：Jeffrey 2026-11-25 指示：codex 额度用尽了按照提示的时间之后再继续；补充：提示时间大于 5 小时再问我用 cursor 还是 claudecode 还是直接当前 agent 对话完成。

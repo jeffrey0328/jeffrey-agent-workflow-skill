@@ -2,9 +2,17 @@
 
 Run a task through an external tool's command line instead of a chat session. Jeffrey never types CLI commands himself — the agent runs them. Trigger phrases: **「使用 cursor 跑 <模型> 执行 <任务>」** (Cursor CLI), **「用 claude」/「使用 claude 执行 <任务>」** (Claude Code CLI), **「用codex cli…」/「用codex…」**(Codex CLI). Files and images are forwarded as absolute paths inside the prompt. The CLI names here are dispatch targets, not the host agent app — the naming exemption is `jeffrey-agent-check-skill` `references/skill-authoring.md` § Agent-app names. Any agent app with a shell can follow this file; host-specific details (e.g. which proxy env the host session injects) live in that app's spec.
 
-## Model choice — required ask (Jeffrey 2026-11-24)
+## Dispatch choices — required ask (Jeffrey 2026-11-24/25)
 
-For **every** external-CLI dispatch: if Jeffrey's request does not name a model, the agent **must ask him which model before launching**, on a question card that **lists all available options**, enumerated live from the CLI: Cursor `agent models`; Codex `codex debug models`; Claude Code the `--help` alias list plus full names. Never silently run the CLI default. A recommended option may be marked with a one-line reason; his pick (or his standing instruction, e.g. the Cursor tier policy) wins. Record the chosen model in the task notes/dispatch log. Resuming an existing session (same model) does not re-trigger the ask — it binds new dispatches.
+Whenever Jeffrey asks the agent to run one of these CLIs (the trigger phrases above), settle **three choices before launching**. Whatever his request already states is settled — never re-ask it; the rest go on **one question-card round** (batched, not serial):
+
+1. **Model** — if not named, ask on a card that **lists all available options**, enumerated live from the CLI: Cursor `agent models`; Codex `codex debug models`; Claude Code the `--help` alias list plus full names. Never silently run the CLI default.
+2. **Thinking level** — ask which effort/reasoning level, listing what the chosen model/CLI offers: Cursor encodes it in the model key (the `-thinking-high` / `-high` variants in `agent models`); Codex `-c model_reasoning_effort="<level>"` (the config default sits in `~/.codex/config.toml`); Claude Code `--effort <low|medium|high|xhigh|max>`.
+3. **Forwarding mode** — ask verbatim or rewritten:
+   - **Verbatim (原文转发):** send only the question/content he wants forwarded, exactly as he wrote it — nothing added around it.
+   - **Rewritten (优化后转发):** first understand his message, then rewrite what he wants done into concise wording a model parses easily — no verbosity — to cut interpretation loss and input cost. Keep every requirement and constraint, add no scope. (Cursor's single-line prompt + instruction-file pattern still carries the rewritten brief.)
+
+A recommended option may be marked with a one-line reason; his pick (or his standing instruction, e.g. the Cursor tier policy) wins. Record the three choices in the task notes/dispatch log. Resuming an existing session (same model) does not re-trigger the ask — it binds new runs.
 
 ## Cursor CLI
 
@@ -28,10 +36,10 @@ For **every** external-CLI dispatch: if Jeffrey's request does not name a model,
 
 - Launcher: `codex` on PATH (npm global `@openai/codex`, `~/.codex/auth.json` holds the login). Billing channel: his OpenAI/ChatGPT auth — not the Cursor pool, not the Qianwen plan. One-shot run: `codex exec -s workspace-write -C <project dir> "<prompt>"`; the sandbox confines shell writes to the workspace. `-m <slug>` picks the model, `-c key=value` gives TOML overrides; subcommands: resume / fork / review / queue. Image generation is a built-in model tool (one call per asset), unaffected by the shell sandbox.
 - Model catalog: `codex debug models` (raw JSON slugs); pass the exact slug via `-m`.
-- **Resume** (verified 2026-11-24): `codex exec resume --last -i <img>… -c sandbox_mode="workspace-write" -c model="<slug>" "<prompt>"` continues the newest session in cwd — run with cwd = target project (resume filters by cwd). Resume does **not** accept `-s`, `-C` or `-m` (exit 2); use `-c` overrides. `-i` attaches reference images to the resumed prompt — the mechanism for fidelity reworks. Same session/model, so the model-ask rule is not re-triggered.
+- **Resume** (verified 2026-11-24): `codex exec resume --last -i <img>… -c sandbox_mode="workspace-write" -c model="<slug>" "<prompt>"` continues the newest session in cwd — run with cwd = target project (resume filters by cwd). Resume does **not** accept `-s`, `-C` or `-m` (exit 2); use `-c` overrides. `-i` attaches reference images to the resumed prompt — the mechanism for fidelity reworks. Same session/model, so the required-ask rule is not re-triggered.
 - **Quota exhausted (Jeffrey 2026-11-24/25).** When a run stops on a usage/quota limit, the CLI prints when the quota resets. Read that reset time first:
   - **Within 5 hours:** note the time, tell Jeffrey, wait until then, and continue the same session with `codex exec resume --last …`. Do not abandon the task or open a fresh session. This wait is a scheduled pause, not a stalled run — the progress watchdog does not probe it as a stall.
-  - **More than 5 hours away:** do not just wait — ask Jeffrey on a question card with three options: dispatch through the Cursor CLI, dispatch through the Claude Code CLI, or the current agent chat completes the task itself. His pick wins; a switch to another CLI is a new dispatch (the model-ask rule applies).
+  - **More than 5 hours away:** do not just wait — ask Jeffrey on a question card with three options: dispatch through the Cursor CLI, dispatch through the Claude Code CLI, or the current agent chat completes the task itself. His pick wins; a switch to another CLI is a new run (the required-ask rule applies).
 - **Sandbox vs Gradle** (verified 2026-11-24): `-s workspace-write` denies writes outside the project tree, so a Gradle build dies during startup — before compiling or testing — failing to load its native library. That is the harness, not the code. `--add-dir` does **not** fix it (tested in both MSYS and Windows path forms). Any isolated Codex **build/test checker** must launch with `codex exec -s danger-full-access`, keeping the proxy env, or it reports a false FAIL. Add `--rerun-tasks` to the test invocation: without it Gradle answers `UP-TO-DATE` and silently reuses the implementation session's results, so the "independent" check is not independent.
 
 ## Progress watchdog (Jeffrey 2026-11-24)
