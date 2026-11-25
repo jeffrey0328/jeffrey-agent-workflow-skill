@@ -1,8 +1,8 @@
 # DEVLOG
 
 ## 2026-11-25 03:30 +08
-- 改了什么：`references/external-cli-dispatch.md` § Codex CLI 新增「额度用尽」条：运行因用量/额度上限停下时，记下命令行提示的额度恢复时间并告知 Jeffrey，等到点后用 `codex exec resume --last …` 续跑同一会话，不废弃任务、不另开新会话；该等待是计划内暂停，看门狗不按卡住探测。
-- 为何：Jeffrey 2026-11-25 指示：codex 额度用尽了按照提示的时间之后再继续。
+- 改了什么：`references/external-cli-dispatch.md` § Codex CLI 新增「额度用尽」条：运行因用量/额度上限停下时先读命令行提示的额度恢复时间——5 小时内：记下时间告知 Jeffrey，等到点后用 `codex exec resume --last …` 续跑同一会话，不废弃任务、不另开新会话，该等待是计划内暂停、看门狗不按卡住探测；超过 5 小时：不干等，弹卡问 Jeffrey 三选一（改派 Cursor CLI／改派 Claude Code CLI／当前 agent 对话自己做完），改派其他命令行走新派单的模型必问规则。
+- 为何：Jeffrey 2026-11-25 指示：codex 额度用尽了按照提示的时间之后再继续；补充：提示时间大于 5 小时再问我用 cursor 还是 claudecode 还是直接当前 agent 对话完成。
 - 涉及：`references/external-cli-dispatch.md`、`DEVLOG.md`（本条）；无文件/被引标题增删，cross-reference 不变；README 功能条为概述不逐条列规则，无需改；kind.txt 不变。
 
 ## 2026-11-24 14:02 +08
