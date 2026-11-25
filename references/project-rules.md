@@ -350,6 +350,10 @@ When the user asks to migrate, or rules already live in a **monolithic adapter f
 
 ---
 
+## 8.5 Writer model (Jeffrey 2026-11-25)
+
+Project rule files (`AGENTS.md`, `.mdc`, adapter files) are created and updated by the top `Claude` model through the `claude` CLI, never by flash-tier models; the change takes effect only after Jeffrey approves it. The content-boundary and language checks in this file and in `jeffrey-agent-check-skill` apply to that writer as to any other.
+
 ## 9. Updating existing rules
 
 1. Read the current `AGENTS.md` / satellite / `.mdc` and matched project docs **before** editing.
@@ -429,3 +433,16 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 | Large repo exploration | `repo-exploration.md` |
 | Adapter file template | `../examples/agent-adapter.md` |
 | Copyable `.mdc` bootstrap (glob-rules fallback) | `../examples/project-rule-bootstrap.mdc` |
+
+## 12. Acceptance and maintenance practices (Jeffrey 2026-11-25)
+
+- **Check scripts are read-only to the worker.** The acceptance script is written before implementation (by the `decompose` tier) and locked; a merge fails if the worker's branch changed it.
+- **A new script must fail first.** Before use, run it against an empty or deliberately wrong implementation; it must fail. A script that passes anything is not a criterion.
+- **Failure triage before retry.** Classify every acceptance failure as code, environment or spec. Only code failures count toward the two rounds that trigger `fallback`; environment failures get the environment fixed, spec failures go back to `rework`.
+- **Testable but hard may go up early.** A pure-execution task whose acceptance is objectively testable, but whose repeated failures come from implementation difficulty (not from the script), may be re-marked `执行档位：高级` and handled on the `advanced` tier right away, without waiting out the two rounds; tell Jeffrey why the mark changed.
+- **Verification runs isolated.** Build and test verification runs in a fresh session of its own — clean context, separate from the implementation session it checks; the main chat receives only the result.
+- **Regression is cumulative.** Each task's acceptance script joins the project's full suite; the full suite runs before every merge.
+- **Interaction and design batches are capped.** When one task has run about five annotation batches, close it; remaining feedback is re-split as maintenance tasks.
+- **Accepted work is frozen on re-split.** A re-decomposition touches only not-yet-started tasks; accepted tasks reopen only when explicitly marked invalid; the re-split ships as an old-versus-new diff for Jeffrey to confirm before it takes effect.
+- **Memory entries carry scope and date.** When an agent decides by past judgment, it names the entry or decision record it relied on, so Jeffrey can correct the wrong analogy afterwards.
+- **Record every dispatch.** Model used, rounds of revision, whether fallback ran; Jeffrey reviews the data monthly and adjusts tier values from it, not from impression.

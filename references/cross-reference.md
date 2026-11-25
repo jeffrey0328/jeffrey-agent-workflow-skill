@@ -25,6 +25,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `README.md` / `README-EN.md` (Rules, Skills and repos / 「规则、Skill 和仓库」) | Whole file |
 | sibling `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage (heuristic) + § Rule creation workflow | §1.1.1 |
 | sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Positive / negative norms | § Writing norms |
+| `references/tier-models.md` § Fallback (failure triage before fallback) | § 12 Acceptance and maintenance practices |
 | **Cites:** `examples/agent-adapter.md`, `examples/project-rule-bootstrap.mdc` | Templates |
 
 ### repo-exploration.md
@@ -42,15 +43,39 @@ Records **who references each tracked file** and whether the reference is to the
 | `README.md` / `README-EN.md` (Workflow / Pure execution / 「工作流程」/「纯执行」/「常见改动」) | Whole file |
 | `stride-workbench` `references/dispatch.md` (intro + § What to do) + `references/workflow.md` § Handoff and checks › Dispatch | Points to the app spec via § Agent-specific procedure (pointer) |
 | `<agent>-spec.md` on each agent's base branch | § Agent-specific procedure (contract); each spec carries its own execution details |
-| **Cites:** `SKILL.md` § Agent-specific spec index; sibling `jeffrey-agent-check-skill/references/content-boundaries.md` § Where agent-specific content lives; `stride-workbench` `references/dispatch.md` (board flow) | Pointer |
+| **Cites:** `SKILL.md` § Agent-specific spec index + § Updating skills / § Pull requests (Steps › Finish); `references/tier-models.md` § Switching models (intro); sibling `jeffrey-agent-check-skill/references/content-boundaries.md` § Where agent-specific content lives; `stride-workbench` `references/dispatch.md` (board flow) | Pointer |
 
 ### external-cli-dispatch.md
 | Referenced by | Scope |
 |---------------|------|
 | `SKILL.md` § Rules, Skills and repos route row + § Layout | Whole file |
+| `SKILL.md` § Git workflow (project trunk content: merge the trunk in before cutting) | § Branch discipline |
 | `README.md` / `README-EN.md` (Features / How to use / Common changes / 「功能介绍」/「怎么用」/「常见改动」) | Whole file |
-| `<agent>-spec.md` on each agent's base branch (external-CLI section) | Pointer to the shared flows; the spec keeps only host-specific details |
-| **Cites:** sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Agent-app names (dispatch-target exemption); the current agent app's spec (host-injected proxy env) | Pointer |
+| `<agent>-spec.md` on each agent's base branch (external-CLI section; Model selection) | Pointer to the shared flows; § Dispatch choices + § Worker context; the spec keeps only host-specific details |
+| `references/tier-models.md` | § Dispatch choices (CLI list, thinking level and forwarding mode asked) |
+| **Cites:** sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Agent-app names (dispatch-target exemption); the current agent app's spec (host-injected proxy env); `SKILL.md` § Git workflow + § Pull requests (§ Branch discipline) + § Start of conversation (§ Worker context: synced checkout before pointing a worker at it) + § Unrelated input › Every new chat is announced (§ Worker context: a new session is logged and told); `stride-workbench` § Handoff and checks (§ Worker context reading list: acceptance evidence); `references/tier-models.md` (§ Dispatch choices: configured tier settles the model) + § Fallback (§ Codex CLI: no quota card for `design`; § Worker context: a model switch opens a new session) + § Values (§ Cost policy: gap-period tier changes); `references/external-worker.md` (§ Worker context: first line of the brief); `jeffrey-agent-check-skill` authoring spec and check gate (§ Worker context reading list) | Pointer |
+
+### external-worker.md
+| Referenced by | Scope |
+|---------------|------|
+| `references/external-cli-dispatch.md` § Worker context (first line of every brief, by absolute path) | Whole file |
+| `SKILL.md` § Layout | Whole file |
+| `README.md` / `README-EN.md` (Features / Common changes / 「功能介绍」/「常见改动」) | Whole file |
+
+### tier-models.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Workflow step 3 + § Layout | Whole file; step 3 also § Switching models |
+| `SKILL.md` § Workflow › When a judgment comes up (host asks the advanced tier) | § Switching models |
+| `SKILL.md` § Memory updates › Memory writer (effective `advanced` model) | Whole file |
+| `SKILL.md` § Git workflow (first creation of `<agent>/main`) | § New-project ask |
+| `references/delegate-new-chat.md` intro (executor is a new chat, never a subagent) | § Switching models |
+| `references/external-cli-dispatch.md` § Dispatch choices | Whole file |
+| `references/external-cli-dispatch.md` § Codex CLI (quota card skips `design`) + § Worker context (model switch → new session) | § Fallback |
+| `references/external-cli-dispatch.md` § Cost policy (gap-period tier changes go on the card) | § Values |
+| `README.md` / `README-EN.md` (Features / Common changes / 「功能介绍」/「常见改动」) | Whole file |
+| `<agent>-spec.md` on each agent's base branch (Model selection) | Whole file; § Fallback from the dispatch steps; § Switching models from the subagent-pinning status |
+| **Cites:** `SKILL.md` § Agent-specific spec index (§ Switching models: subagent pinning per app) + § Updating skills; `references/external-cli-dispatch.md` § Dispatch choices (CLI list, thinking level and forwarding mode asked); `references/project-rules.md` § Acceptance and maintenance practices (failure triage before fallback) | Pointer |
 
 ## examples/
 
