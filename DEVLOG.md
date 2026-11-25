@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-25 03:30 +08
+- 改了什么：`references/external-cli-dispatch.md` § Codex CLI 新增「额度用尽」条：运行因用量/额度上限停下时，记下命令行提示的额度恢复时间并告知 Jeffrey，等到点后用 `codex exec resume --last …` 续跑同一会话，不废弃任务、不另开新会话；该等待是计划内暂停，看门狗不按卡住探测。
+- 为何：Jeffrey 2026-11-25 指示：codex 额度用尽了按照提示的时间之后再继续。
+- 涉及：`references/external-cli-dispatch.md`、`DEVLOG.md`（本条）；无文件/被引标题增删，cross-reference 不变；README 功能条为概述不逐条列规则，无需改；kind.txt 不变。
+
 ## 2026-11-24 14:02 +08
 - 改了什么：`references/external-cli-dispatch.md` 新增 § Progress watchdog：外部命令行派单运行期间每半小时主动查一次进度；连续运行半小时未完成、无回调无通知就主动探一次（日志 mtime、进程是否还在、预期副作用是否出现），防进程被静默杀掉；静默日志不等于死亡，探明卡住走代理诊断。记忆条目整条撤销前的有效事实并入本文件：Claude Code 节补通道禁探测规则（apinebula.ai 禁探针/压测/身份检测，403 报告由 Jeffrey 选），Codex 节补计费通道（他的 OpenAI/ChatGPT auth），§ Cost policy 补订阅全貌（Premium $30/月、约 2026-12 退订、周池 4× Plus、$12 信用分配计划、千问真空期联动）。两份 README 功能条同步看门狗。
 - 为何：Jeffrey 2026-11-24：流程进了工作流记忆就不用留了；跑命令行用别家 API 都可能被静默杀掉，必须每半小时查一次进度，半小时没做完没回调没通知就主动查。
