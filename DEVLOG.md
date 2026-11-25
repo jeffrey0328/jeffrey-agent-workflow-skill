@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-25 06:25 +08
+- 改了什么：`references/external-cli-dispatch.md` § Proxy env 节首新增默认规则：三个外部命令行联网默认走系统代理，除非 Jeffrey 明说直连；原有「保留宿主注入的代理环境变量」「代理应用本身必须开着」两条细则顺延其下。
+- 为何：Jeffrey 2026-11-25 指示：使用这些网络要默认使用系统代理。
+- 涉及：`references/external-cli-dispatch.md`、`DEVLOG.md`（本条）；无文件/被引标题增删，cross-reference 不变；README 功能条已概述代理保留，默认走系统代理属同一节细则不另列，无需改；kind.txt 不变。
+
 ## 2026-11-25 06:18 +08
 - 改了什么：`references/external-cli-dispatch.md` § Model choice 扩为 § Dispatch choices — required ask：Jeffrey 要求用 Cursor／Claude Code／Codex 命令行时，启动前一卡问齐三件事（已说定的不再问）——① 模型（列全可选，实时枚举）；② 思考档位（Cursor 编在模型键的 `-thinking-high`/`-high` 变体；Codex `-c model_reasoning_effort`，实测其 config.toml 默认 high；Claude Code `--effort low|medium|high|xhigh|max`，实测 --help）；③ 转发方式（原文转发：只把要转发的问题原样发过去；优化后转发：先理解再重写成简洁易懂的指令，不罗嗦，省磨损和输入费，要求与约束一条不丢、不加范围）。三项选择记入派单日志；续跑同会话不重新触发。文内 model-ask 措辞统一为 required-ask；两份 README 功能条与怎么用表同步（并补额度用尽规则概述）。
 - 为何：Jeffrey 2026-11-25 指示：跑各家 agent cli 除了问模型还要问思考档位、问原文转发还是优化后转发；并澄清范围是他要求用这些命令行的场景，不是任务台派单。
