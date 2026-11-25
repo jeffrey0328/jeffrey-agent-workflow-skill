@@ -1,0 +1,106 @@
+# Tier models: tier → model configuration
+
+Which model fills each workflow tier, how the configuration is layered, how a new project picks its values, and the checks run before every dispatch (Jeffrey's workflow review, 2026-11-25). Paths, the model-pool enumeration and the call that starts a run on a model are app-specific: read the current agent app's spec (`SKILL.md` § Agent-specific spec index).
+
+| When | Read |
+| --- | --- |
+| Picking the model for any tier | § Tier set, § Values |
+| Opening a main chat | § Tier set (`host`), § Host |
+| First creation of `<agent>/main` in a project | § New-project ask |
+| Before every dispatch | § Pre-dispatch checks |
+| Two failed acceptance rounds | § Fallback |
+| Work needs another model or tier | § Switching models |
+
+## Tier set
+
+This table is the authoritative key set. Every global file carries exactly these seven keys.
+
+| Key | Tier | Duty | Recommendation ① |
+| --- | --- | --- | --- |
+| `host` | 调度 | The main chat itself: dispatches tasks, attributes failures, judges whether a question goes to Jeffrey, matches past memory, triggers a re-split | Sonnet 5.5 — the review's pick as the strongest judgment model. It must be in the app's pool; if it is not, Jeffrey picks on the card and the agent never substitutes one |
+| `decompose` | 拆解 | First split of the work into tasks, including the design of the acceptance scripts | Opus 5.5 through the `claude` CLI |
+| `rework` | 小重拆 | Small re-splits during maintenance, when a split turns out wrong | Sonnet 5.5 through the `claude` CLI |
+| `advanced` | 高级 | Tasks marked `执行档位：高级`, including design restoration and edits to restored code. The model must read images (restoration works from the image) — a duty note, not a check; only if `advanced` moves to a model that cannot read images does restoration need a tier of its own | Qwen 4 Max |
+| `pure` | 纯执行 | Tasks marked `执行档位：纯执行` | Models suited to pure execution (Qwen 3.8 Flash, DeepSeek V4.1 Flash); Jeffrey orders them |
+| `design` | 设计出图 | First-pass image generation for design-class tasks, and revisions from Jeffrey's annotations (a revision continues the same generation session). Never falls back: iteration is his feedback loop, not a model failure | `gpt-6.2-sol` through the `codex` CLI's built-in image generation (the slug exactly as `codex debug models` lists it) |
+| `fallback` | 升级兜底 | Re-dispatch after two failed acceptance rounds on one model; never takes a `design` task | Opus 5.5 through the `claude` CLI |
+
+Which tier applies:
+
+- The task description carries only the two execution marks (`纯执行` / `高级`).
+- `design` applies when the task explicitly asks for generated images, or the board marks it design-class. Within a design-class task only the images are `design`: an annotation revision to an image stays in its generation session, while restoration, edits to restored code and the build on the device follow the task's execution mark (`advanced` or `pure`).
+- `host` is the main chat itself; `decompose`, `rework` and `fallback` are picked by workflow stage.
+
+Not configured here:
+
+- Thinking level and forwarding mode of a command-line run — asked every time per `references/external-cli-dispatch.md` § Dispatch choices.
+- Writing memory, rules and skills — the writers are fixed: the `advanced` tier model writes memory; project rules and skill files are written by the top `Claude` model through the `claude` CLI (Jeffrey 2026-11-25).
+- Interactive work has no tier: its execution is `advanced`, its acceptance is Jeffrey.
+
+**Recommended, not checked:** give `decompose` a different model family from `advanced` and `pure`, so one family sets the questions and another answers them. No pre-dispatch check enforces it.
+
+## Values
+
+A value takes one of two forms:
+
+- **Pool display name** — a string, exactly as the current agent app shows the model in its pool. Never a resolved internal key, a `byok:` key, a UUID or a token.
+- **Command-line reference** — `{ "cli": "<command>", "model": "<model name>" }`: `<command>` is one of the CLIs in `references/external-cli-dispatch.md` (`agent`, `claude`, `codex`), `<model name>` is a name that CLI lists. Use this form for models reachable only through a CLI — the `Claude` family runs only through the `claude` CLI.
+
+`host` takes only the pool display name form. `pure` is the only key that may hold a list: the candidates Jeffrey allows, in his order; dispatch takes the first one currently available, with no price comparison. Every other key holds a single value.
+
+The file holds only the tier mapping: no comment keys, no version key.
+
+**Every value is Jeffrey's pick (Jeffrey 2026-11-25).** The agent never writes a tier value on its own, into the global file or an override. A review recommendation, an earlier draft or recommendation ① is not his approval: each value goes on the card and is written only after he answers it.
+
+## Host
+
+- The main chat's model is chosen when the chat is opened. A running chat never changes model and never switches mid-way.
+- If the running main chat's model differs from the effective `host`, remind Jeffrey once and carry on; do not block. The fix lands when the next main chat is opened.
+- A main chat created automatically (cloud, board) gets its model from whoever creates the session, set to the effective `host`.
+- No dedicated pre-check — a chat cannot reliably tell which model it runs on, so a check would raise false alarms. C1 covers a missing `host` key.
+
+## Layering and merge
+
+Effective value = global file ⊕ project override, per key: a key present in the project override wins, otherwise the global value applies. A list replaces the other side's value whole; lists are never merged item by item.
+
+- Tier configuration is agent-specific (Jeffrey 2026-11-25): each agent app keeps its own global file and its own project overrides, filled from its own pool, and never reads another app's. The key set (§ Tier set) is shared by every app; the values never are.
+- The global file lives in the user config repo; the project override lives on the project's `<agent>/main`, never on the trunk. Exact paths: the current agent app's spec.
+- The project override stores only differences from the global file. A value equal to the global one is not written.
+- Project override missing → the project follows the global file. Do not ask.
+- Global file missing a key, or missing entirely → stop and fill it (§ Pre-dispatch checks, C1). Never guess and never fall back to a default.
+
+## New-project ask
+
+Trigger: the agent's main chat creates `<agent>/main` in a project for the first time. That moment happens once, so no "asked" marker is kept. At no other time is the ask raised.
+
+1. **Card: follow the global table?** The question names the project, states that this agent just created its base branch there, and lists the seven current global values. Yes → done, no file. No → continue.
+2. **Enumerate the pool** (the agent does this, no question): the current agent app's pool per its spec, plus the model lists of the CLIs in `references/external-cli-dispatch.md` § Dispatch choices.
+3. **Ask which external subscriptions are usable now** (multi-select). The answer only shapes the recommendations; record no keys or tokens.
+4. **One card, seven questions in tier order.** Each question names the tier, its duty and the current global value, then offers three ranked candidates with a one-line reason each; Jeffrey may also answer "recommendation ① throughout". `host` candidates come from the app pool only. `pure` lists the models suited to pure execution (work whose locked acceptance script settles right or wrong objectively), with no price ranking; Jeffrey picks one or more and their order. `design` candidates are models that generate images; the reason names the generation channel.
+5. **Write only differences.** Drop every pick equal to the global value; if none is left, write no file. Otherwise write the project override on a task branch and merge it into `<agent>/main` by merge request.
+
+## Pre-dispatch checks
+
+The main chat runs C1 → C4 before **every** dispatch. Any failure blocks the dispatch.
+
+- **C1 Key set.** The global key set equals § Tier set. Missing key → stop; run § New-project ask steps 2–4 for the missing keys only — enumerate the pool, ask which external subscriptions are usable, then the card with three ranked candidates per missing key (recommendation ① from § Tier set) — write Jeffrey's picks into the global file, ask Jeffrey before pushing the config repo (`SKILL.md` § Updating skills), then restart at C1. Unknown key → report it and ask on a card whether to delete or rename it.
+- **C2 Global values valid.** Every value is one of the two forms in § Values with non-empty fields; `host` is a pool display name; `pure` may be a non-empty list of them. Failure → handle as a missing key.
+- **C3 Project override is a subset of differences.** Project keys ⊆ global keys, and each project value differs from the global one. Unknown key → stop and report. A value equal to the global one → delete it (task branch + merge request into `<agent>/main`) and tell Jeffrey; an emptied file is deleted.
+- **C4 Names are real.** Every effective pool display name — `host` included, checked against the pool only — appears in this run's live pool enumeration; every command-line reference names a listed CLI and a model that CLI lists. No value matches `^byok:`, a UUID shape, `sk-` or `token`. Name not found → do not guess; replace it through a three-choice card, in the layer it came from. Forbidden pattern → stop, do not commit, replace it with a display name; if already committed, treat it as a leak and report.
+
+## Fallback
+
+**Two failures on either execution tier (Jeffrey 2026-11-25).** `pure` and `advanced` alike: a task that fails acceptance twice on its tier goes to `fallback`. The count is kept per tier, so a task re-marked from `pure` to `advanced` starts a fresh count of two there. Only code failures count (triage below).
+
+On the second failure the main chat re-dispatches the task on the `fallback` model in a **new** chat or run; no chat ever switches models mid-way. Record the old chat or run id in the task notes. The re-dispatch brief carries the Handoff, the failure logs and acceptance output of both rounds, and their diff — never the old chat itself — and requires the new model to first explain why the two earlier rounds failed. Before re-dispatching, classify the failure as code, environment or spec per `references/project-rules.md` § Acceptance and maintenance practices; only a code failure escalates to `fallback` — an environment failure gets the environment fixed, a spec failure goes back to `rework`.
+
+**Design never falls back (Jeffrey 2026-11-25).** A design-class task never takes this path: iteration means Jeffrey annotates in the same generation session and the session revises directly from those annotations; switching the generation model is something only he may propose, never an action a rule triggers.
+
+## Switching models
+
+A running chat never changes model (§ Host). When work needs another model or another tier's capability, there are exactly two legal ways (Jeffrey 2026-11-25):
+
+1. **A new chat or run, re-dispatched** — fallback (§ Fallback) and tier changes. Every task-sized piece of work goes this way.
+2. **A subagent** — the main chat spawns a subagent pinned to the needed model, for short judgment-type work (one call, one answer); the subagent's answer comes back to the main chat.
+
+Whether and how an app pins a subagent to a model is in its spec (`SKILL.md` § Agent-specific spec index). Until the spec records the mechanism as verified, way 2 is unavailable on that app and judgment work also goes through way 1.

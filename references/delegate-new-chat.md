@@ -1,6 +1,6 @@
 # Hand pure execution or a Stride task to a new chat
 
-Use this for **pure execution**: the plan is decided and what is left is carrying it out (copy, move, edit, run, report). A subagent cannot switch model here, so the executor is a new chat that Jeffrey starts on the model he picks, on the desktop agent app. Stride task dispatch: how to mark the task chat, open it, pick its model, watch it and hand it back is agent-specific — read the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow (claim, callbacks, wrap-up) is `stride-workbench` `references/dispatch.md`. How a new chat is opened and watched is specific to each agent app: see **Agent-specific procedure**.
+Use this for **pure execution**: the plan is decided and what is left is carrying it out (copy, move, edit, run, report). The executor is a new chat, never a subagent: task-sized work changes model only through a new chat (`references/tier-models.md` § Switching models). Where the app can only pre-fill, Jeffrey starts that chat on the model he picks. Stride task dispatch: how to mark the task chat, open it, pick its model, watch it and hand it back is agent-specific — read the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow (claim, callbacks, wrap-up) is `stride-workbench` `references/dispatch.md`. How a new chat is opened and watched is specific to each agent app: see **Agent-specific procedure**.
 
 ## When to delegate
 
@@ -41,7 +41,7 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 4. **Start the watcher in the background** after he confirms. It must find a chat created after the opening time, so it works although the chat already exists. Notify on `TURN_ENDED` only.
 5. **Wait for `TURN_ENDED`, and only that.** The transcript is written in batches and can stay quiet for many minutes while the chat works (it also stays quiet while the chat waits for Jeffrey to approve a tool call). A quiet transcript is not a finished chat. Do not stop the watch on a timeout, and do not start work that touches the same files until `TURN_ENDED` arrives. To see progress without the transcript, look at the files the Handoff names.
 6. **Verify yourself.** Read the new chat's final report, then run the Handoff's Verify checks. `TURN_ENDED` proves the chat stopped, not that the task worked. Fix or redo what failed.
-7. **Finish.** Do the parts the Handoff left to the parent. Commit and push still follow **Updating skills**: ask Jeffrey first.
+7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit and push still follow **Updating skills**: ask Jeffrey first. Project-task commits and post-acceptance merges follow `SKILL.md` § Pull requests: the agent merges itself.
 
 ## Stride tasks: one chat per task
 
@@ -52,7 +52,7 @@ Every 「任务台」 task runs in a new chat of its own. One **main chat** driv
 The exact way to open and watch a new chat belongs to each agent app, not to the default branch of this skill. Each app keeps it in its own `<agent>-spec.md` in this folder (on that app's branch; see `SKILL.md` § Agent-specific spec index), with any scripts it needs under `scripts/` on the same branch; placement rules are in `jeffrey-agent-check-skill/references/content-boundaries.md` § Where agent-specific content lives. Read that section first. The rule meets this contract:
 
 - Open the prompt once per chat. Never launch it twice for one chat.
-- After opening, the user creates the chat, picks the model and sends; handoff and watching start only after he confirms.
+- Where opening only pre-fills, the user creates the chat, picks the model and sends; handoff and watching start only after he confirms. An app that creates and sends the chat itself (its spec says so) skips this wait.
 - The watcher finds the chat by the opening time, not by a baseline taken before the chat exists.
 - The transcript may be written in batches, so a quiet watcher is normal.
 - If the app cannot pre-fill, write the prompt to a file, give the user the path, and tell him to paste it into a new chat.
