@@ -26,6 +26,7 @@ Records **who references each tracked file** and whether the reference is to the
 | sibling `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage (heuristic) + § Rule creation workflow | §1.1.1 |
 | sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Positive / negative norms | § Writing norms |
 | `references/tier-models.md` § Fallback (failure triage before fallback) | § 12 Acceptance and maintenance practices |
+| `references/project-without-board.md` § Task store (dispatch record) + § Unchanged (locked scripts, regression, batch cap) | § 12 Acceptance and maintenance practices |
 | **Cites:** `examples/agent-adapter.md`, `examples/project-rule-bootstrap.mdc` | Templates |
 
 ### repo-exploration.md
@@ -61,6 +62,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/external-cli-dispatch.md` § Worker context (first line of every brief, by absolute path) | Whole file |
 | `SKILL.md` § Layout | Whole file |
 | `README.md` / `README-EN.md` (Features / Common changes / 「功能介绍」/「常见改动」) | Whole file |
+| `references/agent-shapes.md` § Who does what (limits of every non-host role) | § Scope + § Output |
 
 ### tier-models.md
 | Referenced by | Scope |
@@ -75,7 +77,40 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/external-cli-dispatch.md` § Cost policy (gap-period tier changes go on the card) | § Values |
 | `README.md` / `README-EN.md` (Features / Common changes / 「功能介绍」/「常见改动」) | Whole file |
 | `<agent>-spec.md` on each agent's base branch (Model selection) | Whole file; § Fallback from the dispatch steps; § Switching models from the subagent-pinning status |
-| **Cites:** `SKILL.md` § Agent-specific spec index (§ Switching models: subagent pinning per app) + § Updating skills; `references/external-cli-dispatch.md` § Dispatch choices (CLI list, thinking level and forwarding mode asked); `references/project-rules.md` § Acceptance and maintenance practices (failure triage before fallback) | Pointer |
+| `references/chat-workflow.md` intro + § Shared mechanics | Whole file |
+| `references/chat-workflow.md` § Steps 1 (host testability call) | § Tier set (Which tier applies) |
+| `references/chat-workflow.md` § Steps 2 + § Shared mechanics (`rework` triage run) | § Switching models |
+| `references/chat-workflow.md` § Steps 4 (failed rounds) | § Fallback |
+| `references/project-without-board.md` § Unchanged | § Tier set + § Pre-dispatch checks + § Fallback |
+| `references/agent-shapes.md` § Tiers as roles + § Translation + § Who does what + § Unchanged in both shapes | § Tier set (incl. Not configured here) + § Host + § Pre-dispatch checks + § Switching models + § Values + § Fallback |
+| **Cites:** `SKILL.md` § Agent-specific spec index (§ Switching models: subagent pinning per app) + § Updating skills; `references/external-cli-dispatch.md` § Dispatch choices (CLI list, thinking level and forwarding mode asked); `references/project-rules.md` § Acceptance and maintenance practices (failure triage before fallback); `references/chat-workflow.md` (§ Tier set Which tier applies + Not configured here: the standalone-chat flow); `references/agent-shapes.md` § Translation (§ Switching models: both ways carried by roles) | Pointer |
+
+### chat-workflow.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Workflow intro (standalone-chat work routes here) + § Rules, Skills and repos route row + § Layout | Whole file |
+| `references/tier-models.md` § Tier set (Which tier applies; Not configured here) | Whole file |
+| `references/project-without-board.md` § Task store (standalone-chat entries) | Whole file |
+| `README.md` / `README-EN.md` (Features / 「功能介绍」 workflow bullet, trailing pointer) | Whole file |
+| **Cites:** `SKILL.md` § Workflow (project flow; § Steps 3: › When a judgment comes up) + § Pull requests (non-project row) + § Asking Jeffrey; `references/tier-models.md` (whole) + § Tier set + § Switching models + § Fallback; `references/project-without-board.md` § Task store (§ Steps 3: `S` entries) | Pointer |
+
+### project-without-board.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Workflow step 2 (no board: tasks live in the repo) + § Rules, Skills and repos route row + § Layout | Whole file |
+| `references/agent-shapes.md` § Who does what (acceptance bookkeeping without the board) | Whole file |
+| `references/chat-workflow.md` § Steps 3 (in-project standalone record) | § Task store |
+| `README.md` / `README-EN.md` (Features / 「功能介绍」 workflow bullet, trailing pointer) | Whole file |
+| **Cites:** `SKILL.md` § Workflow + § Asking Jeffrey + § Git workflow (project trunk content; branch path; § Task store: `S` entry branch naming); `stride-workbench` (board detection); `references/tier-models.md` § Tier set + § Pre-dispatch checks + § Fallback; `references/project-rules.md` § Acceptance and maintenance practices; `references/chat-workflow.md` (§ Task store: standalone-chat entries) | Pointer |
+
+### agent-shapes.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Workflow intro (carrier differs by app shape) + § Rules, Skills and repos route row + § Layout | Whole file |
+| `references/tier-models.md` § Switching models (both ways carried by roles) | § Translation |
+| `README.md` / `README-EN.md` (Features / 「功能介绍」 workflow bullet, trailing pointer) | Whole file |
+| `<agent>-spec.md` on a role-based agent's base branch, once one exists (app shape, role creation, role-model pinning status) | Whole file |
+| **Cites:** `SKILL.md` § Agent-specific spec index + § Unrelated input (Every new chat is announced) + § Workflow › When a judgment comes up + § Memory updates + § Git workflow + § Pull requests; `references/tier-models.md` § Tier set + § Host + § Pre-dispatch checks + § Switching models + § Values + § Fallback; `references/project-without-board.md`; `references/external-worker.md` § Scope + § Output | Pointer |
 
 ## examples/
 
