@@ -63,6 +63,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `SKILL.md` § Layout | Whole file |
 | `README.md` / `README-EN.md` (Features / Common changes / 「功能介绍」/「常见改动」) | Whole file |
 | `references/agent-shapes.md` § Who does what (limits of every non-host role) | § Scope + § Output |
+| **Cites:** `references/tier-models.md` § Switching models (§ Scope: way 2 parallel-pieces exception) | Pointer |
 
 ### tier-models.md
 | Referenced by | Scope |
@@ -71,7 +72,8 @@ Records **who references each tracked file** and whether the reference is to the
 | `SKILL.md` § Workflow › When a judgment comes up (host asks the advanced tier) | § Switching models |
 | `SKILL.md` § Memory updates › Memory writer (effective `advanced` model) | Whole file |
 | `SKILL.md` § Git workflow (first creation of `<agent>/main`) | § New-project ask |
-| `references/delegate-new-chat.md` intro (executor is a new chat, never a subagent) | § Switching models |
+| `references/delegate-new-chat.md` intro (executor is a new chat, never a subagent; only small pieces may run as a subagent batch) | § Switching models |
+| `references/external-worker.md` § Scope (a worker's subagent batch for its own task's pieces) | § Switching models |
 | `references/external-cli-dispatch.md` § Dispatch choices | Whole file |
 | `references/external-cli-dispatch.md` § Codex CLI (quota card skips `design`) + § Worker context (model switch → new session) | § Fallback |
 | `references/external-cli-dispatch.md` § Cost policy (gap-period tier changes go on the card) | § Values |
