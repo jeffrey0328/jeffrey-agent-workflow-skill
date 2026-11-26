@@ -8,7 +8,7 @@ Which model fills each workflow tier, how the configuration is layered, how a ne
 | Opening a main chat | § Tier set (`host`), § Host |
 | First creation of `<agent>/main` in a project | § New-project ask |
 | Before every dispatch | § Pre-dispatch checks |
-| Two failed acceptance rounds | § Fallback |
+| Two failed rounds (acceptance, or failures Jeffrey declares) | § Fallback |
 | Work needs another model or tier | § Switching models |
 
 ## Tier set
@@ -20,14 +20,15 @@ This table is the authoritative key set. Every global file carries exactly these
 | `host` | 调度 | The main chat itself: dispatches tasks, attributes failures, judges whether a question goes to Jeffrey, matches past memory, triggers a re-split | Sonnet 5.5 — the review's pick as the strongest judgment model. It must be in the app's pool; if it is not, Jeffrey picks on the card and the agent never substitutes one |
 | `decompose` | 拆解 | First split of the work into tasks, including the design of the acceptance scripts | Opus 5.5 through the `claude` CLI |
 | `rework` | 小重拆 | Small re-splits during maintenance, when a split turns out wrong | Sonnet 5.5 through the `claude` CLI |
-| `advanced` | 高级 | Tasks marked `执行档位：高级`, including design restoration and edits to restored code. The model must read images (restoration works from the image) — a duty note, not a check; only if `advanced` moves to a model that cannot read images does restoration need a tier of its own | Qwen 4 Max |
-| `pure` | 纯执行 | Tasks marked `执行档位：纯执行` | Models suited to pure execution (Qwen 3.8 Flash, DeepSeek V4.1 Flash); Jeffrey orders them |
+| `advanced` | 高级 | Tasks marked `执行档位：高级`, or work the host judges `advanced` by testability, including design restoration and edits to restored code. The model must read images (restoration works from the image) — a duty note, not a check; only if `advanced` moves to a model that cannot read images does restoration need a tier of its own | Qwen 4 Max |
+| `pure` | 纯执行 | Tasks marked `执行档位：纯执行`, or work the host judges `pure` by testability | Models suited to pure execution (Qwen 3.8 Flash, DeepSeek V4.1 Flash); Jeffrey orders them |
 | `design` | 设计出图 | First-pass image generation for design-class tasks, and revisions from Jeffrey's annotations (a revision continues the same generation session). Never falls back: iteration is his feedback loop, not a model failure | `gpt-6.2-sol` through the `codex` CLI's built-in image generation (the slug exactly as `codex debug models` lists it) |
-| `fallback` | 升级兜底 | Re-dispatch after two failed acceptance rounds on one model; never takes a `design` task | Opus 5.5 through the `claude` CLI |
+| `fallback` | 升级兜底 | Re-dispatch after two failed rounds on one model (acceptance, or failures Jeffrey declares); never takes a `design` task | Opus 5.5 through the `claude` CLI |
 
 Which tier applies:
 
 - The task description carries only the two execution marks (`纯执行` / `高级`).
+- Work with no task description — a standalone chat, an unmarked request — takes its tier from the host's own testability judgment (Jeffrey 2026-11-26): work whose right or wrong a locked acceptance script would settle objectively is `pure`; work that needs judgment, taste, restoration or a choice between viable solutions is `advanced`. The host decides this itself, without asking Jeffrey and without a card.
 - `design` applies when the task explicitly asks for generated images, or the board marks it design-class. Within a design-class task only the images are `design`: an annotation revision to an image stays in its generation session, while restoration, edits to restored code and the build on the device follow the task's execution mark (`advanced` or `pure`).
 - `host` is the main chat itself; `decompose`, `rework` and `fallback` are picked by workflow stage.
 
@@ -35,7 +36,7 @@ Not configured here:
 
 - Thinking level and forwarding mode of a command-line run — asked every time per `references/external-cli-dispatch.md` § Dispatch choices.
 - Writing memory, rules and skills — the writers are fixed: the `advanced` tier model writes memory; project rules and skill files are written by the top `Claude` model through the `claude` CLI (Jeffrey 2026-11-25).
-- Interactive work has no tier: its execution is `advanced`, its acceptance is Jeffrey.
+- Acceptance of interactive and standalone work — Jeffrey accepts it himself. Its tier comes from the host's testability judgment (Which tier applies, above), and the failures he declares carry the fallback count (§ Fallback).
 
 **Recommended, not checked:** give `decompose` a different model family from `advanced` and `pure`, so one family sets the questions and another answers them. No pre-dispatch check enforces it.
 
@@ -93,6 +94,8 @@ The main chat runs C1 → C4 before **every** dispatch. Any failure blocks the d
 **Two failures on either execution tier (Jeffrey 2026-11-25).** `pure` and `advanced` alike: a task that fails acceptance twice on its tier goes to `fallback`. The count is kept per tier, so a task re-marked from `pure` to `advanced` starts a fresh count of two there. Only code failures count (triage below).
 
 On the second failure the main chat re-dispatches the task on the `fallback` model in a **new** chat or run; no chat ever switches models mid-way. Record the old chat or run id in the task notes. The re-dispatch brief carries the Handoff, the failure logs and acceptance output of both rounds, and their diff — never the old chat itself — and requires the new model to first explain why the two earlier rounds failed. Before re-dispatching, classify the failure as code, environment or spec per `references/project-rules.md` § Acceptance and maintenance practices; only a code failure escalates to `fallback` — an environment failure gets the environment fixed, a spec failure goes back to `rework`.
+
+**Standalone work counts declared failures (Jeffrey 2026-11-26).** Work with no acceptance script — a standalone chat, an unmarked request — counts each failure Jeffrey declares in conversation as one round on the tier the work is running. Two rounds on the same tier escalate to `fallback` through the same new-session re-dispatch and the same code, environment or spec triage, with the re-dispatch brief carrying the two failures he declared (his words and what was attempted each round) in place of the script output; only code failures count. `design` stays exempt (below).
 
 **Design never falls back (Jeffrey 2026-11-25).** A design-class task never takes this path: iteration means Jeffrey annotates in the same generation session and the session revises directly from those annotations; switching the generation model is something only he may propose, never an action a rule triggers.
 
