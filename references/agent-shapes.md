@@ -1,0 +1,36 @@
+# Agent shapes: conversational and role-based
+
+One skill, one seven-tier system, two carriers (writer design, Jeffrey 2026-11-26, open to his overrule). The tiers, the rulings and the gates are shared; only what carries the work differs.
+
+- **Conversational app** — opens as many chats as it needs. Every rule in this skill is written in its terms (main chat, new chat, subagent); follow them as written.
+- **Role-based app** — work is split into roles; each role has a duty, the projects it takes part in and a fixed model, and one role faces the human and creates or assigns the other roles. Read the rest of the skill through the translation below.
+
+Which shape the current agent app is, and how it creates a role and pins its model, is in its spec (`SKILL.md` § Agent-specific spec index). Until the spec records role-model pinning as verified, the app runs no role mode: stop and report. How a role-based app takes unrelated input (`SKILL.md` § Unrelated input) is its spec's to state too (Jeffrey 2026-11-26).
+
+## Tiers as roles
+
+- **The human-facing role is `host`.** It carries every `host` duty (`references/tier-models.md` § Tier set) and runs on the effective `host` value.
+- **Every other role carries one tier:** role = that tier's duty + the tier's effective model for the project + the projects the host assigns it. The `decompose`, `rework`, `advanced`, `pure`, `design` and `fallback` work is done by roles of those tiers, created or assigned by the host when the stage needs them. A tier may have several roles for parallel tasks, all on the same effective value.
+- **Values per project.** A role's model comes from the effective value (global file ⊕ project override) of the project it serves; a project whose value differs gets its own role. Creating, re-assigning or re-pinning a role is a dispatch: C1–C4 run first (`references/tier-models.md` § Pre-dispatch checks).
+- **A role's model is fixed at creation**, as a running chat's is (`references/tier-models.md` § Host). A changed tier value takes effect through a new role.
+
+## Translation
+
+| Conversational wording | Role-based reading |
+| --- | --- |
+| Main chat (调度) | The human-facing `host` role |
+| Way 1: new chat or run, re-dispatched (`references/tier-models.md` § Switching models) | A fresh session of a role of the needed tier, or a new role |
+| Way 2: subagent pinned to a model | One short question to a role of the needed tier; the answer returns to the host |
+| Task chat, one task per chat | The role session holding the task, one task per session |
+| Fallback re-dispatch in a new chat | A fresh `fallback` role session with the re-dispatch brief; the failed role's session id goes in the task notes |
+| `design` revision continues the generation session | The `design` role keeps that task's generation session |
+| Every new chat is announced (`SKILL.md` § Unrelated input) | Every role created or assigned is announced: which role, which task, which model |
+
+## Who does what
+
+- **Only the host dispatches.** The host creates and assigns roles, hands out tasks, counts failed rounds, keeps the dispatch record, does the acceptance bookkeeping (board or `references/project-without-board.md`) and is the only role that speaks to Jeffrey or asks him on a card. Every other role finishes its task or stops and reports to the host (`SKILL.md` § Workflow › When a judgment comes up), within the limits of `references/external-worker.md` § Scope and § Output.
+- **Writers stay fixed.** Memory entries are written by an `advanced` role on the host's handoff, and the host announces them (`SKILL.md` § Memory updates); skill and rule files keep their fixed writer (`references/tier-models.md` § Tier set, Not configured here).
+
+## Unchanged in both shapes
+
+Tier values are Jeffrey's picks (`references/tier-models.md` § Values); C1–C4 before every dispatch; fallback after two counted rounds per tier, with triage, and `design` never falls back (§ Fallback there); the project and standalone-chat flows; `SKILL.md` § Git workflow and § Pull requests.
