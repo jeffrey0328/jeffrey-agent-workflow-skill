@@ -103,7 +103,9 @@ On the second failure the main chat re-dispatches the task on the `fallback` mod
 
 A running chat never changes model (§ Host). When work needs another model or another tier's capability, there are exactly two legal ways (Jeffrey 2026-11-25):
 
-1. **A new chat or run, re-dispatched** — fallback (§ Fallback) and tier changes. Every task-sized piece of work goes this way.
-2. **A subagent** — the main chat spawns a subagent pinned to the needed model, for short judgment-type work (one call, one answer); the subagent's answer comes back to the main chat.
+1. **A new chat or run, re-dispatched** — fallback (§ Fallback) and tier changes. Every task-sized piece of work goes this way; a whole task never goes to a subagent.
+2. **A subagent** — a chat spawns a subagent pinned to the needed model; its result comes back to the chat that spawned it. Two uses:
+   - **Judgment** — the main chat spawns it for short judgment-type work (one call, one answer).
+   - **Parallel small pieces (Jeffrey 2026-11-26)** — the main chat, or the chat running a task for the pieces of its own task, runs several small pieces cut out of a piece of work concurrently as one batch, one subagent per piece, each pinned to the effective model of the piece's tier (a `pure` piece on the `pure` value, an `advanced` piece on the `advanced` value). Because subagents share the spawning chat's working tree, that chat spawns a batch only when the pieces touch disjoint files and none needs another's output. A failed piece counts one round on its tier toward § Fallback. A task chat's batch results ride in its report to the host; opening new chats stays with the host (way 1).
 
-Whether and how an app pins a subagent to a model is in its spec (`SKILL.md` § Agent-specific spec index). Until the spec records the mechanism as verified, way 2 is unavailable on that app and judgment work also goes through way 1. On a role-based app both ways are carried by roles (`references/agent-shapes.md` § Translation).
+Whether and how an app pins a subagent to a model is in its spec (`SKILL.md` § Agent-specific spec index). Until the spec records the mechanism as verified, way 2 is unavailable on that app: judgment work also goes through way 1, and no parallel batch runs. On a role-based app both ways are carried by roles (`references/agent-shapes.md` § Translation).

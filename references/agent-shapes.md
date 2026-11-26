@@ -20,7 +20,8 @@ Which shape the current agent app is, and how it creates a role and pins its mod
 | --- | --- |
 | Main chat (调度) | The human-facing `host` role |
 | Way 1: new chat or run, re-dispatched (`references/tier-models.md` § Switching models) | A fresh session of a role of the needed tier, or a new role |
-| Way 2: subagent pinned to a model | One short question to a role of the needed tier; the answer returns to the host |
+| Way 2, judgment: subagent pinned to a model | One short question to a role of the needed tier; the answer returns to the host |
+| Way 2, parallel small pieces: a batch of pinned subagents | Several short calls in one round, one piece each, to roles of the pieces' tiers, made by the host or by the role holding the task (for its own task's pieces); the results return to the caller, and a task role's results ride in its report to the host. The disjoint-files condition holds unless the app's spec records that each role session works on its own copy of the files |
 | Task chat, one task per chat | The role session holding the task, one task per session |
 | Fallback re-dispatch in a new chat | A fresh `fallback` role session with the re-dispatch brief; the failed role's session id goes in the task notes |
 | `design` revision continues the generation session | The `design` role keeps that task's generation session |
@@ -28,7 +29,7 @@ Which shape the current agent app is, and how it creates a role and pins its mod
 
 ## Who does what
 
-- **Only the host dispatches.** The host creates and assigns roles, hands out tasks, counts failed rounds, keeps the dispatch record, does the acceptance bookkeeping (board or `references/project-without-board.md`) and is the only role that speaks to Jeffrey or asks him on a card. Every other role finishes its task or stops and reports to the host (`SKILL.md` § Workflow › When a judgment comes up), within the limits of `references/external-worker.md` § Scope and § Output.
+- **Only the host dispatches.** The host creates and assigns roles, hands out tasks, counts failed rounds, keeps the dispatch record, does the acceptance bookkeeping (board or `references/project-without-board.md`) and is the only role that speaks to Jeffrey or asks him on a card. Every other role finishes its task or stops and reports to the host (`SKILL.md` § Workflow › When a judgment comes up), within the limits of `references/external-worker.md` § Scope and § Output; a role holding a task may make the parallel-pieces calls of the Translation table for its own task, and creating roles, opening sessions and speaking to Jeffrey stay with the host.
 - **Writers stay fixed.** Memory entries are written by an `advanced` role on the host's handoff, and the host announces them (`SKILL.md` § Memory updates); skill and rule files keep their fixed writer (`references/tier-models.md` § Tier set, Not configured here).
 
 ## Unchanged in both shapes
