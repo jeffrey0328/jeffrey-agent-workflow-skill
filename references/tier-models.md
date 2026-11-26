@@ -19,7 +19,7 @@ This table is the authoritative key set. Every global file carries exactly these
 | --- | --- | --- | --- |
 | `host` | 调度 | The main chat itself: dispatches tasks, attributes failures, judges whether a question goes to Jeffrey, matches past memory, triggers a re-split | Sonnet 5.5 — the review's pick as the strongest judgment model. It must be in the app's pool; if it is not, Jeffrey picks on the card and the agent never substitutes one |
 | `decompose` | 拆解 | First split of the work into tasks, including the design of the acceptance scripts | Opus 5.5 through the `claude` CLI |
-| `rework` | 小重拆 | Small re-splits during maintenance, when a split turns out wrong | Sonnet 5.5 through the `claude` CLI |
+| `rework` | 小重拆 | Small re-splits during maintenance, when a split turns out wrong; triage of standalone-chat work the host cannot place (how to do it and the tier, plus the acceptance checks when it lands on `pure`) | Sonnet 5.5 through the `claude` CLI |
 | `advanced` | 高级 | Tasks marked `执行档位：高级`, or work the host judges `advanced` by testability, including design restoration and edits to restored code. The model must read images (restoration works from the image) — a duty note, not a check; only if `advanced` moves to a model that cannot read images does restoration need a tier of its own | Qwen 4 Max |
 | `pure` | 纯执行 | Tasks marked `执行档位：纯执行`, or work the host judges `pure` by testability | Models suited to pure execution (Qwen 3.8 Flash, DeepSeek V4.1 Flash); Jeffrey orders them |
 | `design` | 设计出图 | First-pass image generation for design-class tasks, and revisions from Jeffrey's annotations (a revision continues the same generation session). Never falls back: iteration is his feedback loop, not a model failure | `gpt-6.2-sol` through the `codex` CLI's built-in image generation (the slug exactly as `codex debug models` lists it) |
@@ -28,7 +28,7 @@ This table is the authoritative key set. Every global file carries exactly these
 Which tier applies:
 
 - The task description carries only the two execution marks (`纯执行` / `高级`).
-- Work with no task description — a standalone chat, an unmarked request — takes its tier from the host's own testability judgment (Jeffrey 2026-11-26): work whose right or wrong a locked acceptance script would settle objectively is `pure`; work that needs judgment, taste, restoration or a choice between viable solutions is `advanced`. The host decides this itself, without asking Jeffrey and without a card.
+- Work with no task description — a standalone chat, an unmarked request — is tiered in two layers (Jeffrey 2026-11-26; flow in `references/chat-workflow.md`). First the host judges testability itself, without asking Jeffrey and without a card: work whose right or wrong a locked acceptance script would settle objectively is `pure`; work that needs judgment, taste, restoration or a choice between viable solutions is `advanced`. Only when the host is unsure how the work should be done or which tier fits does it send the request to the `rework` model (§ Switching models), which settles how to do it and the tier; a `pure` outcome carries an acceptance script the `rework` model writes.
 - `design` applies when the task explicitly asks for generated images, or the board marks it design-class. Within a design-class task only the images are `design`: an annotation revision to an image stays in its generation session, while restoration, edits to restored code and the build on the device follow the task's execution mark (`advanced` or `pure`).
 - `host` is the main chat itself; `decompose`, `rework` and `fallback` are picked by workflow stage.
 
@@ -36,7 +36,7 @@ Not configured here:
 
 - Thinking level and forwarding mode of a command-line run — asked every time per `references/external-cli-dispatch.md` § Dispatch choices.
 - Writing memory, rules and skills — the writers are fixed: the `advanced` tier model writes memory; project rules and skill files are written by the top `Claude` model through the `claude` CLI (Jeffrey 2026-11-25).
-- Acceptance of interactive and standalone work — Jeffrey accepts it himself. Its tier comes from the host's testability judgment (Which tier applies, above), and the failures he declares carry the fallback count (§ Fallback).
+- Acceptance of interactive and standalone work — Jeffrey accepts it himself, alongside any script checks. Its tier comes from the layered rule (host first, `rework` when unsure: Which tier applies, above, and `references/chat-workflow.md`), and where no script exists the failures he declares carry the fallback count (§ Fallback).
 
 **Recommended, not checked:** give `decompose` a different model family from `advanced` and `pure`, so one family sets the questions and another answers them. No pre-dispatch check enforces it.
 
@@ -95,7 +95,7 @@ The main chat runs C1 → C4 before **every** dispatch. Any failure blocks the d
 
 On the second failure the main chat re-dispatches the task on the `fallback` model in a **new** chat or run; no chat ever switches models mid-way. Record the old chat or run id in the task notes. The re-dispatch brief carries the Handoff, the failure logs and acceptance output of both rounds, and their diff — never the old chat itself — and requires the new model to first explain why the two earlier rounds failed. Before re-dispatching, classify the failure as code, environment or spec per `references/project-rules.md` § Acceptance and maintenance practices; only a code failure escalates to `fallback` — an environment failure gets the environment fixed, a spec failure goes back to `rework`.
 
-**Standalone work counts declared failures (Jeffrey 2026-11-26).** Work with no acceptance script — a standalone chat, an unmarked request — counts each failure Jeffrey declares in conversation as one round on the tier the work is running. Two rounds on the same tier escalate to `fallback` through the same new-session re-dispatch and the same code, environment or spec triage, with the re-dispatch brief carrying the two failures he declared (his words and what was attempted each round) in place of the script output; only code failures count. `design` stays exempt (below).
+**Standalone work counts declared failures (Jeffrey 2026-11-26).** Standalone work — a standalone chat, an unmarked request — that has no acceptance script counts each failure Jeffrey declares in conversation as one round on the tier the work is running; where the `rework` triage wrote a script, failed rounds are settled by that script, as for board tasks. Two rounds on the same tier escalate to `fallback` through the same new-session re-dispatch and the same code, environment or spec triage, with the re-dispatch brief carrying the two failures he declared (his words and what was attempted each round) in place of the script output; only code failures count. `design` stays exempt (below).
 
 **Design never falls back (Jeffrey 2026-11-25).** A design-class task never takes this path: iteration means Jeffrey annotates in the same generation session and the session revises directly from those annotations; switching the generation model is something only he may propose, never an action a rule triggers.
 
@@ -106,4 +106,4 @@ A running chat never changes model (§ Host). When work needs another model or a
 1. **A new chat or run, re-dispatched** — fallback (§ Fallback) and tier changes. Every task-sized piece of work goes this way.
 2. **A subagent** — the main chat spawns a subagent pinned to the needed model, for short judgment-type work (one call, one answer); the subagent's answer comes back to the main chat.
 
-Whether and how an app pins a subagent to a model is in its spec (`SKILL.md` § Agent-specific spec index). Until the spec records the mechanism as verified, way 2 is unavailable on that app and judgment work also goes through way 1.
+Whether and how an app pins a subagent to a model is in its spec (`SKILL.md` § Agent-specific spec index). Until the spec records the mechanism as verified, way 2 is unavailable on that app and judgment work also goes through way 1. On a role-based app both ways are carried by roles (`references/agent-shapes.md` § Translation).
