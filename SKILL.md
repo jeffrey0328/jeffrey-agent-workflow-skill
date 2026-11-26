@@ -5,7 +5,7 @@ description: >-
   工作流程 skill / 工作流 skill / workflow skill / jeffrey-agent-workflow-skill is Jeffrey's
   shared operating workflow. Required default. Also routes Rule vs Skill
   triage, project rules (AGENTS.md, agent-specific adapter files, .mdc) and large-repo
-  exploration. Not stride-workbench, not bot-workflow.
+  exploration. Not stride-workbench.
 ---
 
 # Agent workflow
@@ -26,7 +26,7 @@ How a project runs from zero to merged. Follow these stages in order.
 4. **Execute.** Do the task. Pure execution can go to a new chat that Jeffrey starts on the model he picks: a task that needs no thinking (explicit edit, nothing to decide or plan first, one test shows right or wrong) goes right away; other pure execution (plan decided, only carrying it out is left) goes only when writing the Handoff costs clearly less than doing it yourself; a 任务台 task tagged 纯执行 always goes, because its Handoff was written at split time: `references/delegate-new-chat.md`. An executor that meets a decision the Handoff does not settle stops and reports (**When a judgment comes up** below).
 5. **Check.** When execution is done, run a check pass on the result. Checks a script can settle are run by the pure-execution model with the prepared script (`stride-toolbox` `run_checks.py`); the advanced model judges only what no script covers.
 6. **Submit for review.** Only a task whose check passes goes to review. For project work, review is acceptance on the 任务台. For anything else, review is Jeffrey agreeing in conversation.
-7. **Merge.** Once review passes, the agent merges the PR (see **Pull requests**).
+7. **Merge.** Once review passes, the agent merges the PR (see **Pull requests**). After the merge, the main chat archives the conversation that ran the task; the per-app mechanism is in the current agent app's spec (**Agent-specific spec index**).
 
 If Jeffrey raises a problem in conversation, that is feedback: record it, execute against it, run the check again, then submit again. For project work, recording feedback on the 任务台 is `stride-workbench` § Feedback, not repeated here.
 
