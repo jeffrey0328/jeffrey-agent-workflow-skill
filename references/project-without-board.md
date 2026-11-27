@@ -1,4 +1,4 @@
-# Project work without the 任务台
+# Project work without the task board
 
 Degraded path for project work when no 任务台 (Stride board) is available (writer design, Jeffrey 2026-11-26, open to his overrule). The seven stages of `SKILL.md` § Workflow still run; only the task store and the board-driven steps change. The same store also records in-project standalone-chat work, board or no board (§ Task store).
 
