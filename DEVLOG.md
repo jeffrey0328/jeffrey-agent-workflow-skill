@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-27 14:34 +08
+- 改了什么：① `SKILL.md` § Pull requests 的回调一条改写：任务台的 `task.accepted` 事件不论经可选的推送回调送达，还是经 `pull_events` / `stride watch` 拉取获得，被唤醒的 agent 都立即合并该合并请求，再按项目自己的派发步骤走；「没有项目过滤」一句收窄为推送回调可能不带项目过滤（`project_id` 为空属正常），先核对任务是否属于当前项目的做法不变。② 两份说明页「合并请求不在 GitHub 上审」一条同步：中文页把「含回调」改为验收事件可推送送达也可拉取获得，英文页改为任务台 `task.accepted` 事件经推送或拉取到达时合并，其余文字不动。③ `references/project-without-board.md` 一级标题由「Project work without the 任务台」改为「Project work without the task board」，正文不动。
+- 为何：任务台 S1 上线了持久的任务事件流水，验收事件除了可选的推送回调，也能由 agent 拉取或用后台命令盯着获得；原文只写推送回调，会误导新接入的 agent。③ 是本次更新前跑全量检查时查出的必修项：英文文件的标题里夹了中文。
+- 涉及：`SKILL.md`（§ Pull requests 回调一条）、`README.md`、`README-EN.md`（合并请求一条）、`references/project-without-board.md`（一级标题）、`DEVLOG.md`（本条）；关联记录按文件名和 `##` 小节登记，一级标题不在其中、也无被引小节改名，`references/cross-reference.md` 不改；档位表、模型取值与 kind.txt 不变。
+
 ## 2026-11-26 05:26 +08
 - 改了什么：`qoder-spec.md` § Model selection 里「子代理钉模型」一条就地从「未验证（2026-11-25）」改为「已验证（2026-11-26）」：机制是 Qoder 主目录 `agents/` 下的用户级代理文件，frontmatter 写 `name`、`description` 和 `model: <池内显示名>`，新文件重启应用后注册；写明证据——探针 `tier-judge-probe.md`（`model: Qwen-4.0-Max`）重启后注册、成功拉起并应答，其子代理任务记录里的 `resolvedModel` 经 `getModels` 对应显示名 Qwen-4.0-Max，而发起它的对话跑的是 Qwen-3.8-Flash，说明钉模型生效、不继承宿主模型；记下 `tools` 字段的解析坑：电脑端 `tools: []` 和命令行文档里的流式数组写法 `tools: [Read]` 都会解析成空工具集、拉起被拒，省略 `tools` 一行才继承默认工具集，所以命令行文档的数组写法不要抄进本应用的用户级代理文件；由此 `references/tier-models.md` § Switching models 第二条途径在 Qoder 上可用，判断和并行小块两种用法派发步骤都可以用，整件任务仍走新对话；探针文件留在 `agents/` 当回归探针，等 Jeffrey 说删再删。
 - 为何：宿主 2026-11-26 应用重启后端到端验证了探针，任务记录可查。证据里的本机绝对路径、会话号、任务号和模型的本机 UUID 属于机器本地值，不进提交内容，正文只写占位路径和显示名。
