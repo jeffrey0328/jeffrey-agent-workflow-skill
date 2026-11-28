@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-28 15:18 +08
+- 改了什么：① `SKILL.md` § Asking Jeffrey 就地收紧：当前应用有提问卡片时，能给预设答案的问题一律出卡；一张卡只问一件事，禁止把多件事或一张表里的多道题塞进同一张卡；开放式、没法预设的问题仍走普通对话。删掉「开放决策合并成一轮卡片」。② 同一条落到派单和新项目问询：未说定的模型／思考档位／转发方式各出一张卡；新项目不按全局时按档位连出七张卡；缺键校验改为一键一卡。③ 两份说明页的对话纪律条、档位条、派单条、怎么用表同步，常见改动表补提问卡片这一行。
+- 为何：Jeffrey 2026-11-28 两条规定——当前应用支持提问卡片且问题能有预设答案时都用卡片；一张卡片只解决一个问题，不要把多个内容塞进一张卡。原先「合并成一轮」会把多件事堆在同一张卡上，和后一条冲突，以后一条为准。
+- 涉及：`SKILL.md`（§ Asking Jeffrey）、`references/external-cli-dispatch.md`（§ Dispatch choices）、`references/tier-models.md`（§ New-project ask、§ Pre-dispatch checks C1）、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；关联记录无被引 `##` 改名，不改 `references/cross-reference.md`；kind.txt 不变。
+
 ## 2026-11-27 14:34 +08
 - 改了什么：① `SKILL.md` § Pull requests 的回调一条改写：任务台的 `task.accepted` 事件不论经可选的推送回调送达，还是经 `pull_events` / `stride watch` 拉取获得，被唤醒的 agent 都立即合并该合并请求，再按项目自己的派发步骤走；「没有项目过滤」一句收窄为推送回调可能不带项目过滤（`project_id` 为空属正常），先核对任务是否属于当前项目的做法不变。② 两份说明页「合并请求不在 GitHub 上审」一条同步：中文页把「含回调」改为验收事件可推送送达也可拉取获得，英文页改为任务台 `task.accepted` 事件经推送或拉取到达时合并，其余文字不动。③ `references/project-without-board.md` 一级标题由「Project work without the 任务台」改为「Project work without the task board」，正文不动。
 - 为何：任务台 S1 上线了持久的任务事件流水，验收事件除了可选的推送回调，也能由 agent 拉取或用后台命令盯着获得；原文只写推送回调，会误导新接入的 agent。③ 是本次更新前跑全量检查时查出的必修项：英文文件的标题里夹了中文。

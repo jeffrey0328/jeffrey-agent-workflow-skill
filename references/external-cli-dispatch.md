@@ -4,7 +4,7 @@ Run a task through an external tool's command line instead of a chat session. Je
 
 ## Dispatch choices — required ask (Jeffrey 2026-11-24/25)
 
-Whenever Jeffrey asks the agent to run one of these CLIs (the trigger phrases above), settle **three choices before launching**. Whatever his request already states is settled — never re-ask it. For a tier whose model the tier configuration (`references/tier-models.md`) already fixes, the model item counts as settled; thinking level and forwarding mode are still asked. The rest go on **one question-card round** (batched, not serial):
+Whenever Jeffrey asks the agent to run one of these CLIs (the trigger phrases above), settle **three choices before launching**. Whatever his request already states is settled — never re-ask it. For a tier whose model the tier configuration (`references/tier-models.md`) already fixes, the model item counts as settled; thinking level and forwarding mode are still asked. Each unsettled item is its own card (`SKILL.md` § Asking Jeffrey — one card, one question):
 
 1. **Model** — if not named, ask on a card that **lists all available options**, enumerated live from the CLI: Cursor `agent models`; Codex `codex debug models`; Claude Code the `--help` alias list plus full names. Never silently run the CLI default.
 2. **Thinking level** — ask which effort/reasoning level, listing what the chosen model/CLI offers: Cursor encodes it in the model key (the `-thinking-high` / `-high` variants in `agent models`); Codex `-c model_reasoning_effort="<level>"` (the config default sits in `~/.codex/config.toml`); Claude Code `--effort <low|medium|high|xhigh|max>`.
