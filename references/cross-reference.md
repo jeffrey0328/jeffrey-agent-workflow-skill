@@ -81,7 +81,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `<agent>-spec.md` on each agent's base branch (Model selection) | Whole file; § Fallback from the dispatch steps; § Switching models from the subagent-pinning status |
 | `references/chat-workflow.md` intro + § Shared mechanics | Whole file |
 | `references/chat-workflow.md` § Steps 1 (host testability call) | § Tier set (Which tier applies) |
-| `references/chat-workflow.md` § Steps 2 + § Shared mechanics (`rework` triage run) | § Switching models |
+| `references/chat-workflow.md` § Shared mechanics | § Switching models |
 | `references/chat-workflow.md` § Steps 4 (failed rounds) | § Fallback |
 | `references/project-without-board.md` § Unchanged | § Tier set + § Pre-dispatch checks + § Fallback |
 | `references/agent-shapes.md` § Tiers as roles + § Translation + § Who does what + § Unchanged in both shapes | § Tier set (incl. Not configured here) + § Host + § Pre-dispatch checks + § Switching models + § Values + § Fallback |

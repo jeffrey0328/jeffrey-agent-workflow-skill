@@ -352,7 +352,7 @@ When the user asks to migrate, or rules already live in a **monolithic adapter f
 
 ## 8.5 Writer model (Jeffrey 2026-11-25)
 
-Project rule files (`AGENTS.md`, `.mdc`, adapter files) are created and updated by the top `Claude` model through the `claude` CLI, never by flash-tier models; the change takes effect only after Jeffrey approves it. The content-boundary and language checks in this file and in `jeffrey-agent-check-skill` apply to that writer as to any other.
+Project rule files (`AGENTS.md`, `.mdc`, adapter files) are created and updated by the app's effective `host` tier model (`references/tier-models.md`); the change takes effect only after Jeffrey approves it. The content-boundary and language checks in this file and in `jeffrey-agent-check-skill` apply to that writer as to any other.
 
 ## 9. Updating existing rules
 
@@ -438,7 +438,7 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 
 - **Check scripts are read-only to the worker.** The acceptance script is written before implementation (by the `decompose` tier) and locked; a merge fails if the worker's branch changed it.
 - **A new script must fail first.** Before use, run it against an empty or deliberately wrong implementation; it must fail. A script that passes anything is not a criterion.
-- **Failure triage before retry.** Classify every acceptance failure as code, environment or spec. Only code failures count toward the two rounds that trigger `fallback`; environment failures get the environment fixed, spec failures go back to `rework`.
+- **Failure triage before retry.** Classify every acceptance failure as code, environment or spec. Only code failures count toward the two rounds that trigger `fallback`; environment failures get the environment fixed, spec failures go back to the host.
 - **Testable but hard may go up early.** A pure-execution task whose acceptance is objectively testable, but whose repeated failures come from implementation difficulty (not from the script), may be re-marked `执行档位：高级` and handled on the `advanced` tier right away, without waiting out the two rounds; tell Jeffrey why the mark changed.
 - **Verification runs isolated.** Build and test verification runs in a fresh session of its own — clean context, separate from the implementation session it checks; the main chat receives only the result.
 - **Regression is cumulative.** Each task's acceptance script joins the project's full suite; the full suite runs before every merge.

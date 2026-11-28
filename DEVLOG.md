@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-28 21:10 +08
+- 改了什么：档位由七个改为六个，取消小重拆档：① `references/tier-models.md`：档位表删小重拆一行，「推荐①」列改为「起点建议」并改成当前取值；取值由「池内显示名或命令行引用」两种写法，改为统一对象，含 `model`、`run`（`agent` 应用直接用／`cli` 外部命令行，后者为备选路径）、`cli` 三个字段，一档只写一种方式、用不了就停下问 Jeffrey、不自动切换；纯执行候选全用不了、升级兜底连续失败两轮，都停下交 Jeffrey 决定；删去「拆解档与执行档用不同模型家族」的建议；预检 C2、C4、新项目询问、档位数同步改为六档。② 写记忆、写 skill、写项目规则都由调度档（`host`）的模型承担，改动在 `SKILL.md`（Skill writer、Memory writer）、`references/project-rules.md`、`references/tier-models.md`（Not configured here）。③ 没有任务描述的独立活儿：Jeffrey 仍会说明要求，宿主据此加提问判档，出卡跟他确认后才开工；纯执行遇到要判断的事退回宿主；设计类任务里生成图归设计出图档，用代码还原和做 HTML 或其他设计页面归高级档，改动在 `references/chat-workflow.md`、`references/tier-models.md`。④ `qoder-spec.md` 把「命令行引用」一条改为按 `run` 字段区分 `agent` 与 `cli` 两种派发；`references/agent-shapes.md`、`references/cross-reference.md`、`references/project-without-board.md`、`SKILL.md` 路由表、`README.md`、`README-EN.md` 中的档位数、小重拆和相关描述同步。
+- 为何：Jeffrey 2026-11-28 重配全部档位：Claude 模型已在应用模型池里，直接按池内名字用，外部命令行降为备选路径；主对话自己判档并先跟他确认，小重拆没有用处；写记忆和 skill 统一用调度档模型；他不要「不同家族」这类建议出现在配置里。配套的 `~/.qoder-cn/tier-models.json` 已按新写法改好。
+- 涉及：`SKILL.md`、`qoder-spec.md`、`references/tier-models.md`、`references/chat-workflow.md`、`references/agent-shapes.md`、`references/cross-reference.md`、`references/project-without-board.md`、`references/project-rules.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）。
+
 ## 2026-11-28 20:25 +08
 - 改了什么：`SKILL.md` 在 § Git workflow 与 § Pull requests 之间新增一节「Privacy in committed content」：机器本地值（带用户名的绝对路径、设备序列号、IP、账号或会话号、令牌、密钥、手机号、邮箱）不进入提交，改放 git 忽略的 `local.md` 并提交 `local.example.md` 占位模板；提交前扫描暂存区、推送前扫描未推送提交；已进入远程历史的值需 Jeffrey 批准才改写历史；密钥类文件不提交、取消跟踪并提出轮换。
 - 为何：Jeffrey 2026-11-28 要求涉及隐私的问题由 agent 主动发现并给出方案，不再等他提醒。这次发现的问题是：手机序列号与 adb 绝对路径已进入远程历史，`settings.json` 含明文密钥却被跟踪。
