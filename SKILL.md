@@ -138,6 +138,15 @@ Global rule (Jeffrey 2026-11-17, base branches 2026-11-21). Applies to every pro
 
 `<hash4>` is the short hash of the commit the branch was cut from. A base branch carries only its own agent's specific files. Skill and plugin repositories use the same branch set: agent-specific work (an app spec) stays on that agent's base branch; shared content goes through a trunk-cut branch into the trunk and into each base branch, one copy each.
 
+## Privacy in committed content
+
+Global rule (Jeffrey 2026-11-28). Applies to every repository the agent commits to: projects, config, skills, memory. The agent finds privacy problems itself and proposes a concrete fix; Jeffrey should not have to point them out.
+
+- Machine-local values never go into committed files: absolute paths with a username, device serials, IP addresses, account or session IDs, tokens, API keys, phone numbers, email addresses. Keep them in a git-ignored `local.md` next to the file that needs them (for user memory: `memory/local.md`), commit a `local.example.md` with the same keys and `<PLACEHOLDER>` values, and refer to the key in committed text instead of the value.
+- Scan the staged diff before every commit and all unpushed commits before every push. A hit blocks the step until it is fixed or Jeffrey explicitly accepts it.
+- A value that is already in remote history stays there unless Jeffrey approves a history rewrite. Say so, and list the options.
+- Never commit secret-bearing files: settings or MCP files holding provider keys, `.auth/`, `*.pem`, password files. Untrack them, ignore them locally, and offer key rotation if the value was exposed.
+
 ## Pull requests
 
 Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任务台 (project work) or by agreeing with the agent in conversation (everything else). The agent merges the PR itself; do not wait for a separate "merge it" message.

@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-28 20:25 +08
+- 改了什么：`SKILL.md` 在 § Git workflow 与 § Pull requests 之间新增一节「Privacy in committed content」：机器本地值（带用户名的绝对路径、设备序列号、IP、账号或会话号、令牌、密钥、手机号、邮箱）不进入提交，改放 git 忽略的 `local.md` 并提交 `local.example.md` 占位模板；提交前扫描暂存区、推送前扫描未推送提交；已进入远程历史的值需 Jeffrey 批准才改写历史；密钥类文件不提交、取消跟踪并提出轮换。
+- 为何：Jeffrey 2026-11-28 要求涉及隐私的问题由 agent 主动发现并给出方案，不再等他提醒。这次发现的问题是：手机序列号与 adb 绝对路径已进入远程历史，`settings.json` 含明文密钥却被跟踪。
+- 涉及：`SKILL.md`（新增一节）、`DEVLOG.md`（本条）。
+
 ## 2026-11-27 14:34 +08
 - 改了什么：① `SKILL.md` § Pull requests 的回调一条改写：任务台的 `task.accepted` 事件不论经可选的推送回调送达，还是经 `pull_events` / `stride watch` 拉取获得，被唤醒的 agent 都立即合并该合并请求，再按项目自己的派发步骤走；「没有项目过滤」一句收窄为推送回调可能不带项目过滤（`project_id` 为空属正常），先核对任务是否属于当前项目的做法不变。② 两份说明页「合并请求不在 GitHub 上审」一条同步：中文页把「含回调」改为验收事件可推送送达也可拉取获得，英文页改为任务台 `task.accepted` 事件经推送或拉取到达时合并，其余文字不动。③ `references/project-without-board.md` 一级标题由「Project work without the 任务台」改为「Project work without the task board」，正文不动。
 - 为何：任务台 S1 上线了持久的任务事件流水，验收事件除了可选的推送回调，也能由 agent 拉取或用后台命令盯着获得；原文只写推送回调，会误导新接入的 agent。③ 是本次更新前跑全量检查时查出的必修项：英文文件的标题里夹了中文。
