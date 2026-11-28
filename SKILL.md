@@ -37,11 +37,13 @@ If Jeffrey raises a problem in conversation, that is feedback: record it, execut
 
 ## Asking Jeffrey
 
-Global rule. When a question has a yes/no answer or a small set of likely answers, ask it with the question card (`AskQuestion`, where the agent has it) and preset those options. Jeffrey can still type his own answer on the card. Open-ended questions (for example asking for a name) stay as plain conversation.
+Global rule. When the current agent app supports question cards, every question that can carry preset answers is asked on a card, with those options filled in. Jeffrey can still type his own answer on the card. The current app has no card → ask in conversation. A question with no sensible presets (for example asking for a name) stays as plain conversation.
 
 **Cards carry their own context (Jeffrey 2026-11-21).** Every card's question text names its subject and gives the minimal background — which skill/thing/task the question is about and why it is being asked — then the actual question. He reads cards cold; never a bare 「用哪个机制？」-style question that assumes he is tracking the thread. Options stay short; the context lives in the question text or one lead-in sentence before the card.
 
-**Never make him repeat (Jeffrey 2026-11-21).** Before asking, check this conversation and memory (start with the profile `user-decision-language-profile`) for an answer he already gave; a settled question is never asked again. Batch every open decision into one card round instead of serial single questions. Only ask what is genuinely his to decide and still unsettled; technical details the agent settles itself.
+**One card, one question (Jeffrey 2026-11-28).** Each card settles exactly one question. Do not pack two decisions, two topics, or a list of questions onto one card — including one form that holds several questions. Several open decisions become several cards.
+
+**Never make him repeat (Jeffrey 2026-11-21).** Before asking, check this conversation and memory (start with the profile `user-decision-language-profile`) for an answer he already gave; a settled question is never asked again. Only ask what is genuinely his to decide and still unsettled; technical details the agent settles itself.
 
 ## Language
 
