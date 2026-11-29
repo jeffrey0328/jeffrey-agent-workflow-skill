@@ -111,7 +111,7 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 
 ## Start of conversation
 
-Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and skills on it can be hours behind GitHub (checked 2026-11-14: a fresh VM lacked PRs merged the same day, and this skill's newest rules). On the first turn of every conversation, before relying on any skill or project rule:
+Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and skills on it can be hours behind GitHub. On the first turn of every conversation, before relying on any skill or project rule:
 
 1. Bring every checkout you will read or change up to its GitHub branch (`git fetch`, then fast-forward only): the trunk for trunk-resting checkouts, the current agent's base branch for checkouts resting there — the normal state for project and skill repositories. That means this skill, other attached skills, and the project repository.
 2. Do not fast-forward over uncommitted work or from a task work branch; resting on the trunk or an agent base branch is normal, not a dirty non-default branch. Report exceptions in one sentence and continue.
@@ -124,13 +124,12 @@ Read a skill file only after you have confirmed it is the synced, latest version
 - For each skill checkout, check that `git rev-parse HEAD` equals `origin/` plus the branch it rests on (after the fetch).
 - Check that `<skills path>/<name>` really points at that checkout.
 - If either check fails, what you would read is a stale copy. Do not treat it as current rules. Fix the sync first, then read.
-- Real case (2026-11-15): a snapshot about 8 hours old still carried the previous rule text although the new rule had already been pushed to `main`. A new conversation read the old text as current.
 
 ## Git workflow
 
 Global rule (Jeffrey 2026-11-17, base branches 2026-11-21). Applies to every project repository. A project's `AGENTS.md` only adds what is specific to that project.
 
-- Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats, and never anything outside the project folder (Jeffrey 2026-11-28). Before it opens a task chat, the host itself switches the project folder to the task branch and checks that the design basis the task cites is on that branch; the chat is never told to switch branches or to work elsewhere. If the project folder holds uncommitted changes the host did not make, or its branch does not match, the host stops and asks Jeffrey what to do with them; it never routes around them. A `git worktree` is allowed only when Jeffrey agrees to it in that conversation, and then only inside the project folder; the host runs `git worktree remove` after the merge. This replaces the 2026-11-26 exception, which let the host cut one on its own when another chat held the checkout.
+- Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats, and never anything outside the project folder (Jeffrey 2026-11-28). Before it opens a task chat, the host itself switches the project folder to the task branch and checks that the design basis the task cites is on that branch; the chat is never told to switch branches or to work elsewhere. If the project folder holds uncommitted changes the host did not make, or its branch does not match, the host stops and asks Jeffrey what to do with them; it never routes around them. A `git worktree` is allowed only when Jeffrey agrees to it in that conversation, and then only inside the project folder; the host runs `git worktree remove` after the merge.
 - The checkout rests on the current agent's base branch `<agent>/main`, which carries that agent's specific files on top of the trunk; the trunk `main` stays agent-neutral. Which content sits on which branch: `jeffrey-agent-check-skill` `references/rule-norms.md` § Which home.
 - Project trunk content (Jeffrey 2026-11-25): someone who clones only the trunk, with an unconfigured agent, gets a clean project — nothing in it that some agent cannot use. The trunk holds the project's own files plus content every agent can use; `AGENTS.md` on the trunk keeps only agent-neutral project facts, including the line that triggers the start-of-conversation sync. The project's `.stride/` task records stay on the trunk, tracked and never ignored. What counts as Jeffrey's own configuration is rule text: the 任务台 flow details and any per-agent sections live on the base branch, not the trunk. A base branch behind the trunk is normal: merge the trunk in before cutting a task branch from it (§ Branch discipline in `references/external-cli-dispatch.md` has the check). Creating `<agent>/main` in a project for the first time triggers the tier-model ask (`references/tier-models.md` § New-project ask).
 - Never edit the trunk (`main`) or a base branch directly.
@@ -215,6 +214,7 @@ These are global commands, not part of any skill. Run them directly.
 | `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, pull requests, Rule vs Skill triage |
 | `references/` | `project-rules.md`, `repo-exploration.md`, `chat-workflow.md`, `project-without-board.md`, `agent-shapes.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `external-worker.md`, `tier-models.md`, `cross-reference.md` (关联记录) |
 | `examples/` | `agent-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
+| `memory/` | `pitfalls.md`: experience records (entry fields Symptom, Cause, Do next time); read its `## Distilled` before the work an entry covers, append what a run showed — layout in `jeffrey-agent-check-skill` `references/skill-authoring.md` § Experience records |
 | `kind.txt` | Rewrite policy: one line `演进` or `底本` |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
 

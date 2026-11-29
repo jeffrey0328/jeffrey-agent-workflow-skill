@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-29 17:00 +08
+- 改了什么：把混在步骤里的经验剥出来。`SKILL.md` § Start of conversation 去掉「2026-11-14 实测新虚拟机缺 PR」的括号和「2026-11-15 真实案例」一条，三步和检查步骤原样保留；§ Git workflow 去掉「取代 2026-11-26 例外」的历史句，规则本身不变。`references/external-cli-dispatch.md`：代理一节去掉「重试约 1 小时 45 分后正常结束」的括号；「沙箱与 Gradle」一条由实测叙述改写成三步（用完全访问沙箱启动并保留代理环境、加重跑参数、启动失败先按第一步重启再报失败）。`references/repo-exploration.md` 去掉「用户看到智能体卡住」的症状叙述，改成「递归列目录前先指明目录」的约束。被剥出的两件事（旧快照被当成现行规则、代理没开导致的假死）记进新建的 `memory/pitfalls.md`，每条写明症状、原因、下次怎么做，并指回仍在原处的步骤；§ Layout 加 `memory/` 一行，关联记录加对应一节。
+- 为何：Jeffrey 2026-11-29 裁定经验只有能写成「做一件事的有序步骤」才进 skill 内容，并要求把现有 skill 里混在一起的部分理出来，且不能改到不能用。
+- 涉及：`SKILL.md`、`references/external-cli-dispatch.md`、`references/repo-exploration.md`、`references/cross-reference.md`、`memory/pitfalls.md`（新）、`DEVLOG.md`；未改任何被引的 `##` 标题。「费用政策」一节含订阅与价格等账号信息，是否拆分待 Jeffrey 裁定，本次未动。
+
 ## 2026-11-29 15:00 +08
 - 改了什么：`SKILL.md` § Updating skills 就地改写：agent 配置类仓库（skill 仓库、skills 总库、个人配置库）改完后，检查通过、隐私扫描干净、没有需要 Jeffrey 决定的内容时，agent 自己提交、合并、推送，事后告诉他改了什么，拿不准才问；强推和改写历史不在许可内；其他仓库仍然先问；新建缺失的仓库仍然先问。§ Pull requests 表加一行对应，并在要点里加一条「事后一句话告知」，「其他」一行去掉 skill 修改。两份 README 同步。
 - 为何：Jeffrey 2026-11-29 补充：agent 配置相关仓库的合并，没有需要他决定的内容就直接合并，不必每次都问，拿不准才问。

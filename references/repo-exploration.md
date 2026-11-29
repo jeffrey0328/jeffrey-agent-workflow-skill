@@ -1,11 +1,10 @@
 # Repo exploration: avoid full recursive scans (tool timeouts)
 
-When exploring **any** user repo—not only during skill authoring—agent shell and search tools may **hang or hit timeouts** on whole-tree recursive listing. This is **not** a compile or build failure; it is **over-broad I/O** (e.g. waiting several minutes, then **interrupted** with no useful result).
+When exploring **any** user repo—not only during skill authoring—agent shell and search tools may **hang or hit timeouts** on whole-tree recursive listing. This is **not** a compile or build failure; it is **over-broad I/O**. Name the directory before any recursive listing or search.
 
 ## Typical failure patterns
 
 - Shell: `Get-ChildItem -Recurse`, `find`, or unconstrained file walks over a **plugin root**, **monorepo root**, or trees that include `Intermediate/`, `Binaries/`, `DerivedDataCache/`, `.git`, `node_modules`.
-- Symptom: the user sees the agent **stuck waiting**; the session may abort the command after a long block.
 
 ## Prefer (small scope, named paths)
 

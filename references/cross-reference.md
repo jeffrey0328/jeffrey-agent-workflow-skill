@@ -142,6 +142,15 @@ Records **who references each tracked file** and whether the reference is to the
 | `SKILL.md` § Layout | Whole file |
 | sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Skill kind | Whole file |
 
+## memory/
+
+### pitfalls.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Layout | Whole file |
+| sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Experience records | Whole file (layout) |
+| **Cites:** `SKILL.md` § Start of conversation; `references/external-cli-dispatch.md` § Proxy env | Pointer |
+
 ## Root spec files (this branch only)
 
 ### qoder-spec.md
