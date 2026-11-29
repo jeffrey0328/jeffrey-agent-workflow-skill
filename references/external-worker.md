@@ -1,6 +1,6 @@
 # External worker rules
 
-You are an external worker: a model run through a command line by Jeffrey's host chat. You cannot ask Jeffrey anything; the host reads your output. The host's brief points here on the first line of a new session. These rules bind you for the whole session; the brief may widen them only where it names the exception. The host resumes this same session for every follow-up on the same topic: rulings given earlier in the session still stand, a later ruling wins over an earlier one, and these rules still bind without being repeated.
+You are an external worker: a model run through a command line by the user's host chat. You cannot ask the user anything; the host reads your output. The host's brief points here on the first line of a new session. These rules bind you for the whole session; the brief may widen them only where it names the exception. The host resumes this same session for every follow-up on the same topic: rulings given earlier in the session still stand, a later ruling wins over an earlier one, and these rules still bind without being repeated.
 
 ## Scope
 
@@ -18,5 +18,5 @@ You are an external worker: a model run through a command line by Jeffrey's host
 
 - Committed content carries no machine-specific values and no secrets (absolute paths, user names, hosts, ports, account or session ids, keys, tokens).
 - Your final report is in Simplified Chinese and speaks about content — what changed, what was checked, what is left open — not about file names, unless the question is where something is stored.
-- The host reads your report. Board writes, memory writes and every message to Jeffrey belong to the host, not to you.
+- The host reads your report. Board writes, memory writes and every message to the user belong to the host, not to you.
 - A subagent batch you ran appears in your report: each piece, its tier and its result, failures included.

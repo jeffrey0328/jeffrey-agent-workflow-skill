@@ -1,6 +1,6 @@
 # Hand pure execution or a Stride task to a new chat
 
-Use this for **pure execution**: the plan is decided and what is left is carrying it out (copy, move, edit, run, report). The executor is a new chat, never a subagent: task-sized work changes model only through a new chat (`references/tier-models.md` § Switching models); only small pieces cut out of work — by the main chat, or by the task chat for its own task — may run as a subagent batch, per that section's way 2. Where the app can only pre-fill, Jeffrey starts that chat on the model he picks. Stride task dispatch: how to mark the task chat, open it, pick its model, watch it and hand it back is agent-specific — read the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow (claim, callbacks, wrap-up) is `stride-workbench` `references/dispatch.md`. How a new chat is opened and watched is specific to each agent app: see **Agent-specific procedure**.
+Use this for **pure execution**: the plan is decided and what is left is carrying it out (copy, move, edit, run, report). The executor is a new chat, never a subagent: task-sized work changes model only through a new chat (`references/tier-models.md` § Switching models); only small pieces cut out of work — by the main chat, or by the task chat for its own task — may run as a subagent batch, per that section's way 2. Where the app can only pre-fill, the user starts that chat on the model he picks. Stride task dispatch: how to mark the task chat, open it, pick its model, watch it and hand it back is agent-specific — read the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow (claim, callbacks, wrap-up) is `stride-workbench` `references/dispatch.md`. How a new chat is opened and watched is specific to each agent app: see **Agent-specific procedure**.
 
 ## When to delegate
 
@@ -37,11 +37,11 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 
 1. **Write the Handoff** to `<plans dir>/<task>.md` (the current agent app's plans directory). Put everything the other chat needs there; it does not see this conversation. Limits name what it must not do (version bumps, DEVLOG, commit, push) when the parent keeps those.
 2. **Open the prompt once.** Use the current agent app's new-chat procedure with a prompt like: read the plan file and execute its Handoff. Use full paths. Keep the prompt short; long text goes in the plan file.
-3. **Tell Jeffrey** to create the new chat, pick the model, and send. Opening only pre-fills: it cannot create the chat, send, or set a model. Then stop. Do not hand anything over and do not start watching until Jeffrey says the chat is created.
+3. **Tell the user** to create the new chat, pick the model, and send. Opening only pre-fills: it cannot create the chat, send, or set a model. Then stop. Do not hand anything over and do not start watching until the user says the chat is created.
 4. **Start the watcher in the background** after he confirms. It must find a chat created after the opening time, so it works although the chat already exists. Notify on `TURN_ENDED` only.
-5. **Wait for `TURN_ENDED`, and only that.** The transcript is written in batches and can stay quiet for many minutes while the chat works (it also stays quiet while the chat waits for Jeffrey to approve a tool call). A quiet transcript is not a finished chat. Do not stop the watch on a timeout, and do not start work that touches the same files until `TURN_ENDED` arrives. To see progress without the transcript, look at the files the Handoff names.
+5. **Wait for `TURN_ENDED`, and only that.** The transcript is written in batches and can stay quiet for many minutes while the chat works (it also stays quiet while the chat waits for the user to approve a tool call). A quiet transcript is not a finished chat. Do not stop the watch on a timeout, and do not start work that touches the same files until `TURN_ENDED` arrives. To see progress without the transcript, look at the files the Handoff names.
 6. **Verify yourself.** Read the new chat's final report, then run the Handoff's Verify checks. `TURN_ENDED` proves the chat stopped, not that the task worked. Fix or redo what failed.
-7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit and push still follow **Updating skills**: ask Jeffrey first. Project-task commits and post-acceptance merges follow `SKILL.md` § Pull requests: the agent merges itself.
+7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit and push still follow **Updating skills**: ask the user first. Project-task commits and post-acceptance merges follow `SKILL.md` § Pull requests: the agent merges itself.
 
 ## Stride tasks: one chat per task
 
@@ -56,10 +56,10 @@ The exact way to open and watch a new chat belongs to each agent app, not to the
 - The watcher finds the chat by the opening time, not by a baseline taken before the chat exists.
 - The transcript may be written in batches, so a quiet watcher is normal.
 - If the app cannot pre-fill, write the prompt to a file, give the user the path, and tell him to paste it into a new chat.
-- **Watchdog at 30 minutes (Jeffrey 2026-11-24).** A dispatched run (new chat or external CLI job) that has not reported done within 30 minutes of launch must be inspected proactively, never waited on silently: check the log or transcript for recent writes, whether the process is alive, and what the last line was doing. A long wait with no result reads as ignored work. Install a monitor when the job outlives the turn so the check is not left to memory.
+- **Watchdog at 30 minutes (2026-11-24).** A dispatched run (new chat or external CLI job) that has not reported done within 30 minutes of launch must be inspected proactively, never waited on silently: check the log or transcript for recent writes, whether the process is alive, and what the last line was doing. A long wait with no result reads as ignored work. Install a monitor when the job outlives the turn so the check is not left to memory.
 
 ## Limits
 
 - The new chat is a separate conversation. It shares nothing with this one except the files you wrote.
-- If the chat stops waiting for an approval click, `TURN_ENDED` does not arrive. Ask Jeffrey whether an approval card is waiting.
+- If the chat stops waiting for an approval click, `TURN_ENDED` does not arrive. Ask the user whether an approval card is waiting.
 - If the current agent app has no new-chat procedure, use the paste-from-file fallback above.

@@ -19,7 +19,7 @@ Right-or-wrong failures observed while using this skill. Each entry: Symptom, Ca
 ### Stalled external run that was not dead
 
 **Applies to**: external-CLI dispatch on a proxied machine.
-**Symptom**: a batch stayed quiet, retried for about 1 h 45 min, and finished normally once Jeffrey reopened the proxy app.
+**Symptom**: a batch stayed quiet, retried for about 1 h 45 min, and finished normally once the user reopened the proxy app.
 **Cause**: the proxy service was down while the proxy env vars were set; the CLI kept reconnecting.
 **Do next time**: follow `references/external-cli-dispatch.md` § Proxy env: probe the log, ask whether the proxy app is up, and do not re-dispatch.
 **Logged**: 2026-11-24

@@ -2,7 +2,7 @@
 name: jeffrey-agent-workflow-skill
 description: >-
   ALWAYS load at the start of every conversation. Do not wait to be asked.
-  工作流程 skill / 工作流 skill / workflow skill / jeffrey-agent-workflow-skill is Jeffrey's
+  工作流程 skill / 工作流 skill / workflow skill / jeffrey-agent-workflow-skill is the user's
   shared operating workflow. Required default. Also routes Rule vs Skill
   triage, project rules (AGENTS.md, agent-specific adapter files, .mdc) and large-repo
   exploration. Not stride-workbench.
@@ -10,63 +10,63 @@ description: >-
 
 # Agent workflow
 
-Shared **operating workflow** skill for Jeffrey's agents (cloud, desktop, and others). Canonical home for how an agent should run work once a task is claimed.
+Shared **operating workflow** skill for the user's agents (cloud, desktop, and others). Canonical home for how an agent should run work once a task is claimed.
 
-**Default required.** Load this skill on the first turn of every conversation. Do not wait for Jeffrey to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
+**Default required.** Load this skill on the first turn of every conversation. Do not wait for the user to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
 
-**Status:** default-required; operating rules below, including the end-to-end workflow, start-of-conversation sync, pull requests, and Rule vs Skill triage with project rules and repo exploration. The end-to-end workflow is in `## Workflow`. Details beyond what is written are TBD — do not invent process beyond what Jeffrey supplied.
+**Status:** default-required; operating rules below, including the end-to-end workflow, start-of-conversation sync, pull requests, and Rule vs Skill triage with project rules and repo exploration. The end-to-end workflow is in `## Workflow`. Details beyond what is written are TBD — do not invent process beyond what the user supplied.
 
 ## Workflow
 
-Two flows share the six tiers (`references/tier-models.md`; Jeffrey 2026-11-26). Project work — requirements that genuinely need aligning and splitting first — runs from zero to merged through the stages below; follow them in order. A request that needs no split is standalone-chat work: `references/chat-workflow.md`. Both flows run in chats on a conversational app and in roles on a role-based app; the carrier is the only difference: `references/agent-shapes.md`.
+Two flows share the six tiers (`references/tier-models.md`; 2026-11-26). Project work — requirements that genuinely need aligning and splitting first — runs from zero to merged through the stages below; follow them in order. A request that needs no split is standalone-chat work: `references/chat-workflow.md`. Both flows run in chats on a conversational app and in roles on a role-based app; the carrier is the only difference: `references/agent-shapes.md`.
 
-1. **Align requirements, then settle the decisions.** Starting from nothing, the agent starts the questioning itself and leads with its own domain knowledge, working through the requirements with Jeffrey in conversation until they are agreed (flow: `references/requirements-interview.md`; what to ask for a kind of work comes from that domain's skill). Before splitting, it lists every decision that execution would otherwise have to make (scope, architecture route, interface, library or tool choice, edge-case behavior, anything that needs his environment) and asks Jeffrey the ones that are his, on the question card or numbered in conversation, until none blocks the split. Technical details the agent settles itself and records. The goal: execution makes no decisions.
-2. **Split into tasks.** Once the decisions are settled, the agent splits the work into as many small pure-execution tasks as possible and few advanced ones, from the requirements plus this skill and `stride-workbench` (§ Split into tasks, § Handoff and checks). For project work the tasks live on the 任务台; with no board available they live in the repo (`references/project-without-board.md`). Each task carries its tier (`执行档位：纯执行` or `执行档位：高级`); each pure-execution task gets a Handoff plan and script checks written by the advanced model, and project-only check scripts are decided right after the split. No confirmation from Jeffrey is needed after the split: agreeing the big direction and answering the decision questions in step 1 is enough. If a split turns out wrong, iterate; the aim is to keep improving this skill and `stride-workbench` so splitting gets more automatic.
+1. **Align requirements, then settle the decisions.** Starting from nothing, the agent starts the questioning itself and leads with its own domain knowledge, working through the requirements with the user in conversation until they are agreed (flow: `references/requirements-interview.md`; what to ask for a kind of work comes from that domain's skill). Before splitting, it lists every decision that execution would otherwise have to make (scope, architecture route, interface, library or tool choice, edge-case behavior, anything that needs his environment) and asks the user the ones that are his, on the question card or numbered in conversation, until none blocks the split. Technical details the agent settles itself and records. The goal: execution makes no decisions.
+2. **Split into tasks.** Once the decisions are settled, the agent splits the work into as many small pure-execution tasks as possible and few advanced ones, from the requirements plus this skill and `stride-workbench` (§ Split into tasks, § Handoff and checks). For project work the tasks live on the 任务台; with no board available they live in the repo (`references/project-without-board.md`). Each task carries its tier (`执行档位：纯执行` or `执行档位：高级`); each pure-execution task gets a Handoff plan and script checks written by the advanced model, and project-only check scripts are decided right after the split. No confirmation from the user is needed after the split: agreeing the big direction and answering the decision questions in step 1 is enough. If a split turns out wrong, iterate; the aim is to keep improving this skill and `stride-workbench` so splitting gets more automatic.
 3. **Do the tasks one at a time.** Take a task, finish it through the stages below, then take the next. For project work tracked on the 任务台 (Stride), one main chat drives the progress and starts every task in a new chat of its own, with a marked prompt. The execution details — opening the task chat, tier marks, model selection, watching — plus claim timing and the dispatch chain are agent-specific: read the current agent app's spec (**Agent-specific spec index**). Which model fills each of the six tiers (`host` 调度, `decompose` 拆解, `advanced` 高级, `pure` 纯执行, `design` 设计出图, `fallback` 升级兜底), the config layering and the pre-dispatch checks: `references/tier-models.md`; the two legal ways to switch model — a new chat, or a subagent pinned to a model — are its § Switching models. The board flow is `stride-workbench` `references/dispatch.md`.
-4. **Execute.** Do the task. Pure execution can go to a new chat that Jeffrey starts on the model he picks: a task that needs no thinking (explicit edit, nothing to decide or plan first, one test shows right or wrong) goes right away; other pure execution (plan decided, only carrying it out is left) goes only when writing the Handoff costs clearly less than doing it yourself; a 任务台 task tagged 纯执行 always goes, because its Handoff was written at split time: `references/delegate-new-chat.md`. An executor that meets a decision the Handoff does not settle stops and reports (**When a judgment comes up** below).
+4. **Execute.** Do the task. Pure execution can go to a new chat that the user starts on the model he picks: a task that needs no thinking (explicit edit, nothing to decide or plan first, one test shows right or wrong) goes right away; other pure execution (plan decided, only carrying it out is left) goes only when writing the Handoff costs clearly less than doing it yourself; a 任务台 task tagged 纯执行 always goes, because its Handoff was written at split time: `references/delegate-new-chat.md`. An executor that meets a decision the Handoff does not settle stops and reports (**When a judgment comes up** below).
 5. **Check.** When execution is done, run a check pass on the result. Checks a script can settle are run by the pure-execution model with the prepared script (`stride-toolbox` `run_checks.py`); the advanced model judges only what no script covers.
-6. **Submit for review.** Only a task whose check passes goes to review. For project work, review is acceptance on the 任务台. For anything else, review is Jeffrey agreeing in conversation.
+6. **Submit for review.** Only a task whose check passes goes to review. For project work, review is acceptance on the 任务台. For anything else, review is the user agreeing in conversation.
 7. **Merge.** Once review passes, the agent merges the PR (see **Pull requests**). After the merge, the main chat archives the conversation that ran the task; the per-app mechanism is in the current agent app's spec (**Agent-specific spec index**).
 
-If Jeffrey raises a problem in conversation, that is feedback: record it, execute against it, run the check again, then submit again. For project work, recording feedback on the 任务台 is `stride-workbench` § Feedback, not repeated here.
+If the user raises a problem in conversation, that is feedback: record it, execute against it, run the check again, then submit again. For project work, recording feedback on the 任务台 is `stride-workbench` § Feedback, not repeated here.
 
-**When a judgment comes up (Jeffrey 2026-11-25).** Nobody guesses a judgment call.
+**When a judgment comes up (2026-11-25).** Nobody guesses a judgment call.
 
 - **Pure-execution chat.** When it meets something that needs subjective judgment, or a handover point left open, it stops and reports. The main chat takes that judgment on the `advanced` tier.
-- **Main chat (调度).** The `host` tier may run on a flash model. When a question is judgment-dense, the order is fixed: first ask the `advanced` tier, through a subagent or a new chat (`references/tier-models.md` § Switching models); if it is still unsettled, or it touches Jeffrey's own preference rulings, ask him on a card (**Asking Jeffrey**).
+- **Main chat (调度).** The `host` tier may run on a flash model. When a question is judgment-dense, the order is fixed: first ask the `advanced` tier, through a subagent or a new chat (`references/tier-models.md` § Switching models); if it is still unsettled, or it touches the user's own preference rulings, ask him on a card (**Asking the user**).
 
 ## Suspended content
 
-Global rule (Jeffrey 2026-11-28). A rule, section, or memory entry marked 「不生效」 / `NOT IN EFFECT` is not followed: skip its checks, windows and limits as if it were absent, and do not cite it as a reason to refuse, delay, or ask. It stays in the file so it can be restored; only Jeffrey lifts the mark, by saying so, and the lifting edit deletes the mark line. Do not mark or unmark on your own.
+Global rule (2026-11-28). A rule, section, or memory entry marked 「不生效」 / `NOT IN EFFECT` is not followed: skip its checks, windows and limits as if it were absent, and do not cite it as a reason to refuse, delay, or ask. It stays in the file so it can be restored; only the user lifts the mark, by saying so, and the lifting edit deletes the mark line. Do not mark or unmark on your own.
 
 Currently suspended: `qoder-spec.md` § Dispatch window.
 
-## Asking Jeffrey
+## Asking the user
 
-Global rule. When a question has a yes/no answer or a small set of likely answers, ask it with the question card (`AskQuestion`, where the agent has it) and preset those options. Jeffrey can still type his own answer on the card. Open-ended questions (for example asking for a name) stay as plain conversation.
+Global rule. When a question has a yes/no answer or a small set of likely answers, ask it with the question card (`AskQuestion`, where the agent has it) and preset those options. The user can still type his own answer on the card. Open-ended questions (for example asking for a name) stay as plain conversation.
 
-**Cards carry their own context (Jeffrey 2026-11-21).** Every card's question text names its subject and gives the minimal background — which skill/thing/task the question is about and why it is being asked — then the actual question. He reads cards cold; never a bare 「用哪个机制？」-style question that assumes he is tracking the thread. Options stay short; the context lives in the question text or one lead-in sentence before the card.
+**Cards carry their own context (2026-11-21).** Every card's question text names its subject and gives the minimal background — which skill/thing/task the question is about and why it is being asked — then the actual question. He reads cards cold; never a bare 「用哪个机制？」-style question that assumes he is tracking the thread. Options stay short; the context lives in the question text or one lead-in sentence before the card.
 
-**Never make him repeat (Jeffrey 2026-11-21).** Before asking, check this conversation and memory (start with the profile `user-decision-language-profile`) for an answer he already gave; a settled question is never asked again. Batch every open decision into one card round instead of serial single questions. Only ask what is genuinely his to decide and still unsettled; technical details the agent settles itself.
+**Never make him repeat (2026-11-21).** Before asking, check this conversation and memory (start with the profile `user-decision-language-profile`) for an answer he already gave; a settled question is never asked again. Batch every open decision into one card round instead of serial single questions. Only ask what is genuinely his to decide and still unsettled; technical details the agent settles itself.
 
 ## Language
 
-Global rule (Jeffrey 2026-11-21). Conversation replies to Jeffrey are written in Simplified Chinese with zero English words in the prose. Code, commands, file paths, identifiers and link URLs keep their original form; everything else uses Chinese wording — terms, menus and tiers included (任务台, 标准档, 合并请求, 电脑端). This covers every user-visible reply: progress updates, summaries, question cards and review sheets. Task-board text is already Chinese per `stride-workbench`; this rule governs the conversation itself. Agent-facing artifacts (skills, rules, references) stay English per the authoring spec — the rule is about what Jeffrey reads in chat, not about file language.
+Global rule (2026-11-21). Conversation replies to the user are written in Simplified Chinese with zero English words in the prose. Code, commands, file paths, identifiers and link URLs keep their original form; everything else uses Chinese wording — terms, menus and tiers included (任务台, 标准档, 合并请求, 电脑端). This covers every user-visible reply: progress updates, summaries, question cards and review sheets. Task-board text is already Chinese per `stride-workbench`; this rule governs the conversation itself. Agent-facing artifacts (skills, rules, references) stay English per the authoring spec — the rule is about what the user reads in chat, not about file language.
 
-**Content, not file names (Jeffrey 2026-11-25).** When telling Jeffrey what something says or what changed, say it in words; do not list file names or describe content by the file it sits in. A file name or location appears only when the point is where something is stored.
+**Content, not file names (2026-11-25).** When telling the user what something says or what changed, say it in words; do not list file names or describe content by the file it sits in. A file name or location appears only when the point is where something is stored.
 
 ## Unrelated input
 
-Global rule. One conversation does one thing, or a few related things. Compare every new message from Jeffrey with what this conversation has already done. The first message of a conversation is never unrelated.
+Global rule. One conversation does one thing, or a few related things. Compare every new message from the user with what this conversation has already done. The first message of a conversation is never unrelated.
 
-- **No connection to this conversation** (different project, topic, and files; nothing carries over): it goes to a new chat, never into this one; small tasks follow the same rule (Jeffrey 2026-11-25). Open it with the current agent app's new-chat procedure (`references/delegate-new-chat.md` § Agent-specific procedure), prompt `<his message, plus any path he gave>`; where that procedure only pre-fills, tell him to create the chat and send it.
-- **Related** (same project, files, or goal; or a quick follow-up on what was just done): carry on here. When unsure whether there is a connection, ask on the card (see **Asking Jeffrey**) whether it goes to a new chat.
+- **No connection to this conversation** (different project, topic, and files; nothing carries over): it goes to a new chat, never into this one; small tasks follow the same rule (2026-11-25). Open it with the current agent app's new-chat procedure (`references/delegate-new-chat.md` § Agent-specific procedure), prompt `<his message, plus any path he gave>`; where that procedure only pre-fills, tell him to create the chat and send it.
+- **Related** (same project, files, or goal; or a quick follow-up on what was just done): carry on here. When unsure whether there is a connection, ask on the card (see **Asking the user**) whether it goes to a new chat.
 
-**Every new chat is announced (Jeffrey 2026-11-25).** Whenever the agent opens a new chat — for unrelated input, a task, a fallback re-dispatch, a tier change, anything — it tells Jeffrey in one sentence where it opened, for which task or topic, and on which model. This is a notice, not a question: the work does not wait for his acknowledgement. Where the app can only pre-fill a chat, the chat starts once Jeffrey sends it; that send is a step of the app's procedure, not an approval being waited for.
+**Every new chat is announced (2026-11-25).** Whenever the agent opens a new chat — for unrelated input, a task, a fallback re-dispatch, a tier change, anything — it tells the user in one sentence where it opened, for which task or topic, and on which model. This is a notice, not a question: the work does not wait for his acknowledgement. Where the app can only pre-fill a chat, the chat starts once the user sends it; that send is a step of the app's procedure, not an approval being waited for.
 
 ## Research and evidence
 
-Global rule (Jeffrey 2026-11-20). Applies to every research or lookup task, whatever the content type — video, documentation, code repository, or anything else.
+Global rule (2026-11-20). Applies to every research or lookup task, whatever the content type — video, documentation, code repository, or anything else.
 
 - **Must: conclusions come from the original.** Read or watch the primary source yourself — the actual document, the actual code, the video itself — and give the conclusion from what you saw, citing where (file and line, doc section, timestamp).
 - **Must not: third-party reviews, evaluations, summaries, or repeated conclusions count as evidence.** Use them only as leads to locate the primary source; the conclusion still comes from reading it.
@@ -74,17 +74,17 @@ Global rule (Jeffrey 2026-11-20). Applies to every research or lookup task, what
 
 ## Installing external skills and plugins
 
-Global rule (Jeffrey 2026-11-22). Applies whenever an external skill or plugin is installed into the current agent app.
+Global rule (2026-11-22). Applies whenever an external skill or plugin is installed into the current agent app.
 
 - **First install of an item: research the adaptation, then record it.** Check how the item adapts to the current agent app — read the app's own spec, carry out the install, verify it works in the app — then write the verified adaptation and install procedure into a memory entry, one entry per item.
-- **Later installs of the same item: follow the memory entry.** Install by the recorded procedure without re-researching, unless Jeffrey reports a problem with it.
+- **Later installs of the same item: follow the memory entry.** Install by the recorded procedure without re-researching, unless the user reports a problem with it.
 - **On a reported problem: re-research, verify, then update the entry.** Research the adaptation again, get the install working with the new procedure, and update that memory entry only after the new procedure has installed successfully.
 
 ## Updating skills
 
-**Skill writer (Jeffrey 2026-11-28).** Skill files are created and updated by the app's effective `host` tier model (`references/tier-models.md`); the current chat writes directly only when it runs on that model, otherwise it hands the edit over. The check gate runs regardless of writer, and commit or push happens only after Jeffrey approves.
+**Skill writer (2026-11-28).** Skill files are created and updated by the app's effective `host` tier model (`references/tier-models.md`); the current chat writes directly only when it runs on that model, otherwise it hands the edit over. The check gate runs regardless of writer, and commit or push happens only after the user approves.
 
-**After every skill update, tell Jeffrey what changed.** For the agent-configuration repositories (skill repositories, the skills fleet repository, the user config repository) the agent commits, merges and pushes by itself once the check passes, the privacy scan is clean (**Privacy in committed content**) and nothing in the change is Jeffrey's to decide; it asks only when unsure (as a card, see **Asking Jeffrey**) (Jeffrey 2026-11-29). Force-pushing and rewriting history stay out of this permission. Other repositories keep the ask: commit and push only after he agrees. Creating a missing repo always asks first (give the intended repo name/URL). Running a push command Jeffrey typed himself (`/push-git`, `/cursor-config-push`, and the like) already counts as his agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
+**After every skill update, tell the user what changed.** For the agent-configuration repositories (skill repositories, the skills fleet repository, the user config repository) the agent commits, merges and pushes by itself once the check passes, the privacy scan is clean (**Privacy in committed content**) and nothing in the change is the user's to decide; it asks only when unsure (as a card, see **Asking the user**) (2026-11-29). Force-pushing and rewriting history stay out of this permission. Other repositories keep the ask: commit and push only after he agrees. Creating a missing repo always asks first (give the intended repo name/URL). Running a push command the user typed himself (`/push-git`, `/cursor-config-push`, and the like) already counts as his agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
 
 **Edit the original, do not append.** Global rule for any content update (a skill, a rule, `AGENTS.md`, a doc, config, or anything else). Before changing it, read the current original (for a skill: `SKILL.md` and related files). If the topic already exists, update or iterate that passage **in place**. If it does not exist yet, add it at the **fitting place** (the section where that kind of content belongs), not by default at the end of the file.
 
@@ -99,11 +99,11 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 
 ## Memory updates
 
-**Tell Jeffrey what changed (Jeffrey 2026-11-20).** Every time you create, update, or delete a memory entry — user scope or project scope, topic file or index — say so in the conversation: which memory, what it now says in one plain-language line, and why. Batch several updates from one turn into one short list. No silent memory writes; the memory is his to see.
+**Tell the user what changed (2026-11-20).** Every time you create, update, or delete a memory entry — user scope or project scope, topic file or index — say so in the conversation: which memory, what it now says in one plain-language line, and why. Batch several updates from one turn into one short list. No silent memory writes; the memory is his to see.
 
-**Memory writer (Jeffrey 2026-11-28).** Memory entries are created and updated by the app's effective `host` tier model (`references/tier-models.md`), the same writer as for skills; the current chat writes directly only when it runs on that model, otherwise it hands the entry over. Verbatim records of Jeffrey's own corrections may be written by the current chat quoting his words.
+**Memory writer (2026-11-28).** Memory entries are created and updated by the app's effective `host` tier model (`references/tier-models.md`), the same writer as for skills; the current chat writes directly only when it runs on that model, otherwise it hands the entry over. Verbatim records of the user's own corrections may be written by the current chat quoting his words.
 
-**Auto-maintain Jeffrey's profile (Jeffrey 2026-11-21).** User-scope memory keeps a living profile of his decision tendencies and language system (`user-decision-language-profile`). Whenever his messages reveal a new or changed tendency, term, or communication preference, update that profile in place in the same turn — do not wait to be asked, and do not let him repeat himself. Announce the update per the rule above. Facts about him go to the profile; durable agent-behavior rules go to the fitting skill, not memory.
+**Auto-maintain the user's profile (2026-11-21).** User-scope memory keeps a living profile of his decision tendencies and language system (`user-decision-language-profile`). Whenever his messages reveal a new or changed tendency, term, or communication preference, update that profile in place in the same turn — do not wait to be asked, and do not let him repeat himself. Announce the update per the rule above. Facts about him go to the profile; durable agent-behavior rules go to the fitting skill, not memory.
 
 ## Start of conversation
 
@@ -123,14 +123,14 @@ Read a skill file only after you have confirmed it is the synced, latest version
 
 ## Git workflow
 
-Global rule (Jeffrey 2026-11-17, base branches 2026-11-21). Applies to every project repository. A project's `AGENTS.md` only adds what is specific to that project.
+Global rule (2026-11-17, base branches 2026-11-21). Applies to every project repository. A project's `AGENTS.md` only adds what is specific to that project.
 
-- Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats, and never anything outside the project folder (Jeffrey 2026-11-28). Before it opens a task chat, the host itself switches the project folder to the task branch and checks that the design basis the task cites is on that branch; the chat is never told to switch branches or to work elsewhere. If the project folder holds uncommitted changes the host did not make, or its branch does not match, the host stops and asks Jeffrey what to do with them; it never routes around them. A `git worktree` is allowed only when Jeffrey agrees to it in that conversation, and then only inside the project folder; the host runs `git worktree remove` after the merge.
+- Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats, and never anything outside the project folder (2026-11-28). Before it opens a task chat, the host itself switches the project folder to the task branch and checks that the design basis the task cites is on that branch; the chat is never told to switch branches or to work elsewhere. If the project folder holds uncommitted changes the host did not make, or its branch does not match, the host stops and asks the user what to do with them; it never routes around them. A `git worktree` is allowed only when the user agrees to it in that conversation, and then only inside the project folder; the host runs `git worktree remove` after the merge.
 - The checkout rests on the current agent's base branch `<agent>/main`, which carries that agent's specific files on top of the trunk; the trunk `main` stays agent-neutral. Which content sits on which branch: `jeffrey-agent-check-skill` `references/rule-norms.md` § Which home.
-- Project trunk content (Jeffrey 2026-11-25): someone who clones only the trunk, with an unconfigured agent, gets a clean project — nothing in it that some agent cannot use. The trunk holds the project's own files plus content every agent can use; `AGENTS.md` on the trunk keeps only agent-neutral project facts, including the line that triggers the start-of-conversation sync. The project's `.stride/` task records stay on the trunk, tracked and never ignored. What counts as Jeffrey's own configuration is rule text: the 任务台 flow details and any per-agent sections live on the base branch, not the trunk. A base branch behind the trunk is normal: merge the trunk in before cutting a task branch from it (§ Branch discipline in `references/external-cli-dispatch.md` has the check). Creating `<agent>/main` in a project for the first time triggers the tier-model ask (`references/tier-models.md` § New-project ask).
+- Project trunk content (2026-11-25): someone who clones only the trunk, with an unconfigured agent, gets a clean project — nothing in it that some agent cannot use. The trunk holds the project's own files plus content every agent can use; `AGENTS.md` on the trunk keeps only agent-neutral project facts, including the line that triggers the start-of-conversation sync. The project's `.stride/` task records stay on the trunk, tracked and never ignored. What counts as the user's own configuration is rule text: the 任务台 flow details and any per-agent sections live on the base branch, not the trunk. A base branch behind the trunk is normal: merge the trunk in before cutting a task branch from it (§ Branch discipline in `references/external-cli-dispatch.md` has the check). Creating `<agent>/main` in a project for the first time triggers the tier-model ask (`references/tier-models.md` § New-project ask).
 - Never edit the trunk (`main`) or a base branch directly.
 - Before any piece of work, push any existing uncommitted changes (on their own branch and PR). Task work branches `<agent>/task-<task id>-<slug>-<hash4>` cut from the agent base branch, merge request into the base branch; the trunk receives the task's squash commit by cherry-pick onto a trunk-cut branch, so agent-specific files never reach the trunk. Non-task trunk-bound work cuts `<agent>/<slug>-<hash4>` from the trunk and PRs into the trunk.
-- A new task gets a fresh branch from the updated agent base branch. Exception (epic/batch): when Jeffrey explicitly directs it, one task branch may carry later batches of other tasks and keeps its original name. Every commit title on a task branch carries its own task number.
+- A new task gets a fresh branch from the updated agent base branch. Exception (epic/batch): when the user explicitly directs it, one task branch may carry later batches of other tasks and keeps its original name. Every commit title on a task branch carries its own task number.
 - Support branches: the cherry-pick-to-trunk branch is `<agent>/task-<task id>-trunk-<hash4>` (cut from the trunk); the branch that brings the trunk back into the base branch is `sync/<agent>-main-trunk-<id>`.
 - Branch protection is machine checks, not model discipline (enforced in each project's CI and platform settings; the agent never hand-rolls retries around them): merge requests into the trunk fail if the diff touches agent-configuration paths; non-merge commits on a base branch may change configuration paths only; a task branch must start from a base branch that already contains the trunk; task branches may target only the trunk or their own base branch; how far behind each base branch is gets reported, never blocked.
 - After the merge, switch back to the agent base branch, update it (`git pull --ff-only`), then merge the trunk into it so it carries the accepted work. Delete the merged work branches.
@@ -141,33 +141,33 @@ Global rule (Jeffrey 2026-11-17, base branches 2026-11-21). Applies to every pro
 
 ## Privacy in committed content
 
-Global rule (Jeffrey 2026-11-28). Applies to every repository the agent commits to: projects, config, skills, memory. The agent finds privacy problems itself and proposes a concrete fix; Jeffrey should not have to point them out.
+Global rule (2026-11-28). Applies to every repository the agent commits to: projects, config, skills, memory. The agent finds privacy problems itself and proposes a concrete fix; the user should not have to point them out.
 
 - Machine-local values never go into committed files: absolute paths with a username, device serials, IP addresses, account or session IDs, tokens, API keys, phone numbers, email addresses. Keep them in a git-ignored `local.md` next to the file that needs them (for user memory: `memory/local.md`), commit a `local.example.md` with the same keys and `<PLACEHOLDER>` values, and refer to the key in committed text instead of the value.
-- Scan the staged diff before every commit and all unpushed commits before every push. A hit blocks the step until it is fixed or Jeffrey explicitly accepts it.
-- A value that is already in remote history stays there unless Jeffrey approves a history rewrite. Say so, and list the options.
+- Scan the staged diff before every commit and all unpushed commits before every push. A hit blocks the step until it is fixed or the user explicitly accepts it.
+- A value that is already in remote history stays there unless the user approves a history rewrite. Say so, and list the options.
 - Never commit secret-bearing files: settings or MCP files holding provider keys, `.auth/`, `*.pem`, password files. Untrack them, ignore them locally, and offer key rotation if the value was exposed.
 
 ## Pull requests
 
-Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任务台 (project work) or by agreeing with the agent in conversation (everything else). The agent merges the PR itself; do not wait for a separate "merge it" message.
+Global rule. The user does not review PRs on GitHub. He accepts work on the 任务台 (project work) or by agreeing with the agent in conversation (everything else). The agent merges the PR itself; do not wait for a separate "merge it" message.
 
 | What the PR is | When to merge | Who merges |
 | --- | --- | --- |
 | Project work tracked on the 任务台 | As soon as the 任务台 task is accepted (`review_state=accepted` / 通过) | The agent, into the current agent's base branch first; the trunk then receives the task's squash commit by cherry-pick (§ Git workflow) |
-| Agent-configuration repositories (skill repositories, the skills fleet repository, the user config repository) | As soon as the check passes and the privacy scan is clean, unless something in the change is Jeffrey's to decide or the agent is unsure; then ask first | The agent, into the repo's default branch (a skill repository's agent base branch when it has one) |
-| Everything else: other repositories, workspace changes, anything with no 任务台 task | As soon as Jeffrey has been told in conversation what the change holds and agreed (or had already confirmed that same content) | The agent, into the repo's default branch |
+| Agent-configuration repositories (skill repositories, the skills fleet repository, the user config repository) | As soon as the check passes and the privacy scan is clean, unless something in the change is the user's to decide or the agent is unsure; then ask first | The agent, into the repo's default branch (a skill repository's agent base branch when it has one) |
+| Everything else: other repositories, workspace changes, anything with no 任务台 task | As soon as the user has been told in conversation what the change holds and agreed (or had already confirmed that same content) | The agent, into the repo's default branch |
 
 - Project work: find the PR by task id in its title or body, or by the branch the task used. Squash unless the PR says otherwise. Do this before starting the next task.
-- Agent-configuration repositories: tell Jeffrey afterwards, in one line, what was merged; no ask unless the table row says to.
-- Other non-project work: do not look for a 任务台 task. Jeffrey does not read PRs, so tell him in conversation what is being merged and why, per the reporting and asking norms (`jeffrey-agent-check-skill` `references/preferences.md` § Working style, and **Asking Jeffrey** above); merge once he agrees, or right away when he already confirmed that same content.
+- Agent-configuration repositories: tell the user afterwards, in one line, what was merged; no ask unless the table row says to.
+- Other non-project work: do not look for a 任务台 task. The user does not read PRs, so tell him in conversation what is being merged and why, per the reporting and asking norms (`jeffrey-agent-check-skill` `references/preferences.md` § Working style, and **Asking the user** above); merge once he agrees, or right away when he already confirmed that same content.
 - Callback: when a 任务台 event reports `task.accepted` — whether it arrives through the optional push webhook or through `pull_events` / `stride watch` — the woken agent merges the PR right away, then follows the project's own dispatch steps. Nobody has to ask. A push webhook may have no project filter (`project_id` null is normal), so first check whether the accepted task belongs to the current project: take `task_id` / `project_id` from the event, `show_task` it, and compare with the project this repository is tracked as. If it is the current project, find and merge its PR. If it is another project, do nothing.
 - Skip the merge only if there is no open PR, it is already merged, or required CI is failing. Say so in one sentence and do not merge around a failing check.
 - After a merge, sync every relevant checkout and confirm local HEAD matches the remote (see the repository's `AGENTS.md`).
 
 ## Rules, Skills and repos
 
-**Triage before creating.** Rule vs Skill decision, Jeffrey's confirmation and the rule-creation steps: `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage. This holds even when the request would also match the built-in `create-rule` or `create-skill`.
+**Triage before creating.** Rule vs Skill decision, the user's confirmation and the rule-creation steps: `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage. This holds even when the request would also match the built-in `create-rule` or `create-skill`.
 
 Read the reference the task needs, not all of them up front.
 
@@ -176,8 +176,8 @@ Read the reference the task needs, not all of them up front.
 | Rule vs Skill, 创建规则, `.mdc`, where agent-specific content lives (config repo, per-agent skill branch), judging which content belongs to the current agent, which home recordable content goes to | `jeffrey-agent-check-skill/references/content-boundaries.md` |
 | Project rules, AGENTS.md, agent-specific adapter files, the project rules directory. Projects keep neutral `AGENTS.md` + `.agents/`; agent-specific files only for content that agent alone needs (`§1.0`) | `references/project-rules.md` |
 | Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
-| Jeffrey states an idea or request whose real need is unclear: start the questioning yourself, lead with domain knowledge, batch cards, stop and confirm | `references/requirements-interview.md` |
-| Standalone-chat work: a request done directly in conversation with no split (which flow, host tier call confirmed with Jeffrey) | `references/chat-workflow.md` |
+| The user states an idea or request whose real need is unclear: start the questioning yourself, lead with domain knowledge, batch cards, stop and confirm | `references/requirements-interview.md` |
+| Standalone-chat work: a request done directly in conversation with no split (which flow, host tier call confirmed with the user) | `references/chat-workflow.md` |
 | Project work with no 任务台 available (board detection, repo task store, what replaces board steps); `.tasks/` entries for in-project standalone-chat work | `references/project-without-board.md` |
 | Role-based agent app: tiers as roles, who dispatches, chat-to-role translation | `references/agent-shapes.md` |
 | Hand pure execution or a Stride task to a new chat (open it, watch it) | `references/delegate-new-chat.md` |
@@ -222,7 +222,7 @@ These are global commands, not part of any skill. Run them directly.
 
 Repo: `https://github.com/jeffrey0328/jeffrey-agent-workflow-skill`
 
-Only one checkout per machine. On Jeffrey's machine it is `<skills path>/jeffrey-agent-workflow-skill`; if it is missing, clone the repo there. On Cloud it is `/agent/repos/jeffrey-agent-workflow-skill`, and `<skills path>/jeffrey-agent-workflow-skill` is a link to it (created by the project's sync script). Edit and push in that one checkout. Do not keep other copies (no project skills directory, no copies under other agent apps).
+Only one checkout per machine. On the user's machine it is `<skills path>/jeffrey-agent-workflow-skill`; if it is missing, clone the repo there. On Cloud it is `/agent/repos/jeffrey-agent-workflow-skill`, and `<skills path>/jeffrey-agent-workflow-skill` is a link to it (created by the project's sync script). Edit and push in that one checkout. Do not keep other copies (no project skills directory, no copies under other agent apps).
 
 ## Projects
 
