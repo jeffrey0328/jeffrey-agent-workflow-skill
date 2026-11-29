@@ -13,7 +13,7 @@ Which model fills each workflow tier, how the configuration is layered, how a ne
 
 ## Tier set
 
-This table is the authoritative key set. Every global file carries exactly these six keys (the host judges the tier and confirms it with him itself, 2026-11-28).
+This table is the authoritative key set. Every global file carries exactly these six keys (the host judges the tier and confirms it with the user itself, 2026-11-28).
 
 | Key | Tier | Duty | Starting suggestion |
 | --- | --- | --- | --- |
@@ -21,13 +21,13 @@ This table is the authoritative key set. Every global file carries exactly these
 | `decompose` | 拆解 | First split of the work into tasks, including the design of the acceptance scripts | `claude-opus-5-5`, run by the app |
 | `advanced` | 高级 | Tasks marked `执行档位：高级`, or work the host judges `advanced`, including design restoration in code and edits to restored code, and design pages built as HTML or other design pages. The model must read images (restoration works from the image) — a duty note, not a check | `claude-sonnet-5-5`, run by the app |
 | `pure` | 纯执行 | Tasks marked `执行档位：纯执行`, or work the host judges `pure` because a locked acceptance script settles right or wrong objectively. A `pure` run that meets something needing judgment hands it back to the host | `claude-haiku-5-5`, run by the app |
-| `design` | 设计出图 | First-pass image generation for design-class tasks, and revisions from the user's annotations (a revision continues the same generation session). Never falls back: iteration is his feedback loop, not a model failure | `gpt-6.2-sol` through the `codex` CLI's built-in image generation (the slug exactly as `codex debug models` lists it) |
+| `design` | 设计出图 | First-pass image generation for design-class tasks, and revisions from the user's annotations (a revision continues the same generation session). Never falls back: iteration is the user's feedback loop, not a model failure | `gpt-6.2-sol` through the `codex` CLI's built-in image generation (the slug exactly as `codex debug models` lists it) |
 | `fallback` | 升级兜底 | Re-dispatch after two failed rounds on one model (acceptance, or failures the user declares); never takes a `design` task | `claude-opus-5-5`, run by the app |
 
 Which tier applies:
 
 - The task description carries only the two execution marks (`纯执行` / `高级`).
-- Work with no task description — a standalone chat, an unmarked request — is still stated by the user in conversation (2026-11-28). The host judges the tier from what he said plus its own questions, tells him the how-to and the tier, and starts only after he confirms; `pure` work that needs a locked acceptance script gets one written first. A `pure` run that meets a judgment call returns it to the host. Flow: `references/chat-workflow.md`.
+- Work with no task description — a standalone chat, an unmarked request — is still stated by the user in conversation (2026-11-28). The host judges the tier from what they said plus its own questions, tells the user the how-to and the tier, and starts only after the user confirms; `pure` work that needs a locked acceptance script gets one written first. A `pure` run that meets a judgment call returns it to the host. Flow: `references/chat-workflow.md`.
 - `design` applies when the task explicitly asks for generated images, or the board marks it design-class. Within a design-class task only the generated images are `design` (2026-11-28): an annotation revision to an image stays in its generation session, while restoration in code, edits to restored code, HTML pages and other design pages follow `advanced`, and the build on the device follows the task's execution mark.
 - `host` is the main chat itself; `decompose` and `fallback` are picked by workflow stage.
 
@@ -35,7 +35,7 @@ Not configured here:
 
 - Thinking level and forwarding mode of a command-line run — asked every time per `references/external-cli-dispatch.md` § Dispatch choices.
 - Writing memory, rules and skills — the writer is fixed: the `host` tier model writes all three, run by the app (2026-11-28).
-- Acceptance of interactive and standalone work — the user accepts it himself, alongside any script checks. Its tier comes from the host's judgment confirmed with him (Which tier applies, above, and `references/chat-workflow.md`), and where no script exists the failures he declares carry the fallback count (§ Fallback).
+- Acceptance of interactive and standalone work — the user accepts it themselves, alongside any script checks. Its tier comes from the host's judgment confirmed with the user (Which tier applies, above, and `references/chat-workflow.md`), and where no script exists the failures they declare carry the fallback count (§ Fallback).
 
 ## Values
 
@@ -45,11 +45,11 @@ Every tier value is an object with these fields (2026-11-28):
 - `run` — how the model is run: `agent` (the current agent app runs it directly; the default way) or `cli` (an external command line; the alternative path).
 - `cli` — only with `run: cli`: one of the CLIs in `references/external-cli-dispatch.md` (`agent`, `claude`, `codex`).
 
-A tier names exactly one way; a model that cannot run that way stops the dispatch and the host asks the user, it never switches `run` on its own. `host` takes only `run: agent`. `pure` is the only key that may hold a list of such objects: the candidates the user allows, in his order; dispatch takes the first one currently available, with no price comparison, and when none is available the host stops and asks him. Every other key holds a single object.
+A tier names exactly one way; a model that cannot run that way stops the dispatch and the host asks the user, it never switches `run` on its own. `host` takes only `run: agent`. `pure` is the only key that may hold a list of such objects: the candidates the user allows, in their order; dispatch takes the first one currently available, with no price comparison, and when none is available the host stops and asks the user. Every other key holds a single object.
 
 The file holds only the tier mapping: no comment keys, no version key.
 
-**Every value is the user's pick (2026-11-25).** The agent never writes a tier value on its own, into the global file or an override. A review recommendation, an earlier draft or a starting suggestion is not his approval: each value goes on the card and is written only after he answers it.
+**Every value is the user's pick (2026-11-25).** The agent never writes a tier value on its own, into the global file or an override. A review recommendation, an earlier draft or a starting suggestion is not the user's approval: each value goes on the card and is written only after the user answers it.
 
 ## Host
 
@@ -93,9 +93,9 @@ The main chat runs C1 → C4 before **every** dispatch. Any failure blocks the d
 
 On the second failure the main chat re-dispatches the task on the `fallback` model in a **new** chat or run; no chat ever switches models mid-way. Record the old chat or run id in the task notes. The re-dispatch brief carries the Handoff, the failure logs and acceptance output of both rounds, and their diff — never the old chat itself — and requires the new model to first explain why the two earlier rounds failed. Before re-dispatching, classify the failure as code, environment or spec per `references/project-rules.md` § Acceptance and maintenance practices; only a code failure escalates to `fallback` — an environment failure gets the environment fixed, a spec failure goes back to the host. When the `fallback` model also fails two rounds, stop and hand the decision to the user; nothing escalates further on its own (2026-11-28).
 
-**Standalone work counts declared failures (2026-11-26).** Standalone work — a standalone chat, an unmarked request — that has no acceptance script counts each failure the user declares in conversation as one round on the tier the work is running; where the host wrote an acceptance script, failed rounds are settled by that script, as for board tasks. Two rounds on the same tier escalate to `fallback` through the same new-session re-dispatch and the same code, environment or spec triage, with the re-dispatch brief carrying the two failures he declared (his words and what was attempted each round) in place of the script output; only code failures count. `design` stays exempt (below).
+**Standalone work counts declared failures (2026-11-26).** Standalone work — a standalone chat, an unmarked request — that has no acceptance script counts each failure the user declares in conversation as one round on the tier the work is running; where the host wrote an acceptance script, failed rounds are settled by that script, as for board tasks. Two rounds on the same tier escalate to `fallback` through the same new-session re-dispatch and the same code, environment or spec triage, with the re-dispatch brief carrying the two failures they declared (their words and what was attempted each round) in place of the script output; only code failures count. `design` stays exempt (below).
 
-**Design never falls back (2026-11-25).** A design-class task never takes this path: iteration means the user annotates in the same generation session and the session revises directly from those annotations; switching the generation model is something only he may propose, never an action a rule triggers.
+**Design never falls back (2026-11-25).** A design-class task never takes this path: iteration means the user annotates in the same generation session and the session revises directly from those annotations; switching the generation model is something only the user may propose, never an action a rule triggers.
 
 ## Switching models
 

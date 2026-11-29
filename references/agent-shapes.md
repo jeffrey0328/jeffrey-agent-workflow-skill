@@ -29,7 +29,7 @@ Which shape the current agent app is, and how it creates a role and pins its mod
 
 ## Who does what
 
-- **Only the host dispatches.** The host creates and assigns roles, hands out tasks, counts failed rounds, keeps the dispatch record, does the acceptance bookkeeping (board or `references/project-without-board.md`) and is the only role that speaks to the user or asks him on a card. Every other role finishes its task or stops and reports to the host (`SKILL.md` § Workflow › When a judgment comes up), within the limits of `references/external-worker.md` § Scope and § Output; a role holding a task may make the parallel-pieces calls of the Translation table for its own task, and creating roles, opening sessions and speaking to the user stay with the host.
+- **Only the host dispatches.** The host creates and assigns roles, hands out tasks, counts failed rounds, keeps the dispatch record, does the acceptance bookkeeping (board or `references/project-without-board.md`) and is the only role that speaks to the user or asks the user on a card. Every other role finishes its task or stops and reports to the host (`SKILL.md` § Workflow › When a judgment comes up), within the limits of `references/external-worker.md` § Scope and § Output; a role holding a task may make the parallel-pieces calls of the Translation table for its own task, and creating roles, opening sessions and speaking to the user stay with the host.
 - **Writers stay fixed.** Memory entries are written by an `advanced` role on the host's handoff, and the host announces them (`SKILL.md` § Memory updates); skill and rule files keep their fixed writer (`references/tier-models.md` § Tier set, Not configured here).
 
 ## Unchanged in both shapes
