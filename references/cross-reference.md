@@ -87,6 +87,14 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/agent-shapes.md` § Tiers as roles + § Translation + § Who does what + § Unchanged in both shapes | § Tier set (incl. Not configured here) + § Host + § Pre-dispatch checks + § Switching models + § Values + § Fallback |
 | **Cites:** `SKILL.md` § Agent-specific spec index (§ Switching models: subagent pinning per app) + § Updating skills; `references/external-cli-dispatch.md` § Dispatch choices (CLI list, thinking level and forwarding mode asked); `references/project-rules.md` § Acceptance and maintenance practices (failure triage before fallback); `references/chat-workflow.md` (§ Tier set Which tier applies + Not configured here: the standalone-chat flow); `references/agent-shapes.md` § Translation (§ Switching models: both ways carried by roles) | Pointer |
 
+### requirements-interview.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Workflow step 1 + § Rules, Skills and repos route row | Whole file |
+| `README.md` / `README-EN.md` (Features / 「功能介绍」 first bullet) | Whole file |
+| `jeffrey-product-dev-skill` `references/intake.md` (topics fill this flow) | Whole file |
+| **Cites:** `SKILL.md` § Asking Jeffrey + § Language + § Workflow step 2 | Pointer |
+
 ### chat-workflow.md
 | Referenced by | Scope |
 |---------------|------|
