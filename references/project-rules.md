@@ -37,7 +37,7 @@ Under `.agents/`, only `.agents/skills/<name>/SKILL.md` is read across agents (c
 
 | Channel | Typical path | Who reads it | Role |
 |---------|--------------|--------------|------|
-| **`AGENTS.md`** | repo root | Any agent that reads a root hub | **Canonical** bootstrap: tiers, code map pointers, skill triggers, compile gate |
+| **`AGENTS.md`** | repo root | Any agent that reads a root hub | **Canonical** bootstrap: code map pointers, skill triggers, compile gate |
 | **Satellites** | any `.md` path; `.agents/skills/` for skills | Opened via `AGENTS.md` pointer (trigger + path) | Long or directory-scoped detail |
 | **Adapter file** *(agent-specific)* | repo root | Agents that read this filename | **Adapter only** — pointer to `AGENTS.md`; short agent-only notes (&lt; ~15 lines) |
 | **`.mdc` glob rules** *(agent-specific)* | project `.mdc` rules directory | Agents that support globs / always-apply | Only what needs `globs` / `alwaysApply`; not a second hub |
@@ -56,13 +56,7 @@ Under `.agents/`, only `.agents/skills/<name>/SKILL.md` is read across agents (c
 | **C — `.mdc` only** | `.mdc` including one `alwaysApply` bootstrap | **Discouraged** (agent-specific hub); migrate to `AGENTS.md` |
 | **D — AGENTS + neutral satellites (recommended)** | `AGENTS.md` (body) + plain `.md` satellites + `.agents/skills/`; optional thin adapter file / agent-specific `.mdc` per §1.0 | Cross-tool + UE/large repos; **migrate legacy adapter file / `.mdc` monoliths here** |
 
-**Thin hub** lives in **`AGENTS.md` only** (not duplicated in an adapter file or `alwaysApply` `.mdc`):
-
-```markdown
-# [Project] agent bootstrap
-Long / dir-scoped detail: pointers below (plain `.md`). Code map: `docs/plugin-map.md` (one section per task).
-Tiers S/M/L → map section → skill triggers → work → compile → update map if new files.
-```
+**Thin hub** lives in **`AGENTS.md` only** (not duplicated in an adapter file or `alwaysApply` `.mdc`): it holds this project's code map pointer, skill triggers and compile gate, with pointers to plain `.md` satellites for long or directory-scoped detail.
 
 **Token note**: Duplicating the same bootstrap in **`AGENTS.md` + an adapter file + `alwaysApply` `.mdc`** triples Cache Read. **One canonical body** (`AGENTS.md`); adapters point only.
 
@@ -115,7 +109,7 @@ When the task touches bake or `Content/<Plugin>/Baked/`: read only section `## S
 
 | Put in **`AGENTS.md`** (canonical) | Put in **thin adapter file** | Put in **satellite** | Put in **Skills** |
 |-----------------------------------|----------------------------|----------------------|-------------------|
-| Startup order, S/M/L tiers (**inline** if each block &lt; 10 lines) | Pointer to `AGENTS.md` | Any suitable **`.md`** (path unconstrained) | Multi-step workflows (project-shared: `.agents/skills/`) |
+| Short repo-wide startup notes (**inline** if each block &lt; 10 lines) | Pointer to `AGENTS.md` | Any suitable **`.md`** (path unconstrained) | Multi-step workflows (project-shared: `.agents/skills/`) |
 | Skill trigger table (short bullets) | Agent-only imports / subagents (if any) | `.mdc` **only if** agent-only globs/alwaysApply needed (§1.0) | Engine source corpora |
 | Code map INDEX pointers | | | Scripts |
 | Compile gate (short) | | | |
@@ -219,57 +213,13 @@ Body: concise, actionable bullets and short good/bad examples.
 
 ---
 
-## 4. Bootstrap content (`AGENTS.md` template)
+## 4. Bootstrap content (`AGENTS.md`)
 
-Use this shape for the **canonical** repo-root **`AGENTS.md`**. **Replace** bracketed placeholders after exploration. Put the same body only in **`AGENTS.md`**; for an adapter file use **`../examples/agent-adapter.md`**.
+The **canonical** repo-root **`AGENTS.md`** holds what is specific to this project, found by exploring it (§2.1): the code map pointer, the skill triggers, the compile gate command, and any acceptance unit the project works in (for example a compile-passing chunk per conversation). What goes in and how it is ordered follows this repo, not a fixed template.
 
-```markdown
-# [ProjectName] agent bootstrap
-
-**Canonical** cross-tool instructions. Glob detail: the project `.mdc` rules directory. Adapter file: adapter only.
-
-## Startup order (every task)
-
-1. **User profile** — already auto-loaded; do not re-read unless user asks.
-2. **This rule set** — apply all matching `.mdc` for open files.
-3. **Task tier** — agent classifies **S / M / L** from the request; state `Tier: …` one line; user may override (below).
-4. **Code map** — read only the relevant INDEX section: `[path/to/CODE-MAP.md#section]`.
-5. **Skills** — load per trigger table; max **2** skills per task unless user explicitly asks for more.
-6. **Execute** — minimal diff; match existing patterns in repo.
-7. **Update code map** — only when **new files** were created (incremental section edit).
-8. **Compile gate** — run `[BuildCommand]` before marking done.
-
-## Task tiers
-
-Agent classifies from the user's request; state one line `Tier: S|M|L` (+ brief reason) before loading skills/maps. Default if ambiguous: **M**. User may override.
-
-| Tier | When | Load |
-|------|------|------|
-| **S** | Single file, known location, &lt; ~10 lines | `@file` + code map one-liner |
-| **M** | One feature area | bootstrap + **1** domain skill + code map **one section** |
-| **L** | New tool, cross-module, first time in area | bootstrap + router + workflow skill + code map section |
-
-**Tier discipline:** Use **S** for obvious small fixes (**S** may skip full `jeffrey-ue-dev-skill` unless Build.cs/API changes). Reserve **L** for large/cross-cutting work. Max **2** skills per task.
-
-## Skill trigger table
-
-| IF task involves… | THEN |
-|-------------------|------|
-| [condition A] | User or agent invokes `@skill-a` |
-| [condition B] | `@skill-b` |
-| No match | **Do not** load domain skills |
-
-User may always override with explicit `/skill-name`.
-
-## Context
-
-- **One conversation = one [acceptance unit]** (compile-passing chunk); **new chat** for the next unit.
-
-## Must not
-
-- Read the **entire** code map every turn.
-- Whole-tree recursive scans on `Plugins/` or `Engine/` (use scoped Glob/Grep).
-```
+- Keep it thin: long or directory-scoped detail goes to satellites (§1.1.1), and the same body is never repeated elsewhere; for an adapter file use **`../examples/agent-adapter.md`**.
+- Use only paths, skills and commands confirmed from exploration (or ask).
+- Point to the code map and read only the section a task needs; use scoped search on large trees.
 
 ---
 
@@ -277,14 +227,7 @@ User may always override with explicit `/skill-name`.
 
 Rules should contain a **compact trigger table**, not Skill content.
 
-**Good (in Rule)**
-
-```markdown
-| IF | THEN |
-|----|------|
-| Landscape C++ tool in `Plugins/<Plugin>/Landscape*` | `@jeffrey-ue-dev-skill` → `modules/landscape/code-main.md` |
-| PCG node C++ | `@jeffrey-ue-dev-skill` → `modules/pcg/code-main.md` |
-```
+**Good (in Rule)**: a compact table whose rows each pair a condition of the task (IF) with the skill and section to load (THEN).
 
 **Bad (in Rule)**
 
@@ -311,8 +254,7 @@ Rules reference the map; they **do not duplicate** it.
 ## Code map
 
 - **INDEX**: `docs/<plugin>-map.md` (or repo-specific path)
-- **S tier**: locate row only; do not read full file
-- **M/L tier**: read **one** `## Section` matching the plugin or module
+- **Reading**: only the row or `## Section` the task needs
 - **After new file**: append row to the correct section + update `Last updated` line
 ```
 
@@ -372,8 +314,8 @@ Project rule files (`AGENTS.md`, `.mdc`, adapter files) are created and updated 
 
 **Canonical** cross-tool instructions. Glob rules: the project `.mdc` rules directory.
 
-- Classify **S/M/L** before loading skills.
-- Code map INDEX: `docs/code-map.md` — read **one section** per task.
+- Skill triggers: IF condition → `@skill-name`; no match, no load.
+- Code map INDEX: `docs/code-map.md` — read only the section the task needs.
 - Compile before done: per project script or UBT command.
 - New files → update code map section; no full-map rewrite.
 ```
@@ -423,7 +365,6 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 - [ ] Long / dir-scoped rules as plain `.md` satellites (**any path**) when they fail the inline gate; project-shared skills in `.agents/skills/`; `.mdc` only for agent-only globs/alwaysApply.
 - [ ] Each satellite: one concern; long `.md` has a how-to-read line / `##` when useful; `.mdc` has valid frontmatter.
 - [ ] No Skill body duplication; triggers point to `@skill-name` only.
-- [ ] **`AGENTS.md`** includes tier discipline.
 - [ ] User told: edit **`AGENTS.md`** for short repo-wide rules; satellites for long / path-scoped; **adapter file** for agent-only notes.
 - [ ] **Positive/negative pairing**: every Must not overlaps a Must — **§ Writing norms** / **`jeffrey-agent-check-skill/references/skill-authoring.md`**.
 
@@ -432,7 +373,6 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 | Rule vs Skill triage | `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage |
 | Large repo exploration | `repo-exploration.md` |
 | Adapter file template | `../examples/agent-adapter.md` |
-| Copyable `.mdc` bootstrap (glob-rules fallback) | `../examples/project-rule-bootstrap.mdc` |
 
 ## 12. Acceptance and maintenance practices (Jeffrey 2026-11-25)
 

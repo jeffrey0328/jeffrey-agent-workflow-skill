@@ -27,7 +27,7 @@ Records **who references each tracked file** and whether the reference is to the
 | sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Positive / negative norms | § Writing norms |
 | `references/tier-models.md` § Fallback (failure triage before fallback) | § 12 Acceptance and maintenance practices |
 | `references/project-without-board.md` § Task store (dispatch record) + § Unchanged (locked scripts, regression, batch cap) | § 12 Acceptance and maintenance practices |
-| **Cites:** `examples/agent-adapter.md`, `examples/project-rule-bootstrap.mdc` | Templates |
+| **Cites:** `examples/agent-adapter.md` | Template |
 
 ### repo-exploration.md
 | Referenced by | Scope |
@@ -127,12 +127,6 @@ Records **who references each tracked file** and whether the reference is to the
 | Referenced by | Scope |
 |---------------|------|
 | `references/project-rules.md` (adapter steps + templates table + DoD) | Whole file |
-| `SKILL.md` § Layout | Whole file |
-
-### project-rule-bootstrap.mdc
-| Referenced by | Scope |
-|---------------|------|
-| `references/project-rules.md` templates table | Whole file |
 | `SKILL.md` § Layout | Whole file |
 
 ## kind.txt
