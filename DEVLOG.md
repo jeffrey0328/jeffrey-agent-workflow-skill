@@ -1,9 +1,9 @@
 # DEVLOG
 
-## 2026-11-29 16:30 +08
-- 改了什么：`references/project-rules.md` 里给项目写总规则的「启动模板」去掉：§4 改成只写结果和边界（总规则文件写这个项目自己的代码地图指针、技能触发、编译检查和工作单元，保持简短、不重复、只用探索确认过的路径和命令），不再规定固定的八步启动顺序、小中大三档、「最多两个技能」和固定的不许做清单；§5 去掉虚幻引擎的示例行，只留「每行是条件加技能指针」的原则；§6 代码地图指针去掉档位说法；§10.1 最小示例、§1.1 的精简总规则说明和归属表同步去掉档位；完成清单里「包含档位纪律」一条删除。同时删掉照抄这套模板的 `examples/project-rule-bootstrap.mdc`，`SKILL.md` 目录表和 `references/cross-reference.md` 同步。
-- 为何：Jeffrey 2026-11-29 裁定：每个项目的总规则该写什么要看那个项目，不该用同一份模板让所有项目照搬；这属于需要看实际情况判断的地方，只写结果和边界。
-- 涉及：`references/project-rules.md`、`SKILL.md`、`references/cross-reference.md`、`examples/project-rule-bootstrap.mdc`（删除）、`DEVLOG.md`；`##` 标题只有 §4 的括号说明改了，被引用的节号不变；`kind.txt` 不变。
+## 2026-11-29 16:50 +08
+- 改了什么：还原上一轮对项目规则「启动模板」的删除：`references/project-rules.md` 的 §4 模板（八步启动顺序、小中大三档、技能触发表、不许做清单）、§5 的示例行、§6 代码地图指针、§10.1 最小示例、完成清单里的档位一条、归属表里的措辞都恢复原样；`examples/project-rule-bootstrap.mdc` 恢复，`SKILL.md` 目录表和 `references/cross-reference.md` 同步恢复。
+- 为何：Jeffrey 2026-11-29 裁定这份模板要保留。这些是不需要看实际情况判断的具体步骤，有必要，之前把它们当成「内置现成答案」是分类错了。
+- 涉及：`references/project-rules.md`、`SKILL.md`、`references/cross-reference.md`、`examples/project-rule-bootstrap.mdc`、`DEVLOG.md`；内容与删除前一致；`kind.txt` 不变。
 
 ## 2026-11-29 16:05 +08
 - 改了什么：`references/cross-reference.md` 维护规则里删掉「特意写死」的理由句，「改文件前先读关联记录」这一步本身不变。
