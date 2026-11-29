@@ -6,7 +6,7 @@ Records **who references each tracked file** and whether the reference is to the
 
 ## Maintenance rule (required)
 
-- **Before editing** any file listed below (rename, move, delete, or rename/remove a `##` / `§` heading that appears in the Scope column), **read this record first** and update every listed referencer. Fixed on purpose (settled protocol, Jeffrey 2026-11-29): the record is the only complete map of referencers, so reading it first is the one reliable way to find them all.
+- **Before editing** any file listed below (rename, move, delete, or rename/remove a `##` / `§` heading that appears in the Scope column), **read this record first** and update every listed referencer.
 - **After editing**, keep this record in sync.
 - **Scope of tracking:** all `references/*.md`, `scripts/*`, `examples/*`, and `kind.txt`. `SKILL.md` / `README.md` / `README-EN.md` appear as **referencers** only.
 
