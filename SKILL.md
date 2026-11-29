@@ -82,7 +82,7 @@ Global rule (2026-11-22). Applies whenever an external skill or plugin is instal
 
 ## Updating skills
 
-**Skill writer (2026-11-28).** Skill files are created and updated by the app's effective `host` tier model (`references/tier-models.md`); the current chat writes directly only when it runs on that model, otherwise it hands the edit over. The check gate runs regardless of writer, and commit or push happens only after the user approves.
+**Skill writer (2026-11-28).** Skill files are created and updated by the app's effective `host` tier model (`references/tier-models.md`); the current chat writes directly only when it runs on that model, otherwise it hands the edit over. The check gate runs regardless of writer; commit, merge and push follow the rule below.
 
 **After every skill update, tell the user what changed.** For the agent-configuration repositories (skill repositories, the skills fleet repository, the user config repository) the agent commits, merges and pushes by itself once the check passes, the privacy scan is clean (**Privacy in committed content**) and nothing in the change is the user's to decide; it asks only when unsure (as a card, see **Asking the user**) (2026-11-29). Force-pushing and rewriting history stay out of this permission. Other repositories keep the ask: commit and push only after the user agrees. Creating a missing repo always asks first (give the intended repo name/URL). Running a push command the user typed themselves (`/push-git`, `/cursor-config-push`, and the like) already counts as their agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
 

@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-29 18:40 +08
+- 改了什么：四处过期的「技能改完先问用户再推送」统一成已有的规则：`SKILL.md` § Updating skills 开头一句、`AGENTS.md` 的技能更新一条、`references/delegate-new-chat.md` 收尾一步、`references/tier-models.md` 补全档位时推送配置库一句，都改成指向 § Updating skills——agent 配置类仓库检查通过且没有需要用户决定的内容时 agent 自己提交合并推送，其他仓库先问。
+- 为何：该节已于 2026-11-29 改成 agent 直接推送，这四处还留着旧说法，互相矛盾；用户 2026-11-29 决定直接删掉旧的「先问」。
+- 涉及：`SKILL.md`、`AGENTS.md`、`references/delegate-new-chat.md`、`references/tier-models.md`、`DEVLOG.md`；无 `##` 标题改动。
+
 ## 2026-11-29 17:40 +08
 - 改了什么：总说明、说明文件、两份 README、更新日志、应用规格和参考文件里仍指用户的「他、他的、him、his、himself」改成中性写法（英文用 they/their/themselves，容易歧义处直接写 the user；中文写「用户」「用户的」），约一百七十处。
 - 为何：用户 2026-11-29 要求改成中性写法。

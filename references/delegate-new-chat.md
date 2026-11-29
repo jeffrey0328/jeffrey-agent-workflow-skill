@@ -41,7 +41,7 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 4. **Start the watcher in the background** after the user confirms. It must find a chat created after the opening time, so it works although the chat already exists. Notify on `TURN_ENDED` only.
 5. **Wait for `TURN_ENDED`, and only that.** The transcript is written in batches and can stay quiet for many minutes while the chat works (it also stays quiet while the chat waits for the user to approve a tool call). A quiet transcript is not a finished chat. Do not stop the watch on a timeout, and do not start work that touches the same files until `TURN_ENDED` arrives. To see progress without the transcript, look at the files the Handoff names.
 6. **Verify yourself.** Read the new chat's final report, then run the Handoff's Verify checks. `TURN_ENDED` proves the chat stopped, not that the task worked. Fix or redo what failed.
-7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit and push still follow **Updating skills**: ask the user first. Project-task commits and post-acceptance merges follow `SKILL.md` § Pull requests: the agent merges itself.
+7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit, merge and push still follow **Updating skills**: the agent does them itself once the check passes. Project-task commits and post-acceptance merges follow `SKILL.md` § Pull requests: the agent merges itself.
 
 ## Stride tasks: one chat per task
 
