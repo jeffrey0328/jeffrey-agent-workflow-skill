@@ -1,5 +1,15 @@
 # DEVLOG
 
+## 2026-11-28 21:10 +08
+- 改了什么：档位由七个改为六个，取消小重拆档：① `references/tier-models.md`：档位表删小重拆一行，「推荐①」列改为「起点建议」并改成当前取值；取值由「池内显示名或命令行引用」两种写法，改为统一对象，含 `model`、`run`（`agent` 应用直接用／`cli` 外部命令行，后者为备选路径）、`cli` 三个字段，一档只写一种方式、用不了就停下问 Jeffrey、不自动切换；纯执行候选全用不了、升级兜底连续失败两轮，都停下交 Jeffrey 决定；删去「拆解档与执行档用不同模型家族」的建议；预检 C2、C4、新项目询问、档位数同步改为六档。② 写记忆、写 skill、写项目规则都由调度档（`host`）的模型承担，改动在 `SKILL.md`（Skill writer、Memory writer）、`references/project-rules.md`、`references/tier-models.md`（Not configured here）。③ 没有任务描述的独立活儿：Jeffrey 仍会说明要求，宿主据此加提问判档，出卡跟他确认后才开工；纯执行遇到要判断的事退回宿主；设计类任务里生成图归设计出图档，用代码还原和做 HTML 或其他设计页面归高级档，改动在 `references/chat-workflow.md`、`references/tier-models.md`。④ `qoder-spec.md` 把「命令行引用」一条改为按 `run` 字段区分 `agent` 与 `cli` 两种派发；`references/agent-shapes.md`、`references/cross-reference.md`、`references/project-without-board.md`、`SKILL.md` 路由表、`README.md`、`README-EN.md` 中的档位数、小重拆和相关描述同步。
+- 为何：Jeffrey 2026-11-28 重配全部档位：Claude 模型已在应用模型池里，直接按池内名字用，外部命令行降为备选路径；主对话自己判档并先跟他确认，小重拆没有用处；写记忆和 skill 统一用调度档模型；他不要「不同家族」这类建议出现在配置里。配套的 `~/.qoder-cn/tier-models.json` 已按新写法改好。
+- 涉及：`SKILL.md`、`qoder-spec.md`、`references/tier-models.md`、`references/chat-workflow.md`、`references/agent-shapes.md`、`references/cross-reference.md`、`references/project-without-board.md`、`references/project-rules.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）。
+
+## 2026-11-28 20:25 +08
+- 改了什么：`SKILL.md` 在 § Git workflow 与 § Pull requests 之间新增一节「Privacy in committed content」：机器本地值（带用户名的绝对路径、设备序列号、IP、账号或会话号、令牌、密钥、手机号、邮箱）不进入提交，改放 git 忽略的 `local.md` 并提交 `local.example.md` 占位模板；提交前扫描暂存区、推送前扫描未推送提交；已进入远程历史的值需 Jeffrey 批准才改写历史；密钥类文件不提交、取消跟踪并提出轮换。
+- 为何：Jeffrey 2026-11-28 要求涉及隐私的问题由 agent 主动发现并给出方案，不再等他提醒。这次发现的问题是：手机序列号与 adb 绝对路径已进入远程历史，`settings.json` 含明文密钥却被跟踪。
+- 涉及：`SKILL.md`（新增一节）、`DEVLOG.md`（本条）。
+
 ## 2026-11-27 14:34 +08
 - 改了什么：① `SKILL.md` § Pull requests 的回调一条改写：任务台的 `task.accepted` 事件不论经可选的推送回调送达，还是经 `pull_events` / `stride watch` 拉取获得，被唤醒的 agent 都立即合并该合并请求，再按项目自己的派发步骤走；「没有项目过滤」一句收窄为推送回调可能不带项目过滤（`project_id` 为空属正常），先核对任务是否属于当前项目的做法不变。② 两份说明页「合并请求不在 GitHub 上审」一条同步：中文页把「含回调」改为验收事件可推送送达也可拉取获得，英文页改为任务台 `task.accepted` 事件经推送或拉取到达时合并，其余文字不动。③ `references/project-without-board.md` 一级标题由「Project work without the 任务台」改为「Project work without the task board」，正文不动。
 - 为何：任务台 S1 上线了持久的任务事件流水，验收事件除了可选的推送回调，也能由 agent 拉取或用后台命令盯着获得；原文只写推送回调，会误导新接入的 agent。③ 是本次更新前跑全量检查时查出的必修项：英文文件的标题里夹了中文。
