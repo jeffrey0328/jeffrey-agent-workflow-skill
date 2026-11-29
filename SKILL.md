@@ -169,7 +169,7 @@ Global rule. Jeffrey does not review PRs on GitHub. He accepts work on the 任�
 
 **Triage before creating.** Rule vs Skill decision, Jeffrey's confirmation and the rule-creation steps: `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage. This holds even when the request would also match the built-in `create-rule` or `create-skill`.
 
-Read **one** reference per task (Grep `^## ` and read only the needed section); do not preload them.
+Read the reference the task needs, not all of them up front.
 
 | User intent | Read first |
 | --- | --- |
