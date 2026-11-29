@@ -4,6 +4,8 @@ Read this only when the current agent app is Qoder. It is the Qoder part of the 
 
 ## Dispatch window
 
+**NOT IN EFFECT (不生效) — marked by Jeffrey 2026-11-28.** Do not follow anything in this section, and do not check the clock before a claim, until Jeffrey says to restore it; then delete this line (`SKILL.md` § Suspended content).
+
 Jeffrey 2026-11-20, extended 2026-11-21. Check the local clock (Asia/Shanghai) before every claim.
 
 - **Agent-only tasks dispatch overnight.** A task the agent can execute and pass without Jeffrey (`agent_auto`, no human step) is claimed and dispatched only between **22:00 and 08:00 the next morning**.

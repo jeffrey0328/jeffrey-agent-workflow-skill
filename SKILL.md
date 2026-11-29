@@ -35,6 +35,12 @@ If Jeffrey raises a problem in conversation, that is feedback: record it, execut
 - **Pure-execution chat.** When it meets something that needs subjective judgment, or a handover point left open, it stops and reports. The main chat takes that judgment on the `advanced` tier.
 - **Main chat (调度).** The `host` tier may run on a flash model. When a question is judgment-dense, the order is fixed: first ask the `advanced` tier, through a subagent or a new chat (`references/tier-models.md` § Switching models); if it is still unsettled, or it touches Jeffrey's own preference rulings, ask him on a card (**Asking Jeffrey**).
 
+## Suspended content
+
+Global rule (Jeffrey 2026-11-28). A rule, section, or memory entry marked 「不生效」 / `NOT IN EFFECT` is not followed: skip its checks, windows and limits as if it were absent, and do not cite it as a reason to refuse, delay, or ask. It stays in the file so it can be restored; only Jeffrey lifts the mark, by saying so, and the lifting edit deletes the mark line. Do not mark or unmark on your own.
+
+Currently suspended: `qoder-spec.md` § Dispatch window.
+
 ## Asking Jeffrey
 
 Global rule. When a question has a yes/no answer or a small set of likely answers, ask it with the question card (`AskQuestion`, where the agent has it) and preset those options. Jeffrey can still type his own answer on the card. Open-ended questions (for example asking for a name) stay as plain conversation.
@@ -124,7 +130,7 @@ Read a skill file only after you have confirmed it is the synced, latest version
 
 Global rule (Jeffrey 2026-11-17, base branches 2026-11-21). Applies to every project repository. A project's `AGENTS.md` only adds what is specific to that project.
 
-- Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats. Exception (Jeffrey 2026-11-26): when another chat or session holds the checkout for its own branch work at dispatch time, the host cuts a temporary dedicated `git worktree` for the task branch instead of switching that checkout; the worker works only there, the original checkout stays untouched, and the host runs `git worktree remove` after the merge.
+- Work in the one project folder. Do not create extra folders or `git worktree`s for tasks or chats, and never anything outside the project folder (Jeffrey 2026-11-28). Before it opens a task chat, the host itself switches the project folder to the task branch and checks that the design basis the task cites is on that branch; the chat is never told to switch branches or to work elsewhere. If the project folder holds uncommitted changes the host did not make, or its branch does not match, the host stops and asks Jeffrey what to do with them; it never routes around them. A `git worktree` is allowed only when Jeffrey agrees to it in that conversation, and then only inside the project folder; the host runs `git worktree remove` after the merge. This replaces the 2026-11-26 exception, which let the host cut one on its own when another chat held the checkout.
 - The checkout rests on the current agent's base branch `<agent>/main`, which carries that agent's specific files on top of the trunk; the trunk `main` stays agent-neutral. Which content sits on which branch: `jeffrey-agent-check-skill` `references/rule-norms.md` § Which home.
 - Project trunk content (Jeffrey 2026-11-25): someone who clones only the trunk, with an unconfigured agent, gets a clean project — nothing in it that some agent cannot use. The trunk holds the project's own files plus content every agent can use; `AGENTS.md` on the trunk keeps only agent-neutral project facts, including the line that triggers the start-of-conversation sync. The project's `.stride/` task records stay on the trunk, tracked and never ignored. What counts as Jeffrey's own configuration is rule text: the 任务台 flow details and any per-agent sections live on the base branch, not the trunk. A base branch behind the trunk is normal: merge the trunk in before cutting a task branch from it (§ Branch discipline in `references/external-cli-dispatch.md` has the check). Creating `<agent>/main` in a project for the first time triggers the tier-model ask (`references/tier-models.md` § New-project ask).
 - Never edit the trunk (`main`) or a base branch directly.
