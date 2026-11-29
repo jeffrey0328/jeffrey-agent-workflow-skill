@@ -1,5 +1,15 @@
 # DEVLOG
 
+## 2026-11-28 13:30 +08
+- 改了什么：`SKILL.md` § Git workflow 第一条就地改写，取代 2026-11-26 的例外：不另开工作树，更不在项目文件夹外面建；派单前由宿主自己把项目文件夹切到任务分支，并核对任务引用的设计依据已在该分支上，不让对话去切分支或换地方干活；项目文件夹里有不是宿主做的未提交改动、或分支对不上时，宿主停下来问 Jeffrey，不绕开；只有 Jeffrey 在该对话里同意才可开工作树，且只能开在项目文件夹里，合并后删掉。两份说明页 Git 条同步。
+- 为何：Jeffrey 2026-11-28 批评任务 353 派发：项目目录有他人未提交改动时，宿主没问就自作主张在项目外建了工作树，并让对话去那里干活；他定下：派对话之前就该切好分支，有改动先问他，工作树不许建在项目以外。
+- 涉及：`SKILL.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；`references/` 里没有提到工作树，不改；`qoder-spec.md` 与 `references/cross-reference.md` 不改；kind.txt 不变。
+
+## 2026-11-28 13:15 +08
+- 改了什么：① `SKILL.md` 在「Asking Jeffrey」之前新增一节「Suspended content」：规则、章节或记忆条目被标成「不生效」后一律不再遵循，视同不存在，也不得拿它当拒绝、推迟或提问的理由；标记只能由 Jeffrey 说「生效」来解除，解除时删掉标记行；agent 不得自行加标或去标；节末登记当前被停用的项。② `qoder-spec.md` § Dispatch window 开头加「不生效」标记行，白天晚上的派发窗口（含领任务前查时钟）暂停，直到 Jeffrey 说恢复。
+- 为何：Jeffrey 2026-11-28 要求先把白天晚上的派发窗口标为不生效，并立下约定：所有标了不生效的内容都不再遵循，直到标记去掉。
+- 涉及：`SKILL.md`（新增一节）、`qoder-spec.md`（§ Dispatch window 标记行）、`DEVLOG.md`（本条）；`references/cross-reference.md` 无标题改名，不改；两份说明页暂不动；kind.txt 不变。
+
 ## 2026-11-28 21:10 +08
 - 改了什么：档位由七个改为六个，取消小重拆档：① `references/tier-models.md`：档位表删小重拆一行，「推荐①」列改为「起点建议」并改成当前取值；取值由「池内显示名或命令行引用」两种写法，改为统一对象，含 `model`、`run`（`agent` 应用直接用／`cli` 外部命令行，后者为备选路径）、`cli` 三个字段，一档只写一种方式、用不了就停下问 Jeffrey、不自动切换；纯执行候选全用不了、升级兜底连续失败两轮，都停下交 Jeffrey 决定；删去「拆解档与执行档用不同模型家族」的建议；预检 C2、C4、新项目询问、档位数同步改为六档。② 写记忆、写 skill、写项目规则都由调度档（`host`）的模型承担，改动在 `SKILL.md`（Skill writer、Memory writer）、`references/project-rules.md`、`references/tier-models.md`（Not configured here）。③ 没有任务描述的独立活儿：Jeffrey 仍会说明要求，宿主据此加提问判档，出卡跟他确认后才开工；纯执行遇到要判断的事退回宿主；设计类任务里生成图归设计出图档，用代码还原和做 HTML 或其他设计页面归高级档，改动在 `references/chat-workflow.md`、`references/tier-models.md`。④ `qoder-spec.md` 把「命令行引用」一条改为按 `run` 字段区分 `agent` 与 `cli` 两种派发；`references/agent-shapes.md`、`references/cross-reference.md`、`references/project-without-board.md`、`SKILL.md` 路由表、`README.md`、`README-EN.md` 中的档位数、小重拆和相关描述同步。
 - 为何：Jeffrey 2026-11-28 重配全部档位：Claude 模型已在应用模型池里，直接按池内名字用，外部命令行降为备选路径；主对话自己判档并先跟他确认，小重拆没有用处；写记忆和 skill 统一用调度档模型；他不要「不同家族」这类建议出现在配置里。配套的 `~/.qoder-cn/tier-models.json` 已按新写法改好。
