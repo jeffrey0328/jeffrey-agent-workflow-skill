@@ -13,7 +13,7 @@ Which model fills each workflow tier, how the configuration is layered, how a ne
 
 ## Tier set
 
-This table is the authoritative key set. Every global file carries exactly these six keys (the former `rework` tier was dropped, Jeffrey 2026-11-28: the host judges and confirms with him itself).
+This table is the authoritative key set. Every global file carries exactly these six keys (the host judges the tier and confirms it with him itself, Jeffrey 2026-11-28).
 
 | Key | Tier | Duty | Starting suggestion |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Which tier applies:
 Not configured here:
 
 - Thinking level and forwarding mode of a command-line run — asked every time per `references/external-cli-dispatch.md` § Dispatch choices.
-- Writing memory, rules and skills — the writer is fixed: the `host` tier model writes all three, run by the app (Jeffrey 2026-11-28; earlier: `advanced` for memory, the top `Claude` model through the `claude` CLI for rules and skills).
+- Writing memory, rules and skills — the writer is fixed: the `host` tier model writes all three, run by the app (Jeffrey 2026-11-28).
 - Acceptance of interactive and standalone work — Jeffrey accepts it himself, alongside any script checks. Its tier comes from the host's judgment confirmed with him (Which tier applies, above, and `references/chat-workflow.md`), and where no script exists the failures he declares carry the fallback count (§ Fallback).
 
 ## Values
