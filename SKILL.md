@@ -72,10 +72,6 @@ Global rule (Jeffrey 2026-11-20). Applies to every research or lookup task, what
 - **Must not: third-party reviews, evaluations, summaries, or repeated conclusions count as evidence.** Use them only as leads to locate the primary source; the conclusion still comes from reading it.
 - When the original cannot be accessed (paywall, unwatchable video, missing repo), say so and label the conclusion unverified; do not fill the gap with a third-party claim.
 
-## Design work
-
-Global rule (Jeffrey 2026-11-22). When a task sets or reshapes the visual design of a page, site or UI — a new build, redesign, restyle or look-and-feel review — ask Jeffrey on a question card which design skill's principles to follow before designing: `frontend-design` (a distinctive identity grown from the brief, judgment-led) or `taste-skill` (the `design-taste-frontend` pipeline: dealt tokens, one system, browser-checked finish). A skill named in the project's `AGENTS.md`, a skill he names in the request, or a choice already made in this conversation, is the answer; do not re-ask. Follow the chosen skill's principles for the whole task; do not mix the two principle sets.
-
 ## Installing external skills and plugins
 
 Global rule (Jeffrey 2026-11-22). Applies whenever an external skill or plugin is installed into the current agent app.
