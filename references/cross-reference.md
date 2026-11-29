@@ -54,7 +54,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `README.md` / `README-EN.md` (Features / How to use / Common changes / 「功能介绍」/「怎么用」/「常见改动」) | Whole file |
 | `<agent>-spec.md` on each agent's base branch (external-CLI section; Model selection) | Pointer to the shared flows; § Dispatch choices + § Worker context; the spec keeps only host-specific details |
 | `references/tier-models.md` | § Dispatch choices (CLI list, thinking level and forwarding mode asked) |
-| **Cites:** sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Agent-app names (dispatch-target exemption); the current agent app's spec (host-injected proxy env); `SKILL.md` § Git workflow + § Pull requests (§ Branch discipline) + § Start of conversation (§ Worker context: synced checkout before pointing a worker at it) + § Unrelated input › Every new chat is announced (§ Worker context: a new session is logged and told); `stride-workbench` § Handoff and checks (§ Worker context reading list: acceptance evidence); `references/tier-models.md` (§ Dispatch choices: configured tier settles the model) + § Fallback (§ Codex CLI: no quota card for `design`; § Worker context: a model switch opens a new session) + § Values (§ Cost policy: gap-period tier changes); `references/external-worker.md` (§ Worker context: first line of the brief); `jeffrey-agent-check-skill` authoring spec and check gate (§ Worker context reading list) | Pointer |
+| **Cites:** sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Agent-app names (dispatch-target exemption); the current agent app's spec (host-injected proxy env); `SKILL.md` § Git workflow + § Pull requests (§ Branch discipline) + § Start of conversation (§ Worker context: synced checkout before pointing a worker at it) + § Unrelated input › Every new chat is announced (§ Worker context: a new session is logged and told); `stride-workbench` § Handoff and checks (§ Worker context reading list: acceptance evidence); `references/tier-models.md` (§ Dispatch choices: configured tier settles the model) + § Fallback (§ Codex CLI: no quota card for `design`; § Worker context: a model switch opens a new session); `references/external-worker.md` (§ Worker context: first line of the brief); `jeffrey-agent-check-skill` authoring spec and check gate (§ Worker context reading list) | Pointer |
 
 ### external-worker.md
 | Referenced by | Scope |
@@ -76,7 +76,6 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/external-worker.md` § Scope (a worker's subagent batch for its own task's pieces) | § Switching models |
 | `references/external-cli-dispatch.md` § Dispatch choices | Whole file |
 | `references/external-cli-dispatch.md` § Codex CLI (quota card skips `design`) + § Worker context (model switch → new session) | § Fallback |
-| `references/external-cli-dispatch.md` § Cost policy (gap-period tier changes go on the card) | § Values |
 | `README.md` / `README-EN.md` (Features / Common changes / 「功能介绍」/「常见改动」) | Whole file |
 | `<agent>-spec.md` on each agent's base branch (Model selection) | Whole file; § Fallback from the dispatch steps; § Switching models from the subagent-pinning status |
 | `references/chat-workflow.md` intro + § Shared mechanics | Whole file |

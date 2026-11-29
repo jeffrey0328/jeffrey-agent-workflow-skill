@@ -48,7 +48,7 @@ A new session sees only its brief and the files; a resumed session also keeps ev
   - `--trust` is required in print mode; without it the workspace-trust prompt blocks silently forever.
   - `--yolo` on **every** dispatch (Jeffrey's standing choice 2026-11-23; alias `--force` = Run Everything). His machine's approval mode is an allowlist that denies shell commands, so without it the agent can write files but not execute. Do not change the global config instead.
 - **Single-line prompt only.** The `.cmd` batch wrapper truncates arguments at the **first newline**: everything after it — including a `--model` placed after the prompt — is silently lost and the run falls back to the default model (verified twice 2026-11-23). Put the full instructions in a file and make the one-line prompt point the agent at it. Launch through a `.ps1` wrapper (`Set-Location` to the target directory, `*>` to collect the log).
-- Model keys come from `agent models` — enumerate live before first use and pass the exact key; never guess. Pool keys (Grok/Composer) and third-party keys (Claude/GPT/Gemini) bill differently — **Cost policy** below.
+- Model keys come from `agent models` — enumerate live before first use and pass the exact key; never guess.
 - Auth: `agent status` first; when not logged in run `agent login` and ask Jeffrey to approve only the browser page (minimal human step), then continue.
 - Verify the real model/session afterwards: `~/.cursor/chats/<hash>/<id>/meta.json` carries cwd and timestamps; grep the model name in `store.db` blobs to count which model ran. `-p` mode writes its log only when the process exits (a 0-byte log ≠ not running), and PowerShell-collected logs are often mixed UTF-16 — judge the outcome from git/PR/任务台, do not force-parse the log.
 
@@ -86,9 +86,3 @@ Every external-CLI dispatch runs on another provider's API, and the process can 
 
 - **Keep the `HTTP_PROXY`/`HTTPS_PROXY` env the host session injects** for every external-CLI run on a proxied machine; clearing them (as npm/gradle/node-test runs require) makes the CLI loop `ERROR: Reconnecting... n/5` then time out. Rule of thumb: npm/gradle/node-test runs clear the proxy vars; CLI dispatch keeps them. Which env the host injects is app-specific — read the current agent app's spec.
 - **Right env vars are not enough — the proxy app itself must be running.** The same reconnect loop appears when the vars are set but the proxy service is down. On a stalled run, check the log mtime first (is it advancing?); past 30 minutes, ask Jeffrey whether the proxy app is up before concluding the model or the task is stuck. A stalled session is not dead: it resumes on its own the moment the proxy returns — no re-dispatch needed.
-
-## Cost policy (Cursor Premium, Jeffrey 2026-11-22)
-
-- Subscription: **Premium** ($30/month, X subscription system), **cancelling around Dec 2026** — try the bundled features (Bugbot, Cloud Agents, Automations, Origin) before then; whether Cloud Agents/Automations can carry his overnight volume decides renewal.
-- The weekly pool (4× Plus) covers native Grok/Composer keys only — burn it to near zero every week; it resets weekly and does not carry. Pool size and reset day: editor settings or grok.com/dashboard.
-- Third-party keys (Claude/GPT/Gemini) bill from the one-time **~$12 prepaid credit** (additional usage, API list prices, no Max Mode gate), which dies at cancellation: spend credit only on targeted hard third-party sessions, never on volume (Qianwen flash night price is ~1/7 of it). No standing per-model budget split (Jeffrey 2026-11-25: the 2026-11-22 split is void). Verify the first real billing with one small session.
