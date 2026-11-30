@@ -352,7 +352,7 @@ When the user asks to migrate, or rules already live in a **monolithic adapter f
 
 ## 8.5 Writer model (2026-11-25)
 
-Project rule files (`AGENTS.md`, `.mdc`, adapter files) are created and updated by the app's effective `host` tier model (`references/tier-models.md`); the change takes effect only after the user approves it. The content-boundary and language checks in this file and in `jeffrey-agent-check-skill` apply to that writer as to any other.
+Project rule files (`AGENTS.md`, `.mdc`, adapter files) are created and updated as `host` work (`references/tier-models.md` § Not configured here); the change takes effect only after the user approves it. The content-boundary and language checks in this file and in `jeffrey-agent-check-skill` apply to that writer as to any other.
 
 ## 9. Updating existing rules
 

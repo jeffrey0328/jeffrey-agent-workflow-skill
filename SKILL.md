@@ -82,7 +82,7 @@ Global rule (2026-11-22). Applies whenever an external skill or plugin is instal
 
 ## Updating skills
 
-**Skill writer (2026-11-28).** Skill files are created and updated by the app's effective `host` tier model (`references/tier-models.md`); the current chat writes directly only when it runs on that model, otherwise it hands the edit over. The check gate runs regardless of writer; commit, merge and push follow the rule below.
+**Skill writer (2026-11-30).** Writing skill files is `host` work (`references/tier-models.md`). Never check which model the current chat runs on: when the current chat is already doing `host` work it writes directly; otherwise it may open a new chat on the `host` model to write it. The check gate runs regardless of writer; commit, merge and push follow the rule below.
 
 **After every skill update, tell the user what changed.** For the agent-configuration repositories (skill repositories, the skills fleet repository, the user config repository) the agent commits, merges and pushes by itself once the check passes, the privacy scan is clean (**Privacy in committed content**) and nothing in the change is the user's to decide; it asks only when unsure (as a card, see **Asking the user**) (2026-11-29). Force-pushing and rewriting history stay out of this permission. Other repositories keep the ask: commit and push only after the user agrees. Creating a missing repo always asks first (give the intended repo name/URL). Running a push command the user typed themselves (`/push-git`, `/cursor-config-push`, and the like) already counts as their agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
 
@@ -101,7 +101,7 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 
 **Tell the user what changed (2026-11-20).** Every time you create, update, or delete a memory entry — user scope or project scope, topic file or index — say so in the conversation: which memory, what it now says in one plain-language line, and why. Batch several updates from one turn into one short list. No silent memory writes; the memory is theirs to see.
 
-**Memory writer (2026-11-28).** Memory entries are created and updated by the app's effective `host` tier model (`references/tier-models.md`), the same writer as for skills; the current chat writes directly only when it runs on that model, otherwise it hands the entry over. Verbatim records of the user's own corrections may be written by the current chat quoting the user's words.
+**Memory writer (2026-11-30).** Writing memory entries is `host` work (`references/tier-models.md`), handled the same way as for skills: no check of the current chat's model; it writes directly when already doing `host` work, otherwise it may open a new chat on the `host` model to write the entry. Verbatim records of the user's own corrections may be written by the current chat quoting the user's words.
 
 **Auto-maintain the user's profile (2026-11-21).** User-scope memory keeps a living profile of their decision tendencies and language system (`user-decision-language-profile`). Whenever their messages reveal a new or changed tendency, term, or communication preference, update that profile in place in the same turn — do not wait to be asked, and do not let the user repeat themselves. Announce the update per the rule above. Facts about the user go to the profile; durable agent-behavior rules go to the fitting skill, not memory.
 
