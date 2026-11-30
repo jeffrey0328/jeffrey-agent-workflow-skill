@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-30 13:10 +08
+- 改了什么：写 skill、写记忆、写项目规则不再按「当前对话是不是调度档模型」来决定谁写。改成：这是调度档的活，当前对话本身在做调度就直接写，不是就可以新开对话（用调度档的模型）来写；从不判断当前对话是什么模型。同步删掉 `references/tier-models.md` 里「对话模型与调度档配置不一致就提醒一次」那条，改为明说档位模型只决定要新开的对话或子代理用什么模型。涉及 `SKILL.md` 的两条写入者规则、`references/tier-models.md` 两处、`references/project-rules.md` 一处、两份 README 的对应描述。
+- 为何：用户 2026-11-30 澄清：档位只用来在新开对话和开子代理时选模型，对话里不需要判断当前是什么模型，也不需要随时换。
+- 涉及：`SKILL.md`、`references/tier-models.md`、`references/project-rules.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；无 `##` 标题改动；`kind.txt` 不变。角色式应用的「写入者固定」一条（`references/agent-shapes.md`）没改，留待用户另行裁定。
+
 ## 2026-11-29 18:40 +08
 - 改了什么：四处过期的「技能改完先问用户再推送」统一成已有的规则：`SKILL.md` § Updating skills 开头一句、`AGENTS.md` 的技能更新一条、`references/delegate-new-chat.md` 收尾一步、`references/tier-models.md` 补全档位时推送配置库一句，都改成指向 § Updating skills——agent 配置类仓库检查通过且没有需要用户决定的内容时 agent 自己提交合并推送，其他仓库先问。
 - 为何：该节已于 2026-11-29 改成 agent 直接推送，这四处还留着旧说法，互相矛盾；用户 2026-11-29 决定直接删掉旧的「先问」。
