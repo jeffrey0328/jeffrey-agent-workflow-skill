@@ -82,7 +82,7 @@ Global rule (Jeffrey 2026-11-22). Applies whenever an external skill or plugin i
 
 ## Updating skills
 
-**Skill writer (Jeffrey 2026-11-25).** Skill files are created and updated by the top `Claude` model through the `claude` CLI; the check gate runs regardless of writer, and commit or push happens only after Jeffrey approves.
+**Skill writer (2026-11-30).** Writing skill files is `host` work (`references/tier-models.md`). Never check which model the current chat runs on: when the current chat is already doing `host` work it writes directly; otherwise it may open a new chat on the `host` model to write it. The check gate runs regardless of writer; commit, merge and push follow the rule below.
 
 **After every skill update, ask Jeffrey** (as a yes/no card, see **Asking Jeffrey**). Tell him what changed and ask whether to push. Commit and push to GitHub only after he agrees; the same goes for creating a missing repo (give the intended repo name/URL and ask first). Running a push command Jeffrey typed himself (`/push-git`, `/cursor-config-push`, and the like) already counts as his agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
 
@@ -101,7 +101,7 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 
 **Tell Jeffrey what changed (Jeffrey 2026-11-20).** Every time you create, update, or delete a memory entry — user scope or project scope, topic file or index — say so in the conversation: which memory, what it now says in one plain-language line, and why. Batch several updates from one turn into one short list. No silent memory writes; the memory is his to see.
 
-**Memory writer (Jeffrey 2026-11-25).** Memory entries are created and updated by the app's effective `advanced` tier model (`references/tier-models.md`) — never by flash-tier models; the current chat writes directly only when it runs on that model, otherwise it hands the entry over. Verbatim records of Jeffrey's own corrections may be written by the current chat quoting his words.
+**Memory writer (2026-11-30).** Writing memory entries is `host` work (`references/tier-models.md`), handled the same way as for skills: no check of the current chat's model; it writes directly when already doing `host` work, otherwise it may open a new chat on the `host` model to write the entry. Verbatim records of the user's own corrections may be written by the current chat quoting the user's words.
 
 **Auto-maintain Jeffrey's profile (Jeffrey 2026-11-21).** User-scope memory keeps a living profile of his decision tendencies and language system (`user-decision-language-profile`). Whenever his messages reveal a new or changed tendency, term, or communication preference, update that profile in place in the same turn — do not wait to be asked, and do not let him repeat himself. Announce the update per the rule above. Facts about him go to the profile; durable agent-behavior rules go to the fitting skill, not memory.
 
@@ -167,6 +167,7 @@ Read **one** reference per task (Grep `^## ` and read only the needed section); 
 | Rule vs Skill, 创建规则, `.mdc`, where agent-specific content lives (config repo, per-agent skill branch), judging which content belongs to the current agent, which home recordable content goes to | `jeffrey-agent-check-skill/references/content-boundaries.md` |
 | Project rules, AGENTS.md, agent-specific adapter files, the project rules directory. Projects keep neutral `AGENTS.md` + `.agents/`; agent-specific files only for content that agent alone needs (`§1.0`) | `references/project-rules.md` |
 | Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
+| Create, extend or move a library (the user's reusable material kept outside projects, such as the design library); name a library folder or file; file a library entry | `references/library-structure.md` |
 | Standalone-chat work: a request done directly in conversation with no split (which flow, host tier call, `rework` triage) | `references/chat-workflow.md` |
 | Project work with no 任务台 available (board detection, repo task store, what replaces board steps); `.tasks/` entries for in-project standalone-chat work | `references/project-without-board.md` |
 | Role-based agent app: tiers as roles, who dispatches, chat-to-role translation | `references/agent-shapes.md` |
@@ -198,7 +199,7 @@ These are global commands, not part of any skill. Run them directly.
 | `README-EN.md` | English README; top link jumps to Chinese |
 | `DEVLOG.md` | 更新日志（全中文）：最新在前，每条 改了什么 / 为何 / 涉及 |
 | `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, pull requests, Rule vs Skill triage |
-| `references/` | `project-rules.md`, `repo-exploration.md`, `chat-workflow.md`, `project-without-board.md`, `agent-shapes.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `external-worker.md`, `tier-models.md`, `cross-reference.md` (关联记录) |
+| `references/` | `project-rules.md`, `repo-exploration.md`, `chat-workflow.md`, `project-without-board.md`, `agent-shapes.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `external-worker.md`, `tier-models.md`, `library-structure.md`, `cross-reference.md` (关联记录) |
 | `examples/` | `agent-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
 | `kind.txt` | Rewrite policy: one line `演进` or `底本` |
 | `local.example.md` | Copy to gitignored `local.md` per machine |

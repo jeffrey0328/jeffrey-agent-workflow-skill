@@ -35,7 +35,7 @@ Which tier applies:
 Not configured here:
 
 - Thinking level and forwarding mode of a command-line run — asked every time per `references/external-cli-dispatch.md` § Dispatch choices.
-- Writing memory, rules and skills — the writers are fixed: the `advanced` tier model writes memory; project rules and skill files are written by the top `Claude` model through the `claude` CLI (Jeffrey 2026-11-25).
+- Writing memory, rules and skills — `host` work (2026-11-30): the current chat writes directly when it is already doing `host` work; otherwise it may open a new chat on the `host` model to write them. The current chat's own model is never checked.
 - Acceptance of interactive and standalone work — Jeffrey accepts it himself, alongside any script checks. Its tier comes from the layered rule (host first, `rework` when unsure: Which tier applies, above, and `references/chat-workflow.md`), and where no script exists the failures he declares carry the fallback count (§ Fallback).
 
 **Recommended, not checked:** give `decompose` a different model family from `advanced` and `pure`, so one family sets the questions and another answers them. No pre-dispatch check enforces it.
@@ -56,7 +56,7 @@ The file holds only the tier mapping: no comment keys, no version key.
 ## Host
 
 - The main chat's model is chosen when the chat is opened. A running chat never changes model and never switches mid-way.
-- If the running main chat's model differs from the effective `host`, remind Jeffrey once and carry on; do not block. The fix lands when the next main chat is opened.
+- Never judge or report which model the current chat runs on. Tier models decide only the model of a chat or subagent being opened.
 - A main chat created automatically (cloud, board) gets its model from whoever creates the session, set to the effective `host`.
 - No dedicated pre-check — a chat cannot reliably tell which model it runs on, so a check would raise false alarms. C1 covers a missing `host` key.
 
