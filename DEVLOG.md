@@ -5,6 +5,11 @@
 - 为何：用户 2026-11-30 澄清：档位只用来在新开对话和开子代理时选模型，对话里不需要判断当前是什么模型，也不需要随时换。
 - 涉及：`SKILL.md`、`references/tier-models.md`、`references/project-rules.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；无 `##` 标题改动；`kind.txt` 不变。角色式应用的「写入者固定」一条（`references/agent-shapes.md`）没改，留待用户另行裁定。
 
+## 2026-11-30 12:40 +08
+- 改了什么：新增 `references/library-structure.md`，规定建库的统一结构：一个通用库根目录下放各个 `<类别>-library`，每个库固定「整体 / 零件 / 原则」三块；文件夹和文件一律英文命名；条目格式、原则文件格式、建库五步、不碰云同步和 git 仓库、已有库不合结构时下次动它改齐。`SKILL.md` 路由表加一行、目录表加这个文件；`local.example.md` 加 `COMMON_LIBRARY_ROOT`；两份 README 各加一条功能介绍、一行怎么用、一行常见改动；`references/cross-reference.md` 新增对应条目。
+- 为何：用户 2026-11-30 要求设计一个通用库的目录结构写进工作流程 skill，以后任何建库都按这个结构来；设计库已按此结构建好（本机通用库根目录下的 `design-library`），统一后别的库不用再各定各的。
+- 涉及：`references/library-structure.md`（新增）、`SKILL.md`、`local.example.md`、`README.md`、`README-EN.md`、`references/cross-reference.md`、`DEVLOG.md`；无已有 `##` 标题改动；`kind.txt` 不变。
+
 ## 2026-11-29 18:40 +08
 - 改了什么：四处过期的「技能改完先问用户再推送」统一成已有的规则：`SKILL.md` § Updating skills 开头一句、`AGENTS.md` 的技能更新一条、`references/delegate-new-chat.md` 收尾一步、`references/tier-models.md` 补全档位时推送配置库一句，都改成指向 § Updating skills——agent 配置类仓库检查通过且没有需要用户决定的内容时 agent 自己提交合并推送，其他仓库先问。
 - 为何：该节已于 2026-11-29 改成 agent 直接推送，这四处还留着旧说法，互相矛盾；用户 2026-11-29 决定直接删掉旧的「先问」。

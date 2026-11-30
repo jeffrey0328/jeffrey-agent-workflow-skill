@@ -18,6 +18,14 @@ Records **who references each tracked file** and whether the reference is to the
 | `SKILL.md` § Layout | Whole file |
 | sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Exploration checklist (read before editing any skill) | Whole file |
 
+### library-structure.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Rules, Skills and repos route row | Whole file |
+| `SKILL.md` § Layout | Whole file |
+| `README.md` / `README-EN.md` (功能介绍 / Features, 怎么用 / How to use, 常见改动 / Common changes) | Whole file |
+| **Cites:** `local.md` key `COMMON_LIBRARY_ROOT` (see `local.example.md`) | § Creating a library |
+
 ### project-rules.md
 | Referenced by | Scope |
 |---------------|------|
