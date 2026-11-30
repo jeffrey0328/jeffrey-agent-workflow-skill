@@ -167,6 +167,7 @@ Read **one** reference per task (Grep `^## ` and read only the needed section); 
 | Rule vs Skill, 创建规则, `.mdc`, where agent-specific content lives (config repo, per-agent skill branch), judging which content belongs to the current agent, which home recordable content goes to | `jeffrey-agent-check-skill/references/content-boundaries.md` |
 | Project rules, AGENTS.md, agent-specific adapter files, the project rules directory. Projects keep neutral `AGENTS.md` + `.agents/`; agent-specific files only for content that agent alone needs (`§1.0`) | `references/project-rules.md` |
 | Large repo, scan timeout, monorepo, UE explore | `references/repo-exploration.md` |
+| Create, extend or move a library (the user's reusable material kept outside projects, such as the design library); name a library folder or file; file a library entry | `references/library-structure.md` |
 | Standalone-chat work: a request done directly in conversation with no split (which flow, host tier call, `rework` triage) | `references/chat-workflow.md` |
 | Project work with no 任务台 available (board detection, repo task store, what replaces board steps); `.tasks/` entries for in-project standalone-chat work | `references/project-without-board.md` |
 | Role-based agent app: tiers as roles, who dispatches, chat-to-role translation | `references/agent-shapes.md` |
@@ -198,7 +199,7 @@ These are global commands, not part of any skill. Run them directly.
 | `README-EN.md` | English README; top link jumps to Chinese |
 | `DEVLOG.md` | 更新日志（全中文）：最新在前，每条 改了什么 / 为何 / 涉及 |
 | `SKILL.md` | This file — route, end-to-end workflow, start-of-conversation sync, pull requests, Rule vs Skill triage |
-| `references/` | `project-rules.md`, `repo-exploration.md`, `chat-workflow.md`, `project-without-board.md`, `agent-shapes.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `external-worker.md`, `tier-models.md`, `cross-reference.md` (关联记录) |
+| `references/` | `project-rules.md`, `repo-exploration.md`, `chat-workflow.md`, `project-without-board.md`, `agent-shapes.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `external-worker.md`, `tier-models.md`, `library-structure.md`, `cross-reference.md` (关联记录) |
 | `examples/` | `agent-adapter.md`, `project-rule-bootstrap.mdc` (used by `project-rules.md`) |
 | `kind.txt` | Rewrite policy: one line `演进` or `底本` |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
