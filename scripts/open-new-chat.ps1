@@ -17,7 +17,7 @@
   instead of retried.
 
   API only — there is no deeplink fallback. If the API is unreachable the script
-  fails; tell Jeffrey to re-run the mod's apply.ps1 and restart the app, then retry.
+  fails; tell the user to re-run the mod's apply.ps1 and restart the app, then retry.
 
   Writes $env:TEMP\cursor-new-chat-launch.txt (UTC ISO 8601) and
   $env:TEMP\cursor-new-chat-launch.json (composerId + port + projectRoot, no token)
