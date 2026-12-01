@@ -94,7 +94,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/tier-models.md` § Tier set (Which tier applies; Not configured here) | Whole file |
 | `references/project-without-board.md` § Task store (standalone-chat entries) | Whole file |
 | `README.md` / `README-EN.md` (Features / 「功能介绍」 workflow bullet, trailing pointer) | Whole file |
-| **Cites:** `SKILL.md` § Workflow (project flow; § Steps 3: › When a judgment comes up) + § Pull requests (non-project row) + § Asking Jeffrey; `references/tier-models.md` (whole) + § Tier set + § Switching models + § Fallback; `references/project-without-board.md` § Task store (§ Steps 3: `S` entries) | Pointer |
+| **Cites:** `SKILL.md` § Workflow (project flow; § Steps 3: › When a judgment comes up) + § Pull requests (non-project row) + § Asking the user; `references/tier-models.md` (whole) + § Tier set + § Switching models + § Fallback; `references/project-without-board.md` § Task store (§ Steps 3: `S` entries) | Pointer |
 
 ### project-without-board.md
 | Referenced by | Scope |
@@ -103,7 +103,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/agent-shapes.md` § Who does what (acceptance bookkeeping without the board) | Whole file |
 | `references/chat-workflow.md` § Steps 3 (in-project standalone record) | § Task store |
 | `README.md` / `README-EN.md` (Features / 「功能介绍」 workflow bullet, trailing pointer) | Whole file |
-| **Cites:** `SKILL.md` § Workflow + § Asking Jeffrey + § Git workflow (project trunk content; branch path; § Task store: `S` entry branch naming); `stride-workbench` (board detection); `references/tier-models.md` § Tier set + § Pre-dispatch checks + § Fallback; `references/project-rules.md` § Acceptance and maintenance practices; `references/chat-workflow.md` (§ Task store: standalone-chat entries) | Pointer |
+| **Cites:** `SKILL.md` § Workflow + § Asking the user + § Git workflow (project trunk content; branch path; § Task store: `S` entry branch naming); `stride-workbench` (board detection); `references/tier-models.md` § Tier set + § Pre-dispatch checks + § Fallback; `references/project-rules.md` § Acceptance and maintenance practices; `references/chat-workflow.md` (§ Task store: standalone-chat entries) | Pointer |
 
 ### agent-shapes.md
 | Referenced by | Scope |
