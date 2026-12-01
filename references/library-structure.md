@@ -27,7 +27,7 @@ Every library the user asks for is built to this one layout, so any skill finds 
           ...files of the entry
     principles/
       user-level-principles.md   the user's standing rules for this kind
-      choices-log.md             short log of choices with their stated reasons; created with the first choice
+      choices-log.md             short log of choices with the user's stated reasons; created with the first choice
 ```
 
 - One library root per machine, holding every library. The user picks its location once; the next library does not ask again.
@@ -45,14 +45,14 @@ Every library the user asks for is built to this one layout, so any skill finds 
 
 An entry is a self-contained folder holding an `entry.md` and its files.
 
-- **Wholes:** `entry.md` carries the title; what it is for and for whom; where it came from (their own project, or for a real product its address and the date it was seen); why it was kept; the files.
+- **Wholes:** `entry.md` carries the title; what it is for and for whom; where it came from (the user's own project, or for a real product its address and the date it was seen); why it was kept; the files.
 - **Parts:** `entry.md` carries the name; the kind; one openable sample.
 - File an entry only after the user chooses it. An empty folder beats an invented example.
 - `principles/user-level-principles.md` is a list of `## <n>. <title>` blocks; each states the rule, its source (date, project) and where it has been applied. Project-level principles stay in the project, not here.
 
 ## Creating a library
 
-1. Confirm the kind name with the user on one card; a kind they already stated is not asked again. Take the library root from `COMMON_LIBRARY_ROOT` in this skill's git-ignored `local.md`; if it is unset, ask once where it lives and save it there.
+1. Confirm the kind name with the user on one card; a kind the user already stated is not asked again. Take the library root from `COMMON_LIBRARY_ROOT` in this skill's git-ignored `local.md`; if it is unset, ask once where it lives and save it there.
 2. Create `<kind>-library/` with `wholes/`, `parts/`, `principles/` and its `README.md`.
 3. Add one line for it to the root `README.md` index; create the index when it is missing.
 4. Save the new folder's path in the git-ignored `local.md` of the skill that reads this library, under that skill's key (for example `DESIGN_LIBRARY_PATH`), and add the key with a `<PLACEHOLDER>` value to that skill's `local.example.md`.
