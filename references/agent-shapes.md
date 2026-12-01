@@ -1,6 +1,6 @@
 # Agent shapes: conversational and role-based
 
-One skill, one seven-tier system, two carriers (writer design, the user 2026-11-26, open to his overrule). The tiers, the rulings and the gates are shared; only what carries the work differs.
+One skill, one seven-tier system, two carriers (writer design, the user 2026-11-26, open to the user's overrule). The tiers, the rulings and the gates are shared; only what carries the work differs.
 
 - **Conversational app** — opens as many chats as it needs. Every rule in this skill is written in its terms (main chat, new chat, subagent); follow them as written.
 - **Role-based app** — work is split into roles; each role has a duty, the projects it takes part in and a fixed model, and one role faces the human and creates or assigns the other roles. Read the rest of the skill through the translation below.
@@ -29,7 +29,7 @@ Which shape the current agent app is, and how it creates a role and pins its mod
 
 ## Who does what
 
-- **Only the host dispatches.** The host creates and assigns roles, hands out tasks, counts failed rounds, keeps the dispatch record, does the acceptance bookkeeping (board or `references/project-without-board.md`) and is the only role that speaks to the user or asks him on a card. Every other role finishes its task or stops and reports to the host (`SKILL.md` § Workflow › When a judgment comes up), within the limits of `references/external-worker.md` § Scope and § Output; a role holding a task may make the parallel-pieces calls of the Translation table for its own task, and creating roles, opening sessions and speaking to the user stay with the host.
+- **Only the host dispatches.** The host creates and assigns roles, hands out tasks, counts failed rounds, keeps the dispatch record, does the acceptance bookkeeping (board or `references/project-without-board.md`) and is the only role that speaks to the user or asks the user on a card. Every other role finishes its task or stops and reports to the host (`SKILL.md` § Workflow › When a judgment comes up), within the limits of `references/external-worker.md` § Scope and § Output; a role holding a task may make the parallel-pieces calls of the Translation table for its own task, and creating roles, opening sessions and speaking to the user stay with the host.
 - **Writers stay fixed.** Memory entries are written by an `advanced` role on the host's handoff, and the host announces them (`SKILL.md` § Memory updates); skill and rule files keep their fixed writer (`references/tier-models.md` § Tier set, Not configured here).
 
 ## Unchanged in both shapes
