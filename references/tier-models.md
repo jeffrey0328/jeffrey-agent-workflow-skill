@@ -17,13 +17,13 @@ This table is the authoritative key set. Every global file carries exactly these
 
 | Key | Tier | Duty | Recommendation ① |
 | --- | --- | --- | --- |
-| `host` | 调度 | The main chat itself: dispatches tasks, attributes failures, judges whether a question goes to 用户, matches past memory, triggers a re-split | Sonnet 5.5 — the review's pick as the strongest judgment model. It must be in the app's pool; if it is not, 用户 picks on the card and the agent never substitutes one |
+| `host` | 调度 | The main chat itself: dispatches tasks, attributes failures, judges whether a question goes to the user, matches past memory, triggers a re-split | Sonnet 5.5 — the review's pick as the strongest judgment model. It must be in the app's pool; if it is not, the user picks on the card and the agent never substitutes one |
 | `decompose` | 拆解 | First split of the work into tasks, including the design of the acceptance scripts | Opus 5.5 through the `claude` CLI |
 | `rework` | 小重拆 | Small re-splits during maintenance, when a split turns out wrong; triage of standalone-chat work the host cannot place (how to do it and the tier, plus the acceptance checks when it lands on `pure`) | Sonnet 5.5 through the `claude` CLI |
 | `advanced` | 高级 | Tasks marked `执行档位：高级`, or work the host judges `advanced` by testability, including design restoration and edits to restored code. The model must read images (restoration works from the image) — a duty note, not a check; only if `advanced` moves to a model that cannot read images does restoration need a tier of its own | Qwen 4 Max |
-| `pure` | 纯执行 | Tasks marked `执行档位：纯执行`, or work the host judges `pure` by testability | Models suited to pure execution (Qwen 3.8 Flash, DeepSeek V4.1 Flash); 用户 orders them |
-| `design` | 设计出图 | First-pass image generation for design-class tasks, and revisions from 用户的 annotations (a revision continues the same generation session). Never falls back: iteration is his feedback loop, not a model failure | `gpt-6.2-sol` through the `codex` CLI's built-in image generation (the slug exactly as `codex debug models` lists it) |
-| `fallback` | 升级兜底 | Re-dispatch after two failed rounds on one model (acceptance, or failures 用户 declares); never takes a `design` task | Opus 5.5 through the `claude` CLI |
+| `pure` | 纯执行 | Tasks marked `执行档位：纯执行`, or work the host judges `pure` by testability | Models suited to pure execution (Qwen 3.8 Flash, DeepSeek V4.1 Flash); the user orders them |
+| `design` | 设计出图 | First-pass image generation for design-class tasks, and revisions from the user's annotations (a revision continues the same generation session). Never falls back: iteration is the user's feedback loop, not a model failure | `gpt-6.2-sol` through the `codex` CLI's built-in image generation (the slug exactly as `codex debug models` lists it) |
+| `fallback` | 升级兜底 | Re-dispatch after two failed rounds on one model (acceptance, or failures the user declares); never takes a `design` task | Opus 5.5 through the `claude` CLI |
 
 Which tier applies:
 
@@ -36,7 +36,7 @@ Not configured here:
 
 - Thinking level and forwarding mode of a command-line run — asked every time per `references/external-cli-dispatch.md` § Dispatch choices.
 - Writing memory, rules and skills — the writers are fixed: the `advanced` tier model writes memory; project rules and skill files are written by the top `Claude` model through the `claude` CLI (the user 2026-11-25).
-- Acceptance of interactive and standalone work — the user accepts it himself, alongside any script checks. Its tier comes from the layered rule (host first, `rework` when unsure: Which tier applies, above, and `references/chat-workflow.md`), and where no script exists the failures he declares carry the fallback count (§ Fallback).
+- Acceptance of interactive and standalone work — the user accepts it personally, alongside any script checks. Its tier comes from the layered rule (host first, `rework` when unsure: Which tier applies, above, and `references/chat-workflow.md`), and where no script exists the failures the user declares carry the fallback count (§ Fallback).
 
 **Recommended, not checked:** give `decompose` a different model family from `advanced` and `pure`, so one family sets the questions and another answers them. No pre-dispatch check enforces it.
 
@@ -47,11 +47,11 @@ A value takes one of two forms:
 - **Pool display name** — a string, exactly as the current agent app shows the model in its pool. Never a resolved internal key, a `byok:` key, a UUID or a token.
 - **Command-line reference** — `{ "cli": "<command>", "model": "<model name>" }`: `<command>` is one of the CLIs in `references/external-cli-dispatch.md` (`agent`, `claude`, `codex`), `<model name>` is a name that CLI lists. Use this form for models reachable only through a CLI — the `Claude` family runs only through the `claude` CLI.
 
-`host` takes only the pool display name form. `pure` is the only key that may hold a list: the candidates the user allows, in his order; dispatch takes the first one currently available, with no price comparison. Every other key holds a single value.
+`host` takes only the pool display name form. `pure` is the only key that may hold a list: the candidates the user allows, in the user's order; dispatch takes the first one currently available, with no price comparison. Every other key holds a single value.
 
 The file holds only the tier mapping: no comment keys, no version key.
 
-**Every value is the user's pick (the user 2026-11-25).** The agent never writes a tier value on its own, into the global file or an override. A review recommendation, an earlier draft or recommendation ① is not his approval: each value goes on the card and is written only after he answers it.
+**Every value is the user's pick (the user 2026-11-25).** The agent never writes a tier value on its own, into the global file or an override. A review recommendation, an earlier draft or recommendation ① is not the user's approval: each value goes on the card and is written only after the user answers it.
 
 ## Host
 
@@ -77,7 +77,7 @@ Trigger: the agent's main chat creates `<agent>/main` in a project for the first
 1. **Card: follow the global table?** The question names the project, states that this agent just created its base branch there, and lists the seven current global values. Yes → done, no file. No → continue.
 2. **Enumerate the pool** (the agent does this, no question): the current agent app's pool per its spec, plus the model lists of the CLIs in `references/external-cli-dispatch.md` § Dispatch choices.
 3. **Ask which external subscriptions are usable now** (multi-select). The answer only shapes the recommendations; record no keys or tokens.
-4. **Seven cards, one per tier, in tier order** (`SKILL.md` § Asking the user — one card, one question). Each card names the tier, its duty and the current global value, then offers three ranked candidates with a one-line reason each; the user may also answer "recommendation ① throughout". `host` candidates come from the app pool only. `pure` lists the models suited to pure execution (work whose locked acceptance script settles right or wrong objectively), with no price ranking; the user picks one or more and their order. `design` candidates are models that generate images; the reason names the generation channel.
+4. **Seven cards, one per tier, in tier order** (`SKILL.md` § Asking the user — one card, one question). Each card names the tier, its duty and the current global value, then offers three ranked candidates with a one-line reason each; the user may also answer "recommendation ① throughout". `host` candidates come from the app pool only. `pure` lists the models suited to pure execution (work whose locked acceptance script settles right or wrong objectively), with no price ranking; the user picks one or more and the order. `design` candidates are models that generate images; the reason names the generation channel.
 5. **Write only differences.** Drop every pick equal to the global value; if none is left, write no file. Otherwise write the project override on a task branch and merge it into `<agent>/main` by merge request.
 
 ## Pre-dispatch checks
@@ -95,9 +95,9 @@ The main chat runs C1 → C4 before **every** dispatch. Any failure blocks the d
 
 On the second failure the main chat re-dispatches the task on the `fallback` model in a **new** chat or run; no chat ever switches models mid-way. Record the old chat or run id in the task notes. The re-dispatch brief carries the Handoff, the failure logs and acceptance output of both rounds, and their diff — never the old chat itself — and requires the new model to first explain why the two earlier rounds failed. Before re-dispatching, classify the failure as code, environment or spec per `references/project-rules.md` § Acceptance and maintenance practices; only a code failure escalates to `fallback` — an environment failure gets the environment fixed, a spec failure goes back to `rework`.
 
-**Standalone work counts declared failures (the user 2026-11-26).** Standalone work — a standalone chat, an unmarked request — that has no acceptance script counts each failure the user declares in conversation as one round on the tier the work is running; where the `rework` triage wrote a script, failed rounds are settled by that script, as for board tasks. Two rounds on the same tier escalate to `fallback` through the same new-session re-dispatch and the same code, environment or spec triage, with the re-dispatch brief carrying the two failures he declared (his words and what was attempted each round) in place of the script output; only code failures count. `design` stays exempt (below).
+**Standalone work counts declared failures (the user 2026-11-26).** Standalone work — a standalone chat, an unmarked request — that has no acceptance script counts each failure the user declares in conversation as one round on the tier the work is running; where the `rework` triage wrote a script, failed rounds are settled by that script, as for board tasks. Two rounds on the same tier escalate to `fallback` through the same new-session re-dispatch and the same code, environment or spec triage, with the re-dispatch brief carrying the two failures the user declared (the user's words and what was attempted each round) in place of the script output; only code failures count. `design` stays exempt (below).
 
-**Design never falls back (the user 2026-11-25).** A design-class task never takes this path: iteration means the user annotates in the same generation session and the session revises directly from those annotations; switching the generation model is something only he may propose, never an action a rule triggers.
+**Design never falls back (the user 2026-11-25).** A design-class task never takes this path: iteration means the user annotates in the same generation session and the session revises directly from those annotations; switching the generation model is something only the user may propose, never an action a rule triggers.
 
 ## Switching models
 

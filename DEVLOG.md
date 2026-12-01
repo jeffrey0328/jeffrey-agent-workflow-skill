@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-01 19:40 +08
+- 改了什么：①凡指用户的地方一律写「用户 / the user」，不再用「他、his、he」，也不用「they / their」代指用户；英文正文里夹的「用户」改回 the user；②外部命令行文档里不再写服务商域名，Claude Code 一节改成「先检查有没有配好，没配好就向用户要地址、由用户在 AI 看不到的地方录入密钥，技能里不存任何具体配置」；③两份 README 里「仓库是私有的」改成「仓库是公开的」。
+- 为何：用户 2026-12-01 明确「代指我的只能是用户」，且服务商名不该出现在公开仓库；仓库已公开，说私有是错的。
+- 涉及：`SKILL.md`、`README.md`、`README-EN.md`、`AGENTS.md`、`cursor-spec.md`、`references/` 下多份、`DEVLOG.md` 里旧条目的服务商名；密钥怎么提供的具体办法等用户选定后再写进文档。
+
 ## 2026-11-28 15:48 +08
 - 改了什么：① `SKILL.md` § Git workflow 开头改为适用本 agent 经手的每个仓（项目、skill、插件、配置仓）。新增本地分支一条：本地只留主干、当前应用的 `<agent>/main`、以及本应用进行中的工作分支；没有应用基线的配置仓只留主干；其他应用的分支若已在本地，不新建、不检出、不更新、不删除。合并后那条收成：删掉刚合完的本应用工作分支，本地回到主干加当前应用基线（外加仍在进行的本应用工作分支）。② 两份说明页 Git 条「合并后删掉用完的分支」同步成同一口径。
 - 为何：用户 2026-11-28 重申既有分支管理：所有仓库本地只保留主干和当前应用基线，加上进行中的任务分支；其他应用的分支不要动；合并之后本地只留主干和当前应用基线。
@@ -111,7 +116,7 @@
 - 涉及：`references/external-cli-dispatch.md`、`DEVLOG.md`（本条）；无文件/被引标题增删，cross-reference 不变；README 功能条为概述不逐条列规则，无需改；kind.txt 不变。
 
 ## 2026-11-24 14:02 +08
-- 改了什么：`references/external-cli-dispatch.md` 新增 § Progress watchdog：外部命令行派单运行期间每半小时主动查一次进度；连续运行半小时未完成、无回调无通知就主动探一次（日志 mtime、进程是否还在、预期副作用是否出现），防进程被静默杀掉；静默日志不等于死亡，探明卡住走代理诊断。记忆条目整条撤销前的有效事实并入本文件：Claude Code 节补通道禁探测规则（apinebula.ai 禁探针/压测/身份检测，403 报告由用户选），Codex 节补计费通道（他的 OpenAI/ChatGPT auth），§ Cost policy 补订阅全貌（Premium $30/月、约 2026-12 退订、周池 4× Plus、$12 信用分配计划、千问真空期联动）。两份 README 功能条同步看门狗。
+- 改了什么：`references/external-cli-dispatch.md` 新增 § Progress watchdog：外部命令行派单运行期间每半小时主动查一次进度；连续运行半小时未完成、无回调无通知就主动探一次（日志 mtime、进程是否还在、预期副作用是否出现），防进程被静默杀掉；静默日志不等于死亡，探明卡住走代理诊断。记忆条目整条撤销前的有效事实并入本文件：Claude Code 节补通道禁探测规则（用户配置的通道禁探针/压测/身份检测，403 报告由用户选），Codex 节补计费通道（他的 OpenAI/ChatGPT auth），§ Cost policy 补订阅全貌（Premium $30/月、约 2026-12 退订、周池 4× Plus、$12 信用分配计划、千问真空期联动）。两份 README 功能条同步看门狗。
 - 为何：用户 2026-11-24：流程进了工作流记忆就不用留了；跑命令行用别家 API 都可能被静默杀掉，必须每半小时查一次进度，半小时没做完没回调没通知就主动查。
 - 涉及：`references/external-cli-dispatch.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；记忆侧 reference-cursor-cli／reference-codex-cli／feedback-claude-code-proxy 三条目删除、索引与交叉链接改指本文件（config 仓库）；cross-reference 无文件/被引标题增删，不变；kind.txt 不变。
 
