@@ -34,4 +34,4 @@ Which shape the current agent app is, and how it creates a role and pins its mod
 
 ## Unchanged in both shapes
 
-Tier values are the user's picks (`references/tier-models.md` § Values); C1–C4 before every dispatch; fallback after two counted rounds per tier, with triage, and `design` never falls back (§ Fallback there); the project and standalone-chat flows; `SKILL.md` § Git workflow and § Pull requests.
+Tier values are the user's picks (`references/tier-models.md` § Values); C1–C4 before every dispatch; fallback after two counted rounds per tier (a change plus a failed check, whatever the cause), and `design` never falls back (§ Fallback there); the project and standalone-chat flows; `SKILL.md` § Git workflow and § Pull requests.
