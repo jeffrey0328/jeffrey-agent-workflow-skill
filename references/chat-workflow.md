@@ -1,6 +1,6 @@
 # Chat workflow: standalone-chat work
 
-Two flows share one tier set (用户 2026-11-26): **project work** runs the seven stages of `SKILL.md` § Workflow with the 任务台; **standalone-chat work** runs the four steps below. Both take their models from the same seven-tier configuration (`references/tier-models.md`).
+Two flows share one tier set (the user 2026-11-26): **project work** runs the seven stages of `SKILL.md` § Workflow with the 任务台; **standalone-chat work** runs the four steps below. Both take their models from the same seven-tier configuration (`references/tier-models.md`).
 
 ## Which flow
 

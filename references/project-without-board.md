@@ -1,6 +1,6 @@
 # Project work without the task board
 
-Degraded path for project work when no 任务台 (Stride board) is available (writer design, 用户 2026-11-26, open to his overrule). The seven stages of `SKILL.md` § Workflow still run; only the task store and the board-driven steps change. The same store also records in-project standalone-chat work, board or no board (§ Task store).
+Degraded path for project work when no 任务台 (Stride board) is available (writer design, the user 2026-11-26, open to the user's overrule). The seven stages of `SKILL.md` § Workflow still run; only the task store and the board-driven steps change. The same store also records in-project standalone-chat work, board or no board (§ Task store).
 
 ## Detecting the board
 
@@ -33,7 +33,7 @@ The split lands as one pull request that creates the store. Every later change t
 | Tasks on the board, with marks and Handoffs | `.tasks/index.md` + `.tasks/<id>.md` |
 | Claim | The host takes the next `todo` row in order and sets it `in progress` on the task branch |
 | Acceptance on the board | Script checks pass, then the user agrees in conversation; the host sets `accepted` |
-| `task.accepted` callback, then merge | No callback: the host merges right after his agreement, along the unchanged branch path of `SKILL.md` § Git workflow |
+| `task.accepted` callback, then merge | No callback: the host merges right after the user's agreement, along the unchanged branch path of `SKILL.md` § Git workflow |
 | Evidence uploads | No upload step; the host shows the evidence acceptance needs in conversation and summarizes it in `.tasks/<id>.md` |
 | Feedback on the board | Recorded in `.tasks/<id>.md`, then execute, check and submit again |
 
