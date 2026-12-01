@@ -438,7 +438,7 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 
 - **Check scripts are read-only to the worker.** The acceptance script is written before implementation (by the `decompose` tier) and locked; a merge fails if the worker's branch changed it.
 - **A new script must fail first.** Before use, run it against an empty or deliberately wrong implementation; it must fail. A script that passes anything is not a criterion.
-- **Failure triage before retry.** Classify every acceptance failure as code, environment or spec. Only code failures count toward the two rounds that trigger `fallback`; environment failures get the environment fixed, spec failures go back to the host.
+- **Failure classification.** Classify every failed round as code, environment or spec and record the class for the re-dispatch brief. Every round counts toward the two that trigger `fallback`, whatever its class; a round is the executing model changing something and running the check with no pass (`references/tier-models.md` § Fallback). A spec failure is also reported to the host.
 - **Testable but hard may go up early.** A pure-execution task whose acceptance is objectively testable, but whose repeated failures come from implementation difficulty (not from the script), may be re-marked `执行档位：高级` and handled on the `advanced` tier right away, without waiting out the two rounds; tell the user why the mark changed.
 - **Verification runs isolated.** Build and test verification runs in a fresh session of its own — clean context, separate from the implementation session it checks; the main chat receives only the result.
 - **Regression is cumulative.** Each task's acceptance script joins the project's full suite; the full suite runs before every merge.
