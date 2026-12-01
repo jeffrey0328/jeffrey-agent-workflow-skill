@@ -55,3 +55,7 @@ The contract in `references/delegate-new-chat.md` § Agent-specific procedure st
 The shared flows (Cursor, Claude Code, Codex) live in `references/external-cli-dispatch.md` — read it for every external-CLI dispatch (trigger phrases, the required ask, branch discipline, worker context, per-CLI commands, proxy handling, cost policy).
 
 Qoder-specific part: Qoder injects `HTTP_PROXY`/`HTTPS_PROXY` (a loopback authenticated proxy) into the shell session. **Keep them for every external-CLI run**; npm/gradle/node-test runs clear them. This PC cannot reach OpenAI directly, so clearing the vars makes the CLIs loop `ERROR: Reconnecting... n/5` (verified 2026-11-23). The proxy app itself must also be running — the shared file's stalled-run diagnosis applies.
+
+## Question cards
+
+The question-card tool in this app is `AskUserQuestion`: 1 to 4 questions per call, 2 to 4 preset options each, and the user can always type a different answer. Every question that can carry preset answers goes through it, including a closing "do you want me to ...?" at the end of a reply; never write such a question as plain text. Batch every open decision of the turn into one call.

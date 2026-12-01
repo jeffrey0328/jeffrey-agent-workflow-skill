@@ -45,7 +45,9 @@ Currently suspended: `qoder-spec.md` § Dispatch window.
 
 ## Asking the user
 
-Global rule. When a question has a yes/no answer or a small set of likely answers, ask it with the question card (`AskQuestion`, where the agent has it) and preset those options. The user can still type a different answer on the card. Open-ended questions (for example asking for a name) stay as plain conversation.
+Global rule. When a question has a yes/no answer or a small set of likely answers, ask it with the question card (the tool's name for each app is in that app's spec file, `<agent>-spec.md`, where the agent has one) and preset those options. The user can still type a different answer on the card. Open-ended questions (for example asking for a name) stay as plain conversation.
+
+**Every question with options goes on a card, including the one that closes a reply (2026-12-01).** A closing line such as "do you want me to ...?" is a yes/no question: send it as a card, never as plain text. Before ending a reply, check whether it asks anything that can carry preset options; if so, ask it on a card in the same turn and batch every open decision of that turn into one card round.
 
 **Cards carry their own context (2026-11-21).** Every card's question text names its subject and gives the minimal background — which skill/thing/task the question is about and why it is being asked — then the actual question. The user reads cards cold; never a bare 「用哪个机制？」-style question that assumes the user is tracking the thread. Options stay short; the context lives in the question text or one lead-in sentence before the card.
 
