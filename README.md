@@ -17,7 +17,7 @@
 3. 再按该规范改本 skill 里需要对接到当前 Agent 的部分。不要通读 references/、examples/ 里的流程正文。
 ```
 
-每台机器只保留一份检出：`<skills path>/jeffrey-agent-workflow-skill`（云端的真实检出在 `/agent/repos/jeffrey-agent-workflow-skill`，skills 路径是指向它的链接）。不要留其他副本。仓库是私有的。
+每台机器只保留一份检出：`<skills path>/jeffrey-agent-workflow-skill`（云端的真实检出在 `/agent/repos/jeffrey-agent-workflow-skill`，skills 路径是指向它的链接）。不要留其他副本。仓库是公开的。
 
 本机值：`local.example.md` 列出要填的键；复制成不进 git 的 `local.md`，在每台机器上填好值。
 
