@@ -1,10 +1,10 @@
 ---
 name: jeffrey-agent-workflow-skill
 description: >-
-  ALWAYS load at the start of every conversation, and again whenever the user
-  asks what the workflow says or whether it has a rule for something (workflow,
-  tiers, pull requests, git, asking the user, memory updates). Do not wait to be
-  asked. 工作流程 skill / 工作流 skill / workflow skill / jeffrey-agent-workflow-skill
+  ALWAYS load at the start of every conversation. Covers the user's operating
+  workflow: tiers and models, task splitting and handoff, pull requests and git
+  branches, asking the user, memory and skill updates, installing external
+  skills. Do not wait to be asked. 工作流程 skill / 工作流 skill / workflow skill / jeffrey-agent-workflow-skill
   is the user's shared operating workflow. Required default. Also routes Rule vs
   Skill triage, project rules (AGENTS.md, agent-specific adapter files, .mdc) and
   large-repo exploration. Not stride-workbench.
