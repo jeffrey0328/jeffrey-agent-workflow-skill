@@ -148,6 +148,7 @@ Global rule (2026-11-28). Applies to every repository the agent commits to: proj
 - Machine-local values never go into committed files: absolute paths with a username, device serials, IP addresses, account or session IDs, tokens, API keys, phone numbers, email addresses. Keep them in a git-ignored `local.md` next to the file that needs them (for user memory: `memory/local.md`), commit a `local.example.md` with the same keys and `<PLACEHOLDER>` values, and refer to the key in committed text instead of the value.
 - Scan the staged diff before every commit and all unpushed commits before every push. A hit blocks the step until it is fixed or the user explicitly accepts it.
 - A value that is already in remote history stays there unless the user approves a history rewrite. Say so, and list the options.
+- A secret the agent needs from the user (API key, token, password, address) is never asked for in the chat. The agent writes the whole step as a complete script the user only runs: it asks for the private values while it runs, with hidden input for secrets, and nothing needs editing first. The agent then checks presence only, never prints the value, and deletes the script.
 - Never commit secret-bearing files: settings or MCP files holding provider keys, `.auth/`, `*.pem`, password files. Untrack them, ignore them locally, and offer key rotation if the value was exposed.
 
 ## Pull requests
