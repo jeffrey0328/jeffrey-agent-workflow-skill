@@ -41,6 +41,8 @@ If the user raises a problem in conversation, that is feedback: record it, execu
 
 Global rule. When the current agent app supports question cards, every question that can carry preset answers is asked on a card, with those options filled in. The user can still type a different answer on the card. The current app has no card → ask in conversation. A question with no sensible presets (for example asking for a name) stays as plain conversation.
 
+**Every question with options goes on a card, including the one that closes a reply (2026-12-01).** A closing line such as "do you want me to ...?" is a yes/no question: send it as a card, never as plain text. Before ending a reply, check whether it asks anything that can carry preset options; if so, ask it on a card in the same turn and batch every open decision of that turn into one card round.
+
 **Cards carry their own context (the user 2026-11-21).** Every card's question text names its subject and gives the minimal background — which skill/thing/task the question is about and why it is being asked — then the actual question. The user reads cards cold; never a bare 「用哪个机制？」-style question that assumes the user is tracking the thread. Options stay short; the context lives in the question text or one lead-in sentence before the card.
 
 **One card, one question (the user 2026-11-28).** Each card settles exactly one question. Do not pack two decisions, two topics, or a list of questions onto one card — including one form that holds several questions. Several open decisions become several cards.
