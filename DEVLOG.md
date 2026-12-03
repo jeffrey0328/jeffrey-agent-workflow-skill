@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-03 17:30 +08
+- 改了什么：①看门狗单一家：30 分钟主动查是派单流程内容，在 delegate-new-chat § Agent-specific procedure 写一次（覆盖所有派单方式）；external-cli-dispatch § Progress watchdog 删掉重复的半小时规则，只留命令行特有探测（日志 mtime、进程、print-mode 退出才 flush）＋指针。②看板归属：明确派单分工归本技能，stride-workbench 只管工具怎么用（claim／回调／收尾），delegate § Stride tasks 指针措辞收紧。
+- 为何：用户 2026-12-03 指出开新对话与外部命令行只是派单方式不同、半小时属流程内容不该各写一遍；并裁定看板分工只在工作流程保留、stride 只管怎么用。
+- 涉及：`references/external-cli-dispatch.md`、`references/delegate-new-chat.md`、`DEVLOG.md`；README 未涉及此细节，未改。
+
 ## 2026-12-03 17:05 +08
 - 改了什么：§ Asking the user 新增「选项带代价、不带倾向」：列选项与代价由用户选，不标推荐项、不替用户 argue；问归属用大白话说清是哪个 skill／记忆／规则及其内容，不甩参考文件名。
 - 为何：用户 2026-12-03 裁决「卡片只列选项＋代价、不带倾向」（原记忆条独特裁决，吸收后删条）；并纠正卡片里甩文件名的问法。
