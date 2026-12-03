@@ -212,7 +212,7 @@ Body: concise, actionable bullets and short good/bad examples.
 - Body stay focused (soft cap **&lt; 50 lines** excluding frontmatter); prefer AGENTS §1.1.1 so most short rules never become `.mdc`.
 - **One concern per file**; split when growing.
 - **Actionable** imperatives: Must / Must not / When / Then.
-- **Positive / negative pairing (required):** prefer affirmative Must. Write a Must not / Do not / Never / `禁止` **only when** the positive's range is too broad and part of it must be excluded; a positive Must in the same rule (or clearly cited) must **contain or overlap** that prohibition. Orphan negatives → rewrite as Must only. Same rule for Skills: **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Positive / negative norms.
+- **Positive / negative pairing (required):** the single home is `jeffrey-agent-check-skill/references/skill-authoring.md` § Positive / negative norms (applies to Skills and Rules alike); follow it.
 - **Concrete** good/bad snippets where helpful; no vague aspirations.
 - **No narration** that restates what code already says.
 - **English or Chinese**: match the project's human docs unless the user requests otherwise; keep `description` discoverable.
@@ -425,7 +425,7 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 - [ ] No Skill body duplication; triggers point to `@skill-name` only.
 - [ ] **`AGENTS.md`** includes tier discipline.
 - [ ] User told: edit **`AGENTS.md`** for short repo-wide rules; satellites for long / path-scoped; **adapter file** for agent-only notes.
-- [ ] **Positive/negative pairing**: every Must not overlaps a Must — **§ Writing norms** / **`jeffrey-agent-check-skill/references/skill-authoring.md`**.
+- [ ] **Positive/negative pairing**: every Must not overlaps a Must — **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Positive / negative norms.
 
 | Topic | File |
 |-------|------|
@@ -441,6 +441,10 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 - **Failure classification.** Classify every failed round as code, environment or spec and record the class for the re-dispatch brief. Every round counts toward the two that trigger `fallback`, whatever its class; a round is the executing model changing something and running the check with no pass (`references/tier-models.md` § Fallback). A spec failure is also reported to the host.
 - **Testable but hard may go up early.** A pure-execution task whose acceptance is objectively testable, but whose repeated failures come from implementation difficulty (not from the script), may be re-marked `执行档位：高级` and handled on the `advanced` tier right away, without waiting out the two rounds; tell the user why the mark changed.
 - **Verification runs isolated.** Build and test verification runs in a fresh session of its own — clean context, separate from the implementation session it checks; the main chat receives only the result.
+- **An exit code of 0 proves nothing about the work.** On every completion notification, before reading the report: `git status --short` on the expected paths (no changes = nothing happened), the log's size/tail (a report vs a bare prompt echo), and grep the log for `usage limit` / `Reconnecting` / `sed: can't read`. Never call a batch done or green until the file changes exist.
+- **Never conclude green from a piped command.** `python check.py 2>&1 | tail -25` reports the exit code of `tail`, always 0. Capture the script's own exit code (`>log 2>&1; echo $?`) and read the summary lines, not the tail.
+- **The host re-runs the acceptance itself; intermittent means unfixed.** A dispatched chat's "N/N passed" is not evidence — the host re-runs the script. When one run is red and another green on identical code, that is a defect to root-cause, not noise to re-roll: demand N consecutive full-suite rounds plus a mutation check (revert the fix and the new assertion must fail deterministically). An assertion that never fails against the old code proves nothing.
+- **Runtime status claims need hard evidence.** Before telling the user a detached runner is alive/dead/done, gather at least two of: process creation-time + CPU-time delta over a few seconds; session/state files; on-disk effects (diff, commits, PR list). UI task panels do not show detached CLI jobs; print-mode logs stay empty until exit. Report evidence, not inference; verify before stopping a job too.
 - **Regression is cumulative.** Each task's acceptance script joins the project's full suite; the full suite runs before every merge.
 - **Interaction and design batches are capped.** When one task has run about five annotation batches, close it; remaining feedback is re-split as maintenance tasks.
 - **Accepted work is frozen on re-split.** A re-decomposition touches only not-yet-started tasks; accepted tasks reopen only when explicitly marked invalid; the re-split ships as an old-versus-new diff for the user to confirm before it takes effect.

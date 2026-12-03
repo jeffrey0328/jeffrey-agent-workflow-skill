@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-03 16:05 +08
+- 改了什么：跨家去重（用户下令「记忆、技能、AGENTS.md、规则不能有重复」）。①肯定式／否定式配对规范：project-rules §3 与检查清单里的整段复述改为指向检查技能 skill-authoring § Positive / negative norms（唯一家），并修掉失效的「§ Writing norms」引用。②记忆写入门：SKILL § Memory updates 首段复述改为指向 memory-norms § Write，只留「写后告知」这一自有部分。③host 代写规则：SKILL § Updating skills「Skill writer」与 § Memory updates「Memory writer」两段复述改为指向 tier-models § Not configured here。④私密输入契约：external-cli-dispatch § Claude Code「Connection」里通用契约整段改为指向 toolbox private-input.md，只留 Claude 特有字段与参数。同时吸收记忆独特内容：SKILL § Default required 加「attach≠Read 小节、sync 脚本缺失仍加载」；project-rules §12 加「exit 0 不证明干活、管道退出码陷阱、间歇＝未修＋变异检查、host 亲跑验收、运行状态要硬证据」五条；delegate-new-chat § Stride tasks 加「按档位判跟进：同档回原对话、异档开新对话」并新增 § Multi-variant requests（「两个对话分别用 X/Y」＝本对话当调度者）；chat-workflow § Which flow 加「访谈定的路线图阶段属项目工作」。
+- 为何：用户 2026-12-03 下令去重，拿不准的问用户；归属明确的按 content-boundaries「一条内容一个家、技能规则优先于记忆复述」直接清。独特事实先吸收进技能再压记忆。
+- 涉及：`SKILL.md`、`references/project-rules.md`、`references/external-cli-dispatch.md`、`references/delegate-new-chat.md`、`references/chat-workflow.md`、`DEVLOG.md`。两份 README 仍按高层能力描述、无新增用户可见旋钮，未改。关联记录：delegate-new-chat 新增小节暂无专门引用，整文件指针仍覆盖，未改。qoder-spec 的问卡复述与档位冲突在代理分支另行修。
+
 ## 2026-12-03 15:30 +08
 - 改了什么：任务工作的合并方向恢复为用户原规则：任务分支从最新主干切出，合并请求进主干，验收合并后把该提交摘取（cherry-pick）回应用基线分支并推送；删掉「摘取回主干」辅助分支（`<agent>/task-<任务号>-trunk-<hash4>`），保留主干同步回基线分支；分支保护的基点条款改为「主干或已含主干的基线分支」，基线非合并提交只改配置路径一条加「摘取主干已验收提交」例外；外部命令行派单的分支纪律改为从最新主干 `origin/main` 切任务分支；合并请求表与两份 README 同步。
 - 为何：用户 2026-12-03 重申其 2026-11-17 定的方向「做完通过合并进主干，再 cherry-pick 到应用主干」。2026-11-21 提交 `6731a7b` 曾把方向翻成「先合基线、主干经 cherry-pick 收 squash」，当时日志称之为「纠正」，查无用户拍板记录；按用户裁定恢复原方向。
