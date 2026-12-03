@@ -14,7 +14,7 @@ description: >-
 
 Shared **operating workflow** skill for the user's agents (cloud, desktop, and others). Canonical home for how an agent should run work once a task is claimed.
 
-**Default required.** Load this skill on the first turn of every conversation. Do not wait for the user to name `/jeffrey-agent-workflow-skill`. Later turns in the same conversation keep following it and do not attach it again.
+**Default required.** Load this skill on the first turn of every conversation. Do not wait for the user to name `/jeffrey-agent-workflow-skill`. Actually invoke/attach the skill — reading its `SKILL.md` sections with Read/Grep does not count as loading it. If a project rule names a sync script that is absent on this machine, skip the script but still load the skill. Later turns in the same conversation keep following it and do not attach it again.
 
 **Status:** default-required; operating rules below, including the end-to-end workflow, start-of-conversation sync, pull requests, and Rule vs Skill triage with project rules and repo exploration. The end-to-end workflow is in `## Workflow`. Details beyond what is written are TBD — do not invent process beyond what the user supplied.
 
@@ -86,7 +86,7 @@ Global rule (2026-11-22). Applies whenever an external skill or plugin is instal
 
 ## Updating skills
 
-**Skill writer (2026-11-30).** Writing skill files is `host` work (`references/tier-models.md`). Never check which model the current chat runs on: when the current chat is already doing `host` work it writes directly; otherwise it may open a new chat on the `host` model to write it. The check gate runs regardless of writer; commit, merge and push follow the rule below.
+**Skill writer.** Writing skill files is `host` work (`references/tier-models.md` § Not configured here). The check gate runs regardless of writer; commit, merge and push follow the rule below.
 
 **After every skill update, tell the user what changed.** For the agent-configuration repositories (skill repositories, the skills fleet repository, the user config repository) the agent commits, merges and pushes by itself once the check passes, the privacy scan is clean (**Privacy in committed content**) and nothing in the change is the user's to decide; it asks only when unsure (as a card, see **Asking the user**) (2026-11-29). Force-pushing and rewriting history stay out of this permission. Other repositories keep the ask: commit and push only after the user agrees. Creating a missing repo always asks first (give the intended repo name/URL). Running a push command the user typed (`/push-git`, `/cursor-config-push`, and the like) already counts as the user's agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
 
@@ -103,9 +103,9 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 
 ## Memory updates
 
-**Ask before every write; tell the user what changed (user ruling 2026-12-03).** Every create, update or delete of a memory entry — either scope, topic file or index line, including an entry the user asked to remember or forget — first goes to the user on a question card showing the scope, the change and the reason; write only after the user agrees, then say in the conversation which memory changed, what it now says in one plain-language line, and why. Batch several entries from one turn into one card round and one short list. The gate itself: `jeffrey-agent-check-skill` `references/memory-norms.md` § Write.
+**Ask before every write; tell the user what changed.** The write gate — a question card before any create, update or delete of a memory entry (either scope, topic file or index line), batched per turn — is `jeffrey-agent-check-skill` `references/memory-norms.md` § Write. After a write, say in the conversation which memory changed, what it now says in one plain-language line, and why.
 
-**Memory writer (2026-11-30).** Writing memory entries is `host` work (`references/tier-models.md`), handled the same way as for skills: no check of the current chat's model; it writes directly when already doing `host` work, otherwise it may open a new chat on the `host` model to write the entry. Verbatim records of the user's own corrections may be written by the current chat quoting the user's words.
+**Memory writer.** Writing memory entries is `host` work (`references/tier-models.md` § Not configured here). Verbatim records of the user's own corrections may be written by the current chat quoting the user's words.
 
 **Auto-maintain the user's profile (2026-11-21).** User-scope memory keeps a living profile of the user's decision tendencies and language system (`user-decision-language-profile`). Whenever the user's messages reveal a new or changed tendency, term, or communication preference, update that profile in place in the same turn — do not wait to be asked, and do not make the user repeat what is settled. The update goes through the write gate above like any other memory write. Facts about the user go to the profile; durable agent-behavior rules go to the fitting skill, not memory.
 
