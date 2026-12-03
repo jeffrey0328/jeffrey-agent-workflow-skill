@@ -82,7 +82,7 @@ Global rule (the user 2026-11-22). Applies whenever an external skill or plugin 
 
 - **First install of an item: research the adaptation, then record it.** Check how the item adapts to the current agent app — read the app's own spec, carry out the install, verify it works in the app — then write the verified adaptation and install procedure into a memory entry, one entry per item.
 - **Later installs of the same item: follow the memory entry.** Install by the recorded procedure without re-researching, unless the user reports a problem with it.
-- **On a reported problem: re-research, verify, then update the entry.** Research the adaptation again, get the install working with the new procedure, and update that memory entry only after the new procedure has installed successfully.
+- **On a reported problem: re-research, verify, then update the entry.** Research the adaptation again, get the install working with the new procedure, and update that memory entry only after the new procedure has installed successfully. Both the first record and the update go through the memory write gate (§ Memory updates).
 
 ## Updating skills
 
@@ -103,11 +103,11 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 
 ## Memory updates
 
-**Tell the user what changed (the user 2026-11-20).** Every time you create, update, or delete a memory entry — user scope or project scope, topic file or index — say so in the conversation: which memory, what it now says in one plain-language line, and why. Batch several updates from one turn into one short list. No silent memory writes; the memory is the user's to see.
+**Ask before every write; tell the user what changed (the user 2026-12-03).** Every create, update or delete of a memory entry — either scope, topic file or index line, including an entry the user asked to remember or forget — first goes to the user on a question card showing the scope, the change and the reason; write only after the user agrees, then say in the conversation which memory changed, what it now says in one plain-language line, and why. Batch several entries from one turn into one card round and one short list. The gate itself: `jeffrey-agent-check-skill` `references/memory-norms.md` § Write.
 
-**Memory writer (2026-11-30).** Writing memory entries is `host` work (`references/tier-models.md`), handled the same way as for skills: no check of the current chat's model; it writes directly when already doing `host` work, otherwise it may open a new chat on the `host` model to write the entry. Verbatim records of the user's own corrections may be written by the current chat quoting the user's words.
+**Memory writer (2026-11-30).** Writing memory entries is `host` work (`references/tier-models.md`), handled the same way as for skills: no check of the current chat's model; it writes directly when already doing `host` work, otherwise it may open a new chat on the `host` model to write the entry. Verbatim records of the user's own corrections may be written by the current chat quoting the user's words. Whoever writes goes through the gate above first.
 
-**Auto-maintain the user's profile (the user 2026-11-21).** User-scope memory keeps a living profile of the user's decision tendencies and language system (`user-decision-language-profile`). Whenever the user's messages reveal a new or changed tendency, term, or communication preference, update that profile in place in the same turn — do not wait to be asked, and do not make the user repeat what is settled. Announce the update per the rule above. Facts about the user go to the profile; durable agent-behavior rules go to the fitting skill, not memory.
+**Auto-maintain the user's profile (the user 2026-11-21).** User-scope memory keeps a living profile of the user's decision tendencies and language system (`user-decision-language-profile`). Whenever the user's messages reveal a new or changed tendency, term, or communication preference, update that profile in place in the same turn — do not wait to be asked, and do not make the user repeat what is settled. The update goes through the write gate above like any other memory write. Facts about the user go to the profile; durable agent-behavior rules go to the fitting skill, not memory.
 
 ## Start of conversation
 
