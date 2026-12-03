@@ -5,7 +5,7 @@ Two flows share one tier set (2026-11-26): **project work** runs the seven stage
 ## Which flow
 
 - **Project work** — the requirements genuinely need aligning and splitting into tasks first. Follow `SKILL.md` § Workflow; the tasks live on the 任务台, or in the repo's `.tasks/` with no board.
-- **Standalone-chat work** — a request that can be executed directly in a conversation, inside or outside a project folder. Working in a project folder alone does not make it project work; the need to split does.
+- **Standalone-chat work** — a request that can be executed directly in a conversation, inside or outside a project folder. Working in a project folder alone does not make it project work; the need to split does. Roadmap stages agreed in an interview are project work even when the next request is a short 「把页面改出来」: detect the board, split, and cut a task branch before the first edit.
 - **Unsure which:** ask one question — could it finish as one task with one acceptance verdict? Yes → standalone chat. No → project work.
 
 ## Steps

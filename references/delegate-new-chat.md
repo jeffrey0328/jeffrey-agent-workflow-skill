@@ -45,7 +45,11 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 
 ## Stride tasks: one chat per task
 
-Every 「任务台」 task runs in a new chat of its own. One **main chat** drives the progress: it claims tasks on the board, opens the task chats, and does the 「任务台」 ticking and submission; it does not execute tasks itself. The task chat owns execution, checks and submission; feedback on the same task returns to the same chat until acceptance. The execution details — tier mark, handoff prerequisite, opening the chat, model selection, watching to the turn end and verifying — are agent-specific and live in the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow — pick a ready task, claim, callbacks, wrap-up, merge on acceptance — is `stride-workbench` `references/dispatch.md`.
+Every 「任务台」 task runs in a new chat of its own. One **main chat** drives the progress: it claims tasks on the board, opens the task chats, and does the 「任务台」 ticking and submission; it does not execute tasks itself. The task chat owns execution, checks and submission. **Judge the tier of every follow-up piece before sending it:** a same-tier follow-up returns to the original task chat; a follow-up whose tier differs from the task's original dispatch (e.g. a mechanical fix on an `advanced` design task) opens a **new chat** on that tier's model with a handoff file — never stuff it into the original chat. The host verifies each result itself and does the board writes. The execution details — tier mark, handoff prerequisite, opening the chat, model selection, watching to the turn end and verifying — are agent-specific and live in the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow — pick a ready task, claim, callbacks, wrap-up, merge on acceptance — is `stride-workbench` `references/dispatch.md`.
+
+## Multi-variant requests
+
+When the user says a piece of work should happen in 「两个对话分别用 X 和 Y」 (one chat per approach/principle-set), the current chat is the **dispatcher**: open one new chat per approach, give each a self-contained handoff with settled decisions and per-variant file isolation (no overwriting a shared file), keep board writes/outputs/conclusions in the main chat, and independently verify each deliverable before registering it. Do not ask which variant this chat runs, and do not mix principle sets in one chat. Send defects back to the same variant chat.
 
 ## Agent-specific procedure
 
