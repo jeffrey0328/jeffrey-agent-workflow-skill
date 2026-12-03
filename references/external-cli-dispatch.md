@@ -78,7 +78,7 @@ A new session sees only its brief and the files; a resumed session also keeps ev
 
 ## Progress watchdog (2026-11-24)
 
-Every external-CLI dispatch runs on another provider's API, and the process can be killed silently mid-run. **While a run is in flight, check its progress every 30 minutes.** When a run has gone 30 minutes without finishing and without any callback or notification, actively probe once instead of waiting: is the log's mtime advancing, does the CLI process still exist, are the expected side effects (files, git, PR, 任务台) appearing? A quiet log is not proof of death — print-mode logs may flush only at exit. If the probes say stalled, follow the proxy diagnosis below.
+The 30-minute proactive-check rule is dispatch-flow content, stated once in `references/delegate-new-chat.md` § Agent-specific procedure (Watchdog at 30 minutes); it covers every dispatch method. CLI-specific probes for that check: every external-CLI run is on another provider's API and the process can be killed silently mid-run — probe whether the log's mtime is advancing, the CLI process still exists, and the expected side effects (files, git, PR, 任务台) are appearing. A quiet log is not proof of death — print-mode logs may flush only at exit. If the probes say stalled, follow the proxy diagnosis below.
 
 ## Proxy env (all three CLIs)
 
