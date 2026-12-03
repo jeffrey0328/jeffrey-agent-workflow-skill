@@ -41,7 +41,7 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 4. **Start the watcher in the background** after the user confirms. It must find a chat created after the opening time, so it works although the chat already exists. Notify on `TURN_ENDED` only.
 5. **Wait for `TURN_ENDED`, and only that.** The transcript is written in batches and can stay quiet for many minutes while the chat works (it also stays quiet while the chat waits for the user to approve a tool call). A quiet transcript is not a finished chat. Do not stop the watch on a timeout, and do not start work that touches the same files until `TURN_ENDED` arrives. To see progress without the transcript, look at the files the Handoff names.
 6. **Verify yourself.** Read the new chat's final report, then run the Handoff's Verify checks. `TURN_ENDED` proves the chat stopped, not that the task worked. Fix or redo what failed.
-7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit and push still follow **Updating skills**: ask the user first. Project-task commits and post-acceptance merges follow `SKILL.md` § Pull requests: the agent merges itself.
+7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit, merge and push still follow **Updating skills**: the agent does them itself once the check passes. Project-task commits and post-acceptance merges follow `SKILL.md` § Pull requests: the agent merges itself.
 
 ## Stride tasks: one chat per task
 
@@ -56,6 +56,7 @@ The exact way to open and watch a new chat belongs to each agent app, not to the
 - The watcher finds the chat by the opening time, not by a baseline taken before the chat exists.
 - The transcript may be written in batches, so a quiet watcher is normal.
 - If the app cannot pre-fill, write the prompt to a file, give the user the path, and tell the user to paste it into a new chat.
+- **Watchdog at 30 minutes (2026-11-24).** A dispatched run (new chat or external CLI job) that has not reported done within 30 minutes of launch must be inspected proactively, never waited on silently: check the log or transcript for recent writes, whether the process is alive, and what the last line was doing. A long wait with no result reads as ignored work. Install a monitor when the job outlives the turn so the check is not left to memory.
 
 ## Limits
 

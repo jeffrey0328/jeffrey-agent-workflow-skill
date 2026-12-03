@@ -1,6 +1,6 @@
 # Project work without the task board
 
-Degraded path for project work when no 任务台 (Stride board) is available (writer design, the user 2026-11-26, open to the user's overrule). The seven stages of `SKILL.md` § Workflow still run; only the task store and the board-driven steps change. The same store also records in-project standalone-chat work, board or no board (§ Task store).
+Degraded path for project work when no 任务台 (Stride board) is available (writer design, 2026-11-26, open to the user's overrule). The seven stages of `SKILL.md` § Workflow still run; only the task store and the board-driven steps change. The same store also records in-project standalone-chat work, board or no board (§ Task store).
 
 ## Detecting the board
 
@@ -24,7 +24,7 @@ The task list lives in the project repo, in `.tasks/`, tracked on the trunk like
 
 The split lands as one pull request that creates the store. Every later change to a task's row or file rides in that task's own branch and pull request, so the store on the trunk changes only through merges.
 
-**Standalone-chat entries (the user 2026-11-26).** Standalone-chat work done in a project folder (`references/chat-workflow.md`) is recorded here too, board or no board, with ids `S1`, `S2`, … — `T` stays for split tasks, so the prefix tells the two apart wherever an id appears. An `S` row and its `.tasks/<id>.md` carry the how-to, the tier, the task notes and the acceptance summary; the `rework`-written script, when there is one, sits beside it as `.tasks/<id>-check.<ext>` and is locked like any check script. The entry rides in the work's own branch and pull request; the branch name follows `SKILL.md` § Git workflow unchanged.
+**Standalone-chat entries (2026-11-26).** Standalone-chat work done in a project folder (`references/chat-workflow.md`) is recorded here too, board or no board, with ids `S1`, `S2`, … — `T` stays for split tasks, so the prefix tells the two apart wherever an id appears. An `S` row and its `.tasks/<id>.md` carry the how-to, the tier, the task notes and the acceptance summary; the host-written acceptance script, when there is one, sits beside it as `.tasks/<id>-check.<ext>` and is locked like any check script. The entry rides in the work's own branch and pull request; the branch name follows `SKILL.md` § Git workflow unchanged.
 
 ## What replaces the board
 
