@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-03 17:05 +08
+- 改了什么：§ Asking the user 新增「选项带代价、不带倾向」：列选项与代价由用户选，不标推荐项；问归属用大白话说清是哪个 skill／记忆／规则及其内容，不甩参考文件名。
+- 为何：用户 2026-12-03 裁决「卡片只列选项＋代价、不带倾向」，并纠正卡片里甩文件名的问法。
+- 涉及：`SKILL.md`、`DEVLOG.md`；README 问卡描述仍准确，未改。
+
 ## 2026-12-03 16:05 +08
 - 改了什么：跨家去重（用户下令「记忆、技能、AGENTS.md、规则不能有重复」）。①肯定式／否定式配对规范：project-rules §3 与检查清单里的整段复述改为指向检查技能 skill-authoring § Positive / negative norms（唯一家），并修掉失效的「§ Writing norms」引用。②记忆写入门：SKILL § Memory updates 首段复述改为指向 memory-norms § Write，只留「写后告知」这一自有部分。③host 代写规则：SKILL § Updating skills「Skill writer」与 § Memory updates「Memory writer」两段复述改为指向 tier-models § Not configured here。④私密输入契约：external-cli-dispatch § Claude Code「Connection」里通用契约整段改为指向 toolbox private-input.md，只留 Claude 特有字段与参数。同时吸收记忆独特内容：SKILL § Default required 加「attach≠Read 小节、sync 脚本缺失仍加载」；project-rules §12 加「exit 0 不证明干活、管道退出码陷阱、间歇＝未修＋变异检查、host 亲跑验收、运行状态要硬证据」五条；delegate-new-chat § Stride tasks 加「按档位判跟进：同档回原对话、异档开新对话」并新增 § Multi-variant requests（「两个对话分别用 X/Y」＝本对话当调度者）；chat-workflow § Which flow 加「访谈定的路线图阶段属项目工作」。
 - 为何：用户 2026-12-03 下令去重，拿不准的问用户；归属明确的按 content-boundaries「一条内容一个家、技能规则优先于记忆复述」直接清。独特事实先吸收进技能再压记忆。

@@ -53,6 +53,8 @@ Global rule. When a question has a yes/no answer or a small set of likely answer
 
 **Never make the user repeat (2026-11-21).** Before asking, check this conversation and memory (start with the profile `user-decision-language-profile`) for an answer the user already gave; a settled question is never asked again. Batch every open decision into one card round instead of serial single questions. Only ask what is genuinely the user's to decide and still unsettled; technical details the agent settles itself.
 
+**Options carry cost, no steering.** List the options with their cost or tradeoff and let the user pick; do not mark a recommended option or argue for one. Name the home in plain words (which skill, memory, or rule) and say what the content is — not a reference file name.
+
 ## Language
 
 Global rule (2026-11-21). Conversation replies to the user are written in Simplified Chinese with zero English words in the prose. Code, commands, file paths, identifiers and link URLs keep their original form; everything else uses Chinese wording — terms, menus and tiers included (任务台, 标准档, 合并请求, 电脑端). This covers every user-visible reply: progress updates, summaries, question cards and review sheets. Task-board text is already Chinese per `stride-workbench`; this rule governs the conversation itself. Agent-facing artifacts (skills, rules, references) stay English per the authoring spec — the rule is about what the user reads in chat, not about file language.
