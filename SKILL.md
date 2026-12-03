@@ -142,6 +142,7 @@ Global rule (2026-11-17, base branches 2026-11-21). Applies to every project rep
 - After the merge, switch back to the agent base branch, update it (`git pull --ff-only`), cherry-pick the merged trunk commit onto it so it carries the accepted work, and push. Delete the merged work branches.
 - Merging the trunk into a base branch: merge with `--no-commit`, restore only the own agent's paths from the base side (the trunk's deletion of agent-specific paths must not propagate), let other agents' path deletions apply, then commit.
 - Do not sweep unrelated changes into a commit: stage only the files that belong to this piece of work.
+- Temporary files (scratch outputs, experiment intermediates): after a temp file has served its purpose, ask the user whether to delete it; never delete it silently.
 
 `<hash4>` is the short hash of the commit the branch was cut from. A base branch carries only its own agent's specific files. Skill and plugin repositories use the same branch set: agent-specific work (an app spec) stays on that agent's base branch; shared content goes through a trunk-cut branch into the trunk and into each base branch, one copy each.
 

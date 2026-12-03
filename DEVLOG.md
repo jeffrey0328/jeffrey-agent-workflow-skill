@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-03 17:50 +08
+- 改了什么：①删掉「交互与设计批次约五批结单转维护」原则（project-rules §12 与两份 README 对应句）。②§ Git workflow 新增临时文件规则：任何临时文件（草稿输出、实验中间产物）用完先问用户是否删除，不静默删。
+- 为何：用户 2026-12-03 裁定「五批结单」与「停止补丁」两条设计迭代原则都删；临时产物记忆条删，改在工作流程写「临时文件用完询问用户是否删除」。
+- 涉及：`references/project-rules.md`、`README.md`、`README-EN.md`、`SKILL.md`、`DEVLOG.md`。
+
 ## 2026-12-03 17:30 +08
 - 改了什么：①看门狗单一家：30 分钟主动查是派单流程内容，在 delegate-new-chat § Agent-specific procedure 写一次（覆盖所有派单方式）；external-cli-dispatch § Progress watchdog 删掉重复的半小时规则，只留命令行特有探测（日志 mtime、进程、print-mode 退出才 flush）＋指针。②看板归属：明确派单分工归本技能，stride-workbench 只管工具怎么用（claim／回调／收尾），delegate § Stride tasks 指针措辞收紧。
 - 为何：用户 2026-12-03 指出开新对话与外部命令行只是派单方式不同、半小时属流程内容不该各写一遍；并裁定看板分工只在工作流程保留、stride 只管怎么用。
