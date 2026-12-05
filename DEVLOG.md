@@ -1,5 +1,15 @@
 # DEVLOG
 
+## 2026-12-05 10:51 +08
+- 改了什么：入口保留首次加载规则、按情境跳转和全局命令；主流程、对话规范、配置维护、版本管理、启动与目录正文分层，保留所有旧标题并核对跳转和关联记录。
+- 为何：用户要求精简入口，并以含开工前未提交改动的原始底稿逐节复核，保留原规则、默认行为、旧引用和例外。
+- 涉及：`SKILL.md`、`references/workflow.md`、`references/conversation-norms.md`、`references/configuration-updates.md`、`references/git-workflow.md`、`references/startup-and-layout.md`、`references/cross-reference.md`、`DEVLOG.md`；功能与使用方式未变，两份 README 经检查无需修改。
+
+## 2026-12-03 20:13 +08
+- 改了什么：检查技能重组后，本仓指向它的指针改到新家。`SKILL.md` § Updating skills 与 `AGENTS.md` 的技能规范指针改为「common.md（共用规范）+ skill-authoring.md（技能形状）」；`references/project-rules.md` 三处（局部读取、肯定否定配对正文、完成清单）改指 common.md 对应节；`references/external-cli-dispatch.md` 的命名豁免指针改指 common.md § Agent-app names；`references/cross-reference.md` 两处被引／引用行同步。
+- 为何：检查技能把文件语言、措辞禁令、肯定否定配对、松紧判据、局部读取迁入新的通用模块 common.md，原节已不在 skill-authoring.md。
+- 涉及：`SKILL.md`、`AGENTS.md`、`references/project-rules.md`、`references/external-cli-dispatch.md`、`references/cross-reference.md`、`DEVLOG.md`；本仓能力与流程未变，两份 README 未改。
+
 ## 2026-12-03 19:10 +08
 - 改了什么：档位判定改为「看需不需要判断、不看活的种类」：高级档职责、设计类任务内的还原/设计页面归属、独立对话判档口径与两份 README 同步改写——设计还原或设计页面只要已确认的设计依据把决定都定死了就归纯执行，还有决定要做的才归高级。
 - 为何：用户 2026-12-03 在分镜工作台任务 391 的档位确认卡上裁定「高级还是执行不取决于是不是设计而是需不需要做判断」。
