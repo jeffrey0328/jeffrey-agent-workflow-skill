@@ -144,6 +144,7 @@ Records **who references each tracked file** and whether the reference is to the
 |---------------|------|
 | `SKILL.md` § Rules, Skills and repos route row + § Layout | Whole file |
 | `README.md` / `README-EN.md` (功能介绍 / Features, 常见改动 / Common changes) | Whole file |
+| **Cites:** sibling `jeffrey-agent-check-skill/references/de-prose-audit.md` (§ De-prose audit: trigger + pointer); sibling `jeffrey-agent-check-skill/scripts/run_agent_check.py` (§ The rule table: the table shape the check script reads) | Pointer |
 
 ### unattended-runs.md
 | Referenced by | Scope |

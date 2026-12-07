@@ -192,7 +192,7 @@ Read the reference the task needs, not all of them up front.
 | Hand pure execution or a Stride task to a new chat (open it, watch it) | `references/delegate-new-chat.md` |
 | Run a task through an external CLI — 「使用 cursor 跑…」/「用 claude」/「用codex…」(Cursor, Claude Code, Codex as dispatch targets) | `references/external-cli-dispatch.md` |
 | Prove a change on the real artifact, a project's verification skill and feature map, review by artifacts, formal verification | `references/verification.md` |
-| A correction repeats, making a recurring mistake impossible, the rule table, pruning agent-facing text | `references/corrections.md` |
+| A correction repeats, making a recurring mistake impossible, the rule↔enforcement table, when to run the de-prose audit | `references/corrections.md` |
 | Work that runs while the user is away, the unattended contract and decision log, event-driven automation | `references/unattended-runs.md` |
 | Create or edit a Skill (shape, README, companions) | `/jeffrey-agent-check-skill` |
 
