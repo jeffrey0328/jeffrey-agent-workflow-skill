@@ -129,6 +129,29 @@ Records **who references each tracked file** and whether the reference is to the
 | `<agent>-spec.md` on a role-based agent's base branch, once one exists (app shape, role creation, role-model pinning status) | Whole file |
 | **Cites:** `SKILL.md` § Agent-specific spec index + § Unrelated input (Every new chat is announced) + § Workflow › When a judgment comes up + § Memory updates + § Git workflow + § Pull requests; `references/tier-models.md` § Tier set + § Host + § Pre-dispatch checks + § Switching models + § Values + § Fallback; `references/project-without-board.md`; `references/external-worker.md` § Scope + § Output | Pointer |
 
+### verification.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Workflow step 5 + § Rules, Skills and repos route row + § Layout | Whole file; step 5 points at it |
+| `README.md` / `README-EN.md` (功能介绍 / Features, 常见改动 / Common changes) | Whole file |
+| `references/unattended-runs.md` § Earn the trust first | Whole file |
+| `references/project-rules.md` § 12 Acceptance and maintenance practices | § Verification artifacts outlive the run |
+| `references/tier-models.md` § Switching models › Second opinion | § Second opinion |
+| **Cites:** `references/tier-models.md` § Switching models; `stride-toolbox` `run_checks.py` (script checks stay the floor) | Pointer |
+
+### corrections.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Rules, Skills and repos route row + § Layout | Whole file |
+| `README.md` / `README-EN.md` (功能介绍 / Features, 常见改动 / Common changes) | Whole file |
+
+### unattended-runs.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Rules, Skills and repos route row + § Layout | Whole file |
+| `README.md` / `README-EN.md` (功能介绍 / Features, 常见改动 / Common changes) | Whole file |
+| **Cites:** `references/verification.md` (the verification means an unattended run needs) | Pointer |
+
 ## examples/
 
 ### agent-adapter.md
