@@ -26,16 +26,10 @@ Every new check fails on a real past mistake before it is trusted, and the same 
 
 ## The rule table (2026-12-07)
 
-The agent instruction file keeps a table that pairs each rule with what enforces it. When the user corrects an agent, the mistake is fixed and the rule is added; a rule that was already there with nothing enforcing it is a repeat, and is fixed at the highest level in the same change. A rule is dropped once its mistake cannot happen.
+The agent instruction file keeps a table that pairs each rule with what enforces it: a markdown table whose header names the rule and what enforces it, one row per rule, and a non-empty enforcement cell in every row. A rule that nothing enforces is written as a judgment call with its reason in the row. The check script reads this table in a project `AGENTS.md` at full depth — a missing table is a review finding, an empty enforcement cell is must-fix, and a cell that names no mechanism is a review finding the agent settles.
+
+When the user corrects an agent, the mistake is fixed and the rule is added; a rule that was already there with nothing enforcing it is a repeat, and is fixed at the highest level in the same change. A rule is dropped once its mistake cannot happen.
 
 ## De-prose audit (2026-12-07)
 
-Audit the agent-facing text in scope — root instruction files, rules directories, skills, architecture and spec docs — claim by claim rather than file by file. Every claim is one of three kinds:
-
-- **Restates code, types, package scripts or a rule an existing check already enforces** → delete it.
-- **Mechanically enforceable** → convert it into a type, a typed API, a check whose message names the replacement, or a test; verify the new check fails on a real violation, then delete the prose it replaced completely.
-- **An irreducible judgment call** → keep it, and keep it short.
-
-An operational, runtime or security rule stays until real enforcing code exists and passes verification; it is never deleted on the strength of a sketch for code that was not inspected or edited. Always-on root files shrink to the survivors no check can catch, and task-specific judgment calls live in on-demand skills or path-scoped rules.
-
-The surviving prose then earns its place on real tasks: pick one or two representative tasks with an objective rubric, write the keep-or-drop rule down before any run, and run each condition in fresh isolated replicates on clean commits that differ only in the text under test (the full current text; domain-only text; minimal root text with no skills). Grade blinded diffs and artifacts only, with a judge model from another vendor. Delete what misses the pre-registered bar, and turn every recurring failure seen across the runs into a check rather than new prose.
+When agent-facing text has grown (root instruction files, rules directories, skills, architecture and spec docs), run the de-prose audit. Its claim classes, its enforce-then-delete step and the test the survivors have to pass live in the sibling `jeffrey-agent-check-skill` `references/de-prose-audit.md`, which owns content audits; this skill keeps the trigger.
