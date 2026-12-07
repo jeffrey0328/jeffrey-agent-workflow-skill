@@ -1,5 +1,25 @@
 # DEVLOG
 
+## 2026-12-07 20:12 +08
+- 改了什么：把主干今天新增的三组机制接进本分支的精简结构——新增 `references/verification.md`、`references/corrections.md`、`references/unattended-runs.md`；入口路由表加三行；`references/workflow.md` 第 4 步补「先把动作变成可逆的」、第 5 步补「在真实产物上验证」；`references/startup-and-layout.md` 的目录表与 `references/cross-reference.md` 的关联记录按本分支结构登记三个新文件；主干今天的三条日志原样并入。
+- 为何：用户要求拉取全局技能更新。本分支停在 12-05 的入口精简版，主干今天新增的验证、纠正、无人值守三组机制和「动作先变可逆」一条没有进来；合并时保留本分支结构，把主干内容接进来，主干本身未改。
+- 涉及：`SKILL.md`、`references/workflow.md`、`references/startup-and-layout.md`、`references/cross-reference.md`、`references/verification.md`（新）、`references/corrections.md`（新）、`references/unattended-runs.md`（新）、`references/tier-models.md`、`references/project-rules.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；`kind.txt` 未改（仍为演进）。
+
+## 2026-12-07 13:45 +08
+- 改了什么：去文字审查的归属搬到检查技能（那边新增 `references/de-prose-audit.md`），本技能的 `references/corrections.md` 只留触发和指针；规则↔强制表写明机器可读的形态（表头写明规则和强制它的东西、每行强制栏不留空、没有强制的写成判断类并在行里写明理由），并注明体检脚本在全查时查这张表；路由表、关联记录、两份 README 同步。
+- 为何：用户 2026-12-07 裁定：内容审查的标准与做法归检查技能这一家，本技能只留触发；规则表进体检脚本，所以表的形态要写死到脚本能读。
+- 涉及：`references/corrections.md`、`SKILL.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；配套的检查技能改动在它自己的仓库里。
+
+## 2026-12-07 13:16 +08
+- 改了什么：工作流程第 4 步加一条「先把动作变成可逆的」——撤销不明显的那一步，先在分支上做（工作树仍按 § Git workflow 的规矩，只在用户当场同意时开）、试运行并观察它实际碰了什么、备份要毁掉的东西、留一条命令能回滚；并写明把动作变成可逆不等于把判断交给执行者，判断仍然停下上报。两份 README 的工作流程条目同步。
+- 为何：用户 2026-12-07 在冲突点 1（代理遇到判断一律停下问，对比「可逆的事直接做完、事后纠正」）上裁定：只采纳「先把事情变成可逆」这一条，不改「谁也不许猜判断」，也不写入可逆／不可逆的判断流程和固定清单。
+- 涉及：`SKILL.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；关联记录无文件或小节增删，未改。
+
+## 2026-12-07 13:00 +08
+- 改了什么：新增三份参考文件——验证（对真实产物、项目内验证技能与功能地图、评审读产物、形式化验证的七条要求、第二意见指针）、纠正（同一类纠正第二次出现按架构／类型／检查／测试／文字分层修、新检查先在真实历史错误上失败、规则↔强制表、去文字审查与盲测）、无人值守（四条前提、契约四件套、每轮一次改动一次验证一行日志、早上审计、只验证不合并、事件自动化两条）。主文件工作流程第 5 步、路由表与目录表同步；档位模型「切换模型」加第二意见（跨厂商、模型由用户选、不改档位归属）；项目规则第 12 节加「验证产物留存」，并把「记录每次派发」扩成含结果指标（是否被回滚或被后续改动修掉、验证占 token 的比例）；关联记录加三行；两份 README 的功能介绍、怎么用、常见改动同步。
+- 为何：用户 2026-12-07 在看完一场公开演讲并逐项对比后裁定，按其提出的组合方案把「执行与验证」「纠正的归宿」「无人值守」三组机制写进本技能。四个冲突点里「按角色分模型」「自动合并」「不写计划」用户明确不采纳；「可逆与不可逆怎么判断」暂不写入，等用户裁定后再补。
+- 涉及：`SKILL.md`、`references/verification.md`（新）、`references/corrections.md`（新）、`references/unattended-runs.md`（新）、`references/tier-models.md`、`references/project-rules.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；`kind.txt` 未改（仍为演进）。
+
 ## 2026-12-05 10:51 +08
 - 改了什么：入口保留首次加载规则、按情境跳转和全局命令；主流程、对话规范、配置维护、版本管理、启动与目录正文分层，保留所有旧标题并核对跳转和关联记录。
 - 为何：用户要求精简入口，并以含开工前未提交改动的原始底稿逐节复核，保留原规则、默认行为、旧引用和例外。
@@ -16,24 +36,19 @@
 - 涉及：`references/tier-models.md`、`references/chat-workflow.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；关联记录无文件/标题增删,无需改。
 
 ## 2026-12-03 17:50 +08
-- 改了什么：①删掉「交互与设计批次约五批结单转维护」原则（project-rules §12 与两份 README 对应句）。②§ Git workflow 新增临时文件规则：任何临时文件（草稿输出、实验中间产物）用完先问用户是否删除，不静默删。
-- 为何：用户 2026-12-03 裁定「五批结单」与「停止补丁」两条设计迭代原则都删；临时产物记忆条删，改在工作流程写「临时文件用完询问用户是否删除」。
+- 改了什么：删「交互与设计约五批结单」原则（project-rules §12 与两份 README）；§ Git workflow 新增「临时文件用完先问用户是否删除」。
+- 为何：用户 2026-12-03 裁定两条设计迭代原则都删；临时产物记忆条删、规则改写入工作流程。
 - 涉及：`references/project-rules.md`、`README.md`、`README-EN.md`、`SKILL.md`、`DEVLOG.md`。
 
 ## 2026-12-03 17:30 +08
-- 改了什么：①看门狗单一家：30 分钟主动查是派单流程内容，在 delegate-new-chat § Agent-specific procedure 写一次（覆盖所有派单方式）；external-cli-dispatch § Progress watchdog 删掉重复的半小时规则，只留命令行特有探测（日志 mtime、进程、print-mode 退出才 flush）＋指针。②看板归属：明确派单分工归本技能，stride-workbench 只管工具怎么用（claim／回调／收尾），delegate § Stride tasks 指针措辞收紧。
-- 为何：用户 2026-12-03 指出开新对话与外部命令行只是派单方式不同、半小时属流程内容不该各写一遍；并裁定看板分工只在工作流程保留、stride 只管怎么用。
-- 涉及：`references/external-cli-dispatch.md`、`references/delegate-new-chat.md`、`DEVLOG.md`；README 未涉及此细节，未改。
+- 改了什么：看门狗单一家（30分钟主动查在派单概念处写一次，外部命令行只留特有探测＋指针）；看板分工归本技能、stride 只管工具怎么用。
+- 为何：用户 2026-12-03 指出半小时属派单流程内容不该按方式各写一遍；裁定看板分工只在工作流程保留。
+- 涉及：`references/external-cli-dispatch.md`、`references/delegate-new-chat.md`、`DEVLOG.md`。
 
 ## 2026-12-03 17:05 +08
-- 改了什么：§ Asking the user 新增「选项带代价、不带倾向」：列选项与代价由用户选，不标推荐项、不替用户 argue；问归属用大白话说清是哪个 skill／记忆／规则及其内容，不甩参考文件名。
-- 为何：用户 2026-12-03 裁决「卡片只列选项＋代价、不带倾向」（原记忆条独特裁决，吸收后删条）；并纠正卡片里甩文件名的问法。
+- 改了什么：§ Asking the user 新增「选项带代价、不带倾向」：列选项与代价由用户选，不标推荐项；问归属用大白话说清是哪个 skill／记忆／规则及其内容，不甩参考文件名。
+- 为何：用户 2026-12-03 裁决「卡片只列选项＋代价、不带倾向」，并纠正卡片里甩文件名的问法。
 - 涉及：`SKILL.md`、`DEVLOG.md`；README 问卡描述仍准确，未改。
-
-## 2026-12-03 16:15 +08
-- 改了什么：qoder-spec 去重与冲突修正。①§ Question cards 删掉对共享问卡规则的复述，只留本应用工具绑定（AskUserQuestion、1–4 题、2–4 选项），规则指向 SKILL § Asking the user。②第 3 步与「Opening and watching」里「同任务永不二开对话」改为「同档位跟进回原对话；异档位（含兜底）开新对话」，与 delegate-new-chat § Stride tasks 一致。
-- 为何：用户 2026-12-03 去重命令＋裁决「档位不符＝开新对话」为准（卡片确认）。
-- 涉及：`qoder-spec.md`、`DEVLOG.md`；代理专属文件，只在 qoder/main。
 
 ## 2026-12-03 16:05 +08
 - 改了什么：跨家去重（用户下令「记忆、技能、AGENTS.md、规则不能有重复」）。①肯定式／否定式配对规范：project-rules §3 与检查清单里的整段复述改为指向检查技能 skill-authoring § Positive / negative norms（唯一家），并修掉失效的「§ Writing norms」引用。②记忆写入门：SKILL § Memory updates 首段复述改为指向 memory-norms § Write，只留「写后告知」这一自有部分。③host 代写规则：SKILL § Updating skills「Skill writer」与 § Memory updates「Memory writer」两段复述改为指向 tier-models § Not configured here。④私密输入契约：external-cli-dispatch § Claude Code「Connection」里通用契约整段改为指向 toolbox private-input.md，只留 Claude 特有字段与参数。同时吸收记忆独特内容：SKILL § Default required 加「attach≠Read 小节、sync 脚本缺失仍加载」；project-rules §12 加「exit 0 不证明干活、管道退出码陷阱、间歇＝未修＋变异检查、host 亲跑验收、运行状态要硬证据」五条；delegate-new-chat § Stride tasks 加「按档位判跟进：同档回原对话、异档开新对话」并新增 § Multi-variant requests（「两个对话分别用 X/Y」＝本对话当调度者）；chat-workflow § Which flow 加「访谈定的路线图阶段属项目工作」。

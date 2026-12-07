@@ -31,7 +31,7 @@ Read a skill file only after you have confirmed it is the synced, latest version
 | `README-EN.md` | English README; top link jumps to Chinese |
 | `DEVLOG.md` | Chinese update log: newest first, each entry covers what changed, why and files involved |
 | `SKILL.md` | Required attachment, situation routes and global command pointer |
-| `references/` | `workflow.md`, `conversation-norms.md`, `configuration-updates.md`, `git-workflow.md`, `startup-and-layout.md`, `project-rules.md`, `repo-exploration.md`, `requirements-interview.md`, `chat-workflow.md`, `project-without-board.md`, `agent-shapes.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `external-worker.md`, `tier-models.md`, `library-structure.md`, `cross-reference.md` (cross-reference map) |
+| `references/` | `workflow.md`, `conversation-norms.md`, `configuration-updates.md`, `git-workflow.md`, `startup-and-layout.md`, `project-rules.md`, `repo-exploration.md`, `requirements-interview.md`, `chat-workflow.md`, `project-without-board.md`, `agent-shapes.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `external-worker.md`, `tier-models.md`, `library-structure.md`, `verification.md`, `corrections.md`, `unattended-runs.md`, `cross-reference.md` (cross-reference map) |
 | `examples/` | [`agent-adapter.md`](../examples/agent-adapter.md) and [`project-rule-bootstrap.mdc`](../examples/project-rule-bootstrap.mdc), selected by `references/project-rules.md` |
 | `memory/` | `pitfalls.md`: experience records (entry fields Symptom, Cause, Do next time); read its `## Distilled` before the work an entry covers, append what a run showed — layout in `jeffrey-agent-check-skill` `references/skill-authoring.md` § Experience records |
 | `kind.txt` | Rewrite policy: one line `演进` or `底本` |

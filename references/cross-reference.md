@@ -43,7 +43,7 @@ Records **who references each tracked file** and whether the reference is to the
 | Referenced by | Scope |
 |---------------|------|
 | `SKILL.md` § Workflow | Whole file |
-| **Cites:** `references/tier-models.md`, `references/chat-workflow.md`, `references/agent-shapes.md`, `references/requirements-interview.md`, `references/project-without-board.md`, `references/delegate-new-chat.md`, `references/conversation-norms.md` § Asking the user, `SKILL.md` § Agent-specific spec index + § Pull requests + § Asking the user, `stride-workbench`, `stride-toolbox` `run_checks.py` | Workflow and dispatch |
+| **Cites:** `references/tier-models.md`, `references/chat-workflow.md`, `references/agent-shapes.md`, `references/requirements-interview.md`, `references/project-without-board.md`, `references/delegate-new-chat.md`, `references/conversation-norms.md` § Asking the user, `references/verification.md`, `references/git-workflow.md` § Git workflow, `SKILL.md` § Agent-specific spec index + § Pull requests + § Asking the user, `stride-workbench`, `stride-toolbox` `run_checks.py` | Workflow and dispatch |
 
 ### cross-reference.md (this file)
 | Referenced by | Scope |
@@ -125,6 +125,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/chat-workflow.md` § Steps 4 (failed rounds) | § Fallback |
 | `references/project-without-board.md` § Unchanged | § Tier set + § Pre-dispatch checks + § Fallback |
 | `references/agent-shapes.md` § Tiers as roles + § Translation + § Who does what + § Unchanged in both shapes | § Tier set (incl. Not configured here) + § Host + § Pre-dispatch checks + § Switching models + § Values + § Fallback |
+| `references/verification.md` § Second opinion | § Switching models › Second opinion |
 | **Cites:** `SKILL.md` § Agent-specific spec index (§ Switching models: subagent pinning per app) + § Updating skills; `references/external-cli-dispatch.md` § Dispatch choices (CLI list, thinking level and forwarding mode asked); `references/project-rules.md` § Acceptance and maintenance practices (failure triage before fallback); `references/chat-workflow.md` (§ Tier set Which tier applies + Not configured here: the standalone-chat flow); `references/agent-shapes.md` § Translation (§ Switching models: both ways carried by roles) | Pointer |
 
 ### requirements-interview.md
@@ -161,6 +162,34 @@ Records **who references each tracked file** and whether the reference is to the
 | `README.md` / `README-EN.md` (Features / 「功能介绍」 workflow bullet, trailing pointer) | Whole file |
 | `<agent>-spec.md` on a role-based agent's base branch, once one exists (app shape, role creation, role-model pinning status) | Whole file |
 | **Cites:** `SKILL.md` § Agent-specific spec index + § Unrelated input (Every new chat is announced) + § Workflow › When a judgment comes up + § Memory updates + § Git workflow + § Pull requests; `references/tier-models.md` § Tier set + § Host + § Pre-dispatch checks + § Switching models + § Values + § Fallback; `references/project-without-board.md`; `references/external-worker.md` § Scope + § Output | Pointer |
+
+### verification.md
+| Referenced by | Scope |
+|---------------|------|
+| `references/workflow.md` § Workflow step 5 | Whole file; step 5 points at it |
+| `SKILL.md` § Rules, Skills and repos route row | Whole file |
+| `references/startup-and-layout.md` § Layout | Whole file |
+| `README.md` / `README-EN.md` (功能介绍 / Features, 常见改动 / Common changes) | Whole file |
+| `references/unattended-runs.md` § Earn the trust first | Whole file |
+| `references/project-rules.md` § 12 Acceptance and maintenance practices | § Verification artifacts outlive the run |
+| `references/tier-models.md` § Switching models › Second opinion | § Second opinion |
+| **Cites:** `references/tier-models.md` § Switching models; `stride-toolbox` `run_checks.py` (script checks stay the floor) | Pointer |
+
+### corrections.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Rules, Skills and repos route row | Whole file |
+| `references/startup-and-layout.md` § Layout | Whole file |
+| `README.md` / `README-EN.md` (功能介绍 / Features, 常见改动 / Common changes) | Whole file |
+| **Cites:** sibling `jeffrey-agent-check-skill/references/de-prose-audit.md` (§ De-prose audit: trigger + pointer); sibling `jeffrey-agent-check-skill/scripts/run_agent_check.py` (§ The rule table: the table shape the check script reads) | Pointer |
+
+### unattended-runs.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Rules, Skills and repos route row | Whole file |
+| `references/startup-and-layout.md` § Layout | Whole file |
+| `README.md` / `README-EN.md` (功能介绍 / Features, 常见改动 / Common changes) | Whole file |
+| **Cites:** `references/verification.md` (the verification means an unattended run needs) | Pointer |
 
 ## examples/
 
