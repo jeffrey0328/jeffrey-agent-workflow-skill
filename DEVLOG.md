@@ -1,4 +1,14 @@
+## 2026-12-11 00:33 +08
+- 改了什么：合入主干 2026-12-10 的两条改动，并按本分支拆薄后的结构落位。① 开场同步新增一步：项目检出停在基线分支时，干活前必须已含最新主干（取回后 `git rev-list --count HEAD..origin/main` 为零），落后先走更新流程（项目规则定了自己的就用它，否则把主干合进基线分支再推送）；落在 `references/startup-and-layout.md` 的开场同步一节和 `references/git-workflow.md` 的项目主干一条。② 把写死的应用名和工具名改通用：「当前停用」提示改成各应用专属说明文件里的派发窗口限制（有该文件才适用），落在 `references/conversation-norms.md` 和 `references/cross-reference.md`；提问卡、检索等措辞改动自动合入 `references/project-rules.md`、`references/delegate-new-chat.md`、`references/repo-exploration.md`、`references/external-cli-dispatch.md`。入口文件冲突时保留本分支版本；更新日志两边条目都保留；关联记录保留本分支引用，补上主干新增的「基线落后主干时的更新流程」一处。
+- 为何：用户要求在这条重写分支上继续写新内容之前，先把主干上别的应用新增的改动并进来，避免之后冲突。
+- 涉及：`references/startup-and-layout.md`、`references/git-workflow.md`、`references/conversation-norms.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`（主干两句自动合入）、`DEVLOG.md`；无 `##` 标题改动，两份说明页无需另改。
+
 # DEVLOG
+
+## 2026-12-10 10:31 +08
+- 改了什么：对话开头同步加一步「落后主干检查」：项目检出停在基线分支的，抓取后数落后主干的提交数（`git rev-list --count HEAD..origin/main`），不为零就先走更新流程再干活——项目规则定了自己的更新流程按项目的，没定就把主干直接合进基线分支（沿用既有的合并步骤）再推送；Git 规矩里「基线落后主干是正常的」改写为「任务之间允许落后、干活前必须已含最新主干」；外部派单的分支纪律补上从基线切分支前的含主干检查（原先主文件引用该检查但那节没写）；两份 README 的同步条与 Git 条同步。
+- 为何：用户 2026-12-10 裁定：干活前至少保证不落后于主干，落后先走更新流程；大部分项目可直接把主干合进基线分支，有些项目有自己的特定流程。
+- 涉及：`SKILL.md`、`references/external-cli-dispatch.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；无文件或小节增删，关联记录只补引用范围。
 
 ## 2026-12-07 20:12 +08
 - 改了什么：把主干今天新增的三组机制接进本分支的精简结构——新增 `references/verification.md`、`references/corrections.md`、`references/unattended-runs.md`；入口路由表加三行；`references/workflow.md` 第 4 步补「先把动作变成可逆的」、第 5 步补「在真实产物上验证」；`references/startup-and-layout.md` 的目录表与 `references/cross-reference.md` 的关联记录按本分支结构登记三个新文件；主干今天的三条日志原样并入。

@@ -14,7 +14,7 @@ These rules apply across tasks. Read the matching section.
 
 Global rule (2026-11-28). A rule, section, or memory entry marked 「不生效」 / `NOT IN EFFECT` is not followed: skip its checks, windows and limits as if it were absent, and do not cite it as a reason to refuse, delay, or ask. It stays in the file so it can be restored; only the user lifts the mark, by saying so, and the lifting edit deletes the mark line. Do not mark or unmark on your own.
 
-Currently suspended: `qoder-spec.md` § Dispatch window.
+Currently suspended: agent-specific dispatch-window limits in `<agent>-spec.md` (where present).
 
 ## Asking the user
 
