@@ -23,7 +23,7 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 | --- | --- | --- |
 | Handoff plan | `<plans dir>/<task>.md` (the current agent app's plans directory) | The task: Goal, Paths, Steps, Limits, Verify. One file per task. It also carries the worker rules (below), so no separate agent file is needed. |
 | Open the chat | The current agent app's new-chat procedure | Pre-fills a prompt into a new chat. |
-| Watch the chat | The current agent app's new-chat procedure | Waits for the new chat to appear, then for its turn to end (`TURN_ENDED`). |
+| Watch the chat | The current agent app's new-chat procedure | Waits for the new chat to appear, then for its turn-end event (see the current agent app's spec). |
 
 ## Worker rules (put these at the top of every Handoff)
 
@@ -38,9 +38,9 @@ Judgment calls, design, and skill edits are not pure execution. The parent does 
 1. **Write the Handoff** to `<plans dir>/<task>.md` (the current agent app's plans directory). Put everything the other chat needs there; it does not see this conversation. Limits name what it must not do (version bumps, DEVLOG, commit, push) when the parent keeps those.
 2. **Open the prompt once.** Use the current agent app's new-chat procedure with a prompt like: read the plan file and execute its Handoff. Use full paths. Keep the prompt short; long text goes in the plan file.
 3. **Tell the user** to create the new chat, pick the model, and send. Opening only pre-fills: it cannot create the chat, send, or set a model. Then stop. Do not hand anything over and do not start watching until the user says the chat is created.
-4. **Start the watcher in the background** after the user confirms. It must find a chat created after the opening time, so it works although the chat already exists. Notify on `TURN_ENDED` only.
-5. **Wait for `TURN_ENDED`, and only that.** The transcript is written in batches and can stay quiet for many minutes while the chat works (it also stays quiet while the chat waits for the user to approve a tool call). A quiet transcript is not a finished chat. Do not stop the watch on a timeout, and do not start work that touches the same files until `TURN_ENDED` arrives. To see progress without the transcript, look at the files the Handoff names.
-6. **Verify yourself.** Read the new chat's final report, then run the Handoff's Verify checks. `TURN_ENDED` proves the chat stopped, not that the task worked. Fix or redo what failed.
+4. **Start the watcher in the background** after the user confirms. It must find a chat created after the opening time, so it works although the chat already exists. Notify on the turn-end event only.
+5. **Wait for the turn-end event, and only that.** The transcript is written in batches and can stay quiet for many minutes while the chat works (it also stays quiet while the chat waits for the user to approve a tool call). A quiet transcript is not a finished chat. Do not stop the watch on a timeout, and do not start work that touches the same files until the turn-end event arrives. To see progress without the transcript, look at the files the Handoff names.
+6. **Verify yourself.** Read the new chat's final report, then run the Handoff's Verify checks. The turn-end event proves the chat stopped, not that the task worked. Fix or redo what failed.
 7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit, merge and push still follow **Updating skills**: the agent does them itself once the check passes. Project-task commits and post-acceptance merges follow `SKILL.md` § Pull requests: the agent merges itself.
 
 ## Stride tasks: one chat per task
@@ -65,5 +65,5 @@ The exact way to open and watch a new chat belongs to each agent app, not to the
 ## Limits
 
 - The new chat is a separate conversation. It shares nothing with this one except the files you wrote.
-- If the chat stops waiting for an approval click, `TURN_ENDED` does not arrive. Ask the user whether an approval card is waiting.
+- If the chat stops waiting for an approval click, the turn-end event does not arrive. Ask the user whether an approval card is waiting.
 - If the current agent app has no new-chat procedure, use the paste-from-file fallback above.

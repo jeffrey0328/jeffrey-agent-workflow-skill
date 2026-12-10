@@ -184,8 +184,8 @@ Records **who references each tracked file** and whether the reference is to the
 
 ## Root spec files (this branch only)
 
-### qoder-spec.md
+### antigravity-spec.md
 | Referenced by | Scope |
 |---------------|------|
 | `SKILL.md` § Agent-specific spec index (naming rule; file exists only on that agent's base branch) | Whole file |
-| **Cites:** `SKILL.md` § Pull requests + § Workflow › When a judgment comes up (dispatch step 3); `references/delegate-new-chat.md` § When to delegate / § Agent-specific procedure; `references/external-cli-dispatch.md` (shared CLI flows; spec keeps only the Qoder-injected proxy detail) + § Dispatch choices + § Worker context; `references/tier-models.md` (Model selection; § Fallback in dispatch step 3; § Switching models in the subagent-pinning status); `stride-workbench` § Handoff and checks + `references/dispatch.md` (board flow) | Pointer |
+| **Cites:** `SKILL.md` § Asking the user / § Install paths; `references/delegate-new-chat.md` § Agent-specific procedure; `references/tier-models.md` § Switching models | Pointer |
