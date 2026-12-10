@@ -9,17 +9,17 @@ When exploring **any** user repo—not only during skill authoring—agent shell
 ## Prefer (small scope, named paths)
 
 1. Start from paths the **user named** or from descriptors (`.uplugin`, `*.Build.cs`, `Source/<Module>/`).
-2. Use **Glob** / **Grep** with a **directory prefix** (e.g. `Source/MyEditor/Public/MyFeature/`), not the entire plugin or repo root.
-3. **Read** specific files once located; audit one folder at a time when checking layout or counts.
+2. Use file-finding / search tools with a **directory prefix** (e.g. `Source/MyEditor/Public/MyFeature/`), not the entire plugin or repo root.
+3. Read specific files once located; audit one folder at a time when checking layout or counts.
 4. **Exclude** build artifacts unless the task requires them.
 
 ## UE plugin example
 
 | Avoid | Prefer |
 |-------|--------|
-| `Get-ChildItem Plugins/MyPlugin -Recurse` | Glob under `Plugins/MyPlugin/Source/MyEditor/Public/MyFeature/` |
-| Grep all of `Plugins/` | Grep with `path: …/Source/…` and a symbol or `#include` string |
+| `Get-ChildItem Plugins/MyPlugin -Recurse` | Scoped file-finding under `Plugins/MyPlugin/Source/MyEditor/Public/MyFeature/` |
+| Recursive search across all of `Plugins/` | Scoped search under `…/Source/…` for a symbol or `#include` string |
 
 If a broad scan is truly needed, **narrow first** (e.g. `Source/` only; `*.h` / `*.cpp` only) and state the scope so the user knows you are avoiding timeouts.
 
-**After a timeout**: do **not** retry the same recursive command; switch to targeted Glob / Grep / Read and report what completed vs what was blocked.
+**After a timeout**: do **not** retry the same recursive command; switch to targeted file-search / file-read tools and report what completed vs what was blocked.
