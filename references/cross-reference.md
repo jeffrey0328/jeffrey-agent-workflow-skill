@@ -173,7 +173,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/unattended-runs.md` § Earn the trust first | Whole file |
 | `references/project-rules.md` § 12 Acceptance and maintenance practices | § Verification artifacts outlive the run |
 | `references/tier-models.md` § Switching models › Second opinion | § Second opinion |
-| **Cites:** `references/tier-models.md` § Switching models; `stride-toolbox` `run_checks.py` (script checks stay the floor) | Pointer |
+| **Cites:** `references/tier-models.md` § Switching models; `stride-toolbox` `run_checks.py` (script checks stay the floor); `references/git-workflow.md` § Git workflow (§ Demo video for acceptance: clean copy, temporary files); sibling `jeffrey-agent-toolbox-skill` `references/desktop-app-recording.md` + `references/browser-capture.md` (§ Demo video for acceptance: the recording procedure) | Pointer |
 
 ### corrections.md
 | Referenced by | Scope |
