@@ -125,8 +125,8 @@ When the task touches bake or `Content/<Plugin>/Baked/`: read only section `## S
 
 When an agent **consumes** project or plugin rules (not when the product auto-injects a short `AGENTS.md` / `.mdc`):
 
-- **Must**: Grep `^## ` (or follow the how-to-read line), then Read **only** the matching section; entry files **point** ≤1 hop.
-- Default-Read an entire multi-section rules file into context only when the whole file is required. *(prefer Must above)*
+- **Must**: Search for `^## ` (or follow the how-to-read line), then read **only** the matching section; entry files **point** ≤1 hop.
+- Read an entire multi-section rules file in full by default into context only when the whole file is required. *(prefer Must above)*
 - Author long plugin-specific norms in a dedicated file with a sectioned how-to-read guide; keep root `AGENTS.md` as thin pointers + always-on bootstrap (see **§1.1.1**).
 
 Same rule as Skills: **only needed content enters prompt cache**—see **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Partial read.
@@ -172,7 +172,7 @@ Prefer satellites under any suitable path—**no** required `docs/` tree. When *
 
 ### 2.3 Gather requirements (ask if unclear)
 
-Use **AskQuestion** when available:
+Use **the current agent app's question-card tool** when available:
 
 1. **Purpose**: What must the agent always do in this repo?
 2. **Scope**: Always apply, or only certain paths / file types?

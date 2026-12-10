@@ -14,7 +14,7 @@ description: >-
 
 Shared **operating workflow** skill for the user's agents (cloud, desktop, and others). Canonical home for how an agent should run work once a task is claimed.
 
-**Default required.** Load this skill on the first turn of every conversation. Do not wait for the user to name `/jeffrey-agent-workflow-skill`. Actually invoke/attach the skill — reading its `SKILL.md` sections with Read/Grep does not count as loading it. If a project rule names a sync script that is absent on this machine, skip the script but still load the skill. Later turns in the same conversation keep following it and do not attach it again.
+**Default required.** Load this skill on the first turn of every conversation. Do not wait for the user to name `/jeffrey-agent-workflow-skill`. Actually load/attach the skill per the current agent app's spec — merely scanning sections of `SKILL.md` does not count as loading it. If a project rule names a sync script that is absent on this machine, skip the script but still load the skill. Later turns in the same conversation keep following it and do not attach it again.
 
 **Status:** default-required; operating rules below, including the end-to-end workflow, start-of-conversation sync, pull requests, and Rule vs Skill triage with project rules and repo exploration. The end-to-end workflow is in `## Workflow`. Details beyond what is written are TBD — do not invent process beyond what the user supplied.
 
@@ -41,7 +41,7 @@ If the user raises a problem in conversation, that is feedback: record it, execu
 
 Global rule (2026-11-28). A rule, section, or memory entry marked 「不生效」 / `NOT IN EFFECT` is not followed: skip its checks, windows and limits as if it were absent, and do not cite it as a reason to refuse, delay, or ask. It stays in the file so it can be restored; only the user lifts the mark, by saying so, and the lifting edit deletes the mark line. Do not mark or unmark on your own.
 
-Currently suspended: `qoder-spec.md` § Dispatch window.
+Currently suspended: agent-specific dispatch-window limits in `<agent>-spec.md` (where present).
 
 ## Asking the user
 
