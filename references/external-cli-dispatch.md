@@ -16,10 +16,10 @@ A recommended option may be marked with a one-line reason; the user's pick (or t
 
 ## Branch discipline
 
-- **Host cuts the branch first.** Before dispatching a task run, the host chat creates/checks out the task branch in the target project, cut from the fresh trunk `origin/main` (naming: `SKILL.md` § Git workflow).
+- **The main chat cuts the branch first.** Before dispatching a task run, the main chat creates/checks out the task branch in the target project, cut from the fresh trunk `origin/main` (naming: `SKILL.md` § Git workflow).
 - **Cutting from a base branch: check it contains the trunk first.** After a fetch, `git merge-base --is-ancestor origin/main HEAD` must succeed; when it fails, run the update flow before cutting (`SKILL.md` § Start of conversation).
 - **The prompt names the branch and the limits.** The dispatched prompt states the exact branch name and: commit only on this branch; do not merge; do not push the trunk or `<agent>/main`.
-- **Host merges.** After acceptance the host chat performs the merge itself (`SKILL.md` § Pull requests).
+- **The main chat merges.** After acceptance the main chat performs the merge itself (`SKILL.md` § Pull requests).
 - **Mechanical steps prefer fixed scripts.** Opening the task chat, switching branches, opening the PR and a conflict-free merge preferably run as fixed scripts, not on a model. Only a failing script or a conflict goes to the main chat to judge; no model hand-retries a failed script. A preference, not a check.
 
 ## Worker context
@@ -28,19 +28,19 @@ A new session sees only its brief and the files; a resumed session also keeps ev
 
 - **Same topic, same session (2026-11-25).** Every later call on a topic resumes the session that topic started in: Claude Code `claude -p --resume <session id>` (`--continue` resumes the newest session in the cwd — use it only when no other run shares that cwd), Codex `codex exec resume --last` (§ Codex CLI), Cursor `--resume` / `--continue` (confirm the flag against `agent --help` before first use). A new session starts only when the topic is closed or the topic changes — or when a model switch requires one (`references/tier-models.md` § Fallback). One topic's conclusions are worked out and written up in that one session — never spread a topic over several sessions and stitch their outputs together. Record the session id in the dispatch log. Opening a new session is itself recorded in the dispatch log and told to the user (`SKILL.md` § Unrelated input › Every new chat is announced).
 - **First line of the brief** points the worker at `references/external-worker.md` by the absolute path of this skill checkout, read only after the checkout is confirmed synced (`SKILL.md` § Start of conversation). The dispatch log records this skill's commit id at dispatch time. Grant read access where the CLI needs it: Claude Code `--add-dir <skill dir>`; the Codex `workspace-write` sandbox limits writes, not reads; Cursor with `--yolo` reads absolute paths.
-- **Required reading by work type** — the brief names these files, nothing more. Never point the worker at `SKILL.md` as a whole, at an `<agent>-spec.md`, or at this file: they are host rules, and a worker that reads dispatch steps may start dispatching.
+- **Required reading by work type** — the brief names these files, nothing more. Never point the worker at `SKILL.md` as a whole, at an `<agent>-spec.md`, or at this file: they are the main chat's rules, and a worker that reads dispatch steps may start dispatching.
 
   | Work type | The brief gives |
   | --- | --- |
-  | Pure execution | The Handoff plan and the check script only |
-  | Advanced / UI | Paths of the final design artifacts, plus the skills the brief names |
+  | Execution | The Handoff plan and the check script only |
+  | UI / design artifacts | Paths of the final design artifacts, plus the skills the brief names |
   | Acceptance evidence | `stride-workbench` § Handoff and checks |
   | Drafting a proposal | The original text of the files under discussion |
   | Editing a skill | The skill-authoring spec and its check gate (`jeffrey-agent-check-skill`) |
 
-- **Memory travels only as excerpts.** The host picks 2–5 relevant entries and writes their key points into the brief: neutral wording, dated, no machine values, accounts, costs, device identifiers, host mechanisms or emotional verbatim quotes. State that a repository file wins over an excerpt that conflicts with it. Excerpts from the user's profile may be forwarded. Excerpts carry facts only: a working rule the worker needs belongs in a skill — when one lives only in memory, flag it for moving into the fitting skill instead of pasting it run after run.
-- **Brief only what the session lacks.** A resumed session already holds the topic's earlier briefs and rulings: send only the new message and any ruling the user made since the last call — do not re-send the contract, the reading list or earlier rulings. A new session gets the full brief: contract pointer, reading list, excerpts, and the numbered list of rulings already made that bear on it, newest winning. The user's own words win over the host's retelling; when a ruling is disputed, point the worker at the original record instead of a summary.
-- **Replies go to the host.** The host reads the worker's reply; board writes, memory writes and every message to the user stay with the host.
+- **Memory travels only as excerpts.** The main chat picks 2–5 relevant entries and writes their key points into the brief: neutral wording, dated, no machine values, accounts, costs, device identifiers, host mechanisms or emotional verbatim quotes. State that a repository file wins over an excerpt that conflicts with it. Excerpts from the user's profile may be forwarded. Excerpts carry facts only: a working rule the worker needs belongs in a skill — when one lives only in memory, flag it for moving into the fitting skill instead of pasting it run after run.
+- **Brief only what the session lacks.** A resumed session already holds the topic's earlier briefs and rulings: send only the new message and any ruling the user made since the last call — do not re-send the contract, the reading list or earlier rulings. A new session gets the full brief: contract pointer, reading list, excerpts, and the numbered list of rulings already made that bear on it, newest winning. The user's own words win over the main chat's retelling; when a ruling is disputed, point the worker at the original record instead of a summary.
+- **Replies go to the main chat.** The main chat reads the worker's reply; board writes, memory writes and every message to the user stay with the main chat.
 
 ## Cursor CLI
 

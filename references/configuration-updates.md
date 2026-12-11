@@ -16,7 +16,7 @@ Global rule (2026-11-22). Applies whenever an external skill or plugin is instal
 
 ## Updating skills
 
-**Skill writer.** Writing skill files is `host` work (`references/tier-models.md` § Not configured here). The check gate runs regardless of writer; commit, merge and push follow the rule below.
+**Skill writer.** Writing skill files is `advanced` work (`references/tier-models.md` § Not configured here). The check gate runs regardless of writer; commit, merge and push follow the rule below.
 
 **After every skill update, tell the user what changed.** For the agent-configuration repositories (skill repositories, the skills fleet repository, the user config repository) the agent commits, merges and pushes by itself once the check passes, the privacy scan is clean (hub § Privacy in committed content) and nothing in the change is the user's to decide; it asks only when unsure (as a card, see hub § Asking the user) (2026-11-29). Force-pushing and rewriting history stay out of this permission. Other repositories keep the ask: commit and push only after the user agrees. Creating a missing repo always asks first (give the intended repo name/URL). Running a push command the user typed (`/push-git`, `/cursor-config-push`, and the like) already counts as the user's agreement; do not ask again. Applies on every machine and every agent (Cloud, desktop, and others).
 
@@ -35,6 +35,6 @@ This applies to `jeffrey-agent-workflow-skill` (`https://github.com/jeffrey0328/
 
 **Ask before every write; tell the user what changed.** The write gate — a question card before any create, update or delete of a memory entry (either scope, topic file or index line), batched per turn — is `jeffrey-agent-check-skill` `references/memory-norms.md` § Write. After a write, say in the conversation which memory changed, what it now says in one plain-language line, and why.
 
-**Memory writer.** Writing memory entries is `host` work (`references/tier-models.md` § Not configured here). Verbatim records of the user's own corrections may be written by the current chat quoting the user's words.
+**Memory writer.** Writing memory entries is `advanced` work (`references/tier-models.md` § Not configured here). Verbatim records of the user's own corrections may be written by the current chat quoting the user's words.
 
 **Auto-maintain the user's profile (2026-11-21).** User-scope memory keeps a living profile of the user's decision tendencies and language system (`user-decision-language-profile`). Whenever the user's messages reveal a new or changed tendency, term, or communication preference, update that profile in place in the same turn — do not wait to be asked, and do not make the user repeat what is settled. The update goes through the write gate above like any other memory write. Facts about the user go to the profile; durable agent-behavior rules go to the fitting skill, not memory.
