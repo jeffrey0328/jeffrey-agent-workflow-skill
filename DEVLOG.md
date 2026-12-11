@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-12 03:20 +08
+- 改了什么：新增 `scripts/check_reply.py` 和 `scripts/test_check_reply.py`，检查回复草稿里的英文词，报告模式下再检查代码名、文件名、反引号和“改了什么、再说实际变化（好处、风险）”的顺序；`SKILL.md` 顶部加了一条“每份报告”的常驻提示，要求发送前先跑这个检查；`references/conversation-norms.md` 的 Language 一节指向它；`references/cross-reference.md` 登记了新脚本；`memory/pitfalls.md` 记了根因。
+- 为何：用户 2026-12-12 两次指出报告没按他的工作流程写，并追问为什么规则写了还要提醒。根因是技能只作为薄索引加载，我只读了当前任务看起来需要的章节，回复规则从来不显得“相关”，发送前也没有任何检查。按 `references/corrections.md`，能脚本化的部分用脚本消掉，不再靠记忆。
+- 涉及：`scripts/check_reply.py`、`scripts/test_check_reply.py`（6 项测试，被拒绝的那份报告是回归用例）、`SKILL.md`、`references/conversation-norms.md`、`references/cross-reference.md`、`memory/pitfalls.md`、`DEVLOG.md`。没有改标题和文件名。句子是否通顺、是否属实仍是判断，没有脚本。
+
 ## 2026-12-12 02:40 +08
 - 改了什么：`scripts/git_land.py` 里所有 `gh` 调用都显式带上 origin 的仓库（新函数 `origin_slug`），`scripts/test_git_land.py` 加了对应的测试（共 12 项全过）；`memory/pitfalls.md` 记了这次的失败和原因。
 - 为何：给 fork 落地时 `gh pr create` 因为没设默认仓库而指向 upstream，报“没有可比较的提交”；这类仓库（既有 origin 又有 upstream）每次落地都会重复，按 `references/corrections.md` 直接用脚本消掉，不靠提醒。
