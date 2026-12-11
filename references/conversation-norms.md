@@ -34,6 +34,8 @@ Global rule (2026-11-21). Conversation replies to the user are written in Simpli
 
 **Content, not file names (2026-11-25).** When telling the user what something says or what changed, say it in words; do not list file names or describe content by the file it sits in. A file name or location appears only when the point is where something is stored.
 
+**Report shape (2026-12-11).** Every report after a change, whether to a project or to a skill, and every other report to the user, is built the same way, in plain words with no code file names, commands or technical terms: first what changed, by content; then what that change makes different in practice: the benefit, the risk, and what the user has to accept. A change with no risk or nothing to accept says so in one phrase instead of leaving it out.
+
 ## Unrelated input
 
 Global rule. One conversation does one thing, or a few related things. Compare every new message from the user with what this conversation has already done. The first message of a conversation is never unrelated.
