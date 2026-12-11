@@ -19,6 +19,7 @@ Exit 0: landed (or dry run printed); exit 1: stopped, the output says where.
 import argparse
 import fnmatch
 import os
+import re
 import subprocess
 import sys
 import time
@@ -147,10 +148,18 @@ def preflight(repo, agent, fetch=True):
                 commits=len(shas), shared=shared, tip=tip)
 
 
+def origin_slug(repo):
+    """owner/name of the GitHub repository behind `origin`, so gh never falls back to `upstream`."""
+    code, out, _ = run(repo, "git", "remote", "get-url", "origin")
+    m = re.search(r"github\.com[:/]([^/]+/[^/]+?)(?:\.git)?/?$", out.strip()) if code == 0 else None
+    return m.group(1) if m else None
+
+
 class Lander:
     def __init__(self, repo, gh=None, wait=90, interval=2, out=print):
         self.repo, self.wait, self.interval, self.out = repo, wait, interval, out
-        self.gh = gh or (lambda *a: run(repo, "gh", *a))
+        slug = origin_slug(repo) if gh is None else None
+        self.gh = gh or (lambda *a: run(repo, "gh", *a, *(("-R", slug) if slug else ())))
         self.urls = {}
         self.skip = set()
 

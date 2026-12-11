@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-12 02:40 +08
+- 改了什么：`scripts/git_land.py` 里所有 `gh` 调用都显式带上 origin 的仓库（新函数 `origin_slug`），`scripts/test_git_land.py` 加了对应的测试（共 12 项全过）；`memory/pitfalls.md` 记了这次的失败和原因。
+- 为何：给 fork 落地时 `gh pr create` 因为没设默认仓库而指向 upstream，报“没有可比较的提交”；这类仓库（既有 origin 又有 upstream）每次落地都会重复，按 `references/corrections.md` 直接用脚本消掉，不靠提醒。
+- 涉及：`scripts/git_land.py`、`scripts/test_git_land.py`、`memory/pitfalls.md`、`DEVLOG.md`。没有改标题和文件名，不需要同步交叉引用。
+
 ## 2026-12-12 02:00 +08
 - 改了什么：`memory/pitfalls.md` 记了三条失败：提交了需要人审的任务却没挂监听；同一并行块里读取依赖前一步复制出来的文件，结果把 404 页登记成了产出；用户让判断时只读了文件没有写就结束。`local.example.md` 加了 `BUN_PATH`（本机 bun 不在 PATH 里时的绝对路径），本机的 `local.md` 已填。
 - 为何：用户 2026-12-12 连续纠正这几处；其中“挂监听”在看板技能里本来就有规则，属于已有规则没有执行手段，按 `references/corrections.md` 应在 Stride 仓库的 `stride-workbench` 里补一条命令，不改本技能里的复制件。
