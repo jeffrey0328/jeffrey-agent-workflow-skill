@@ -1,3 +1,13 @@
+## 2026-12-11 23:50 +08
+- 改了什么：新增模型档位检查脚本 `scripts/tier_check.py`（附测试 `scripts/test_tier_check.py`），把 `references/tier-models.md` 派单前四道检查原文照搬成命令：C1 全局文件存在、四个键（advanced、pure、design、fallback）不多不少，缺键、未知键（含旧的 `host`、`decompose`）都报必须修复；C2 每个值合法（有模型名、run 是 agent 或 cli、cli 字段只在 run 为 cli 时出现且是 agent／claude／codex 之一、advanced 只能 run: agent、只有 pure 可以是列表、不许有注释或版本键）；C3 给了 `--project` 时检查项目覆盖文件：键必须是全局键的子集、值不能与全局相同，文件不存在不算错，只报「项目跟随全局文件」并在 JSON 里写 `override.exists=false`；C4 模型名里不许出现 `byok:`、UUID、`sk-`、`token`，给了 `--pool` 时每个 run: agent 的模型（含 advanced）都必须在 agent 自己的模型池里，没给就提示一条「模型名未对照池检查」。脚本只读不写，档位的值永远是用户自己的选择；有必须修复项时退出码为 1，`--json` 输出固定结构。`tier-models.md` 的派单前检查一节、开场同步一节（项目还要跑这个脚本看档位是否已设置、项目有没有覆盖文件）、Layout 表、关联记录和中英文介绍同步。
+- 为何：用户要求项目检查要覆盖「当前 agent 里每个档位的模型有没有设置、项目有没有覆盖文件」，而这四道检查原来只有文字，靠主对话自觉去查。
+- 涉及：`scripts/tier_check.py`（新）、`scripts/test_tier_check.py`（新，23 条测试，只用临时文件、不联网）、`references/tier-models.md`、`references/startup-and-layout.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；脚本测试通过；全局档位文件 `tier-models.json` 目前不存在，脚本如实报缺失，没有替用户写任何值；`kind.txt` 不变。
+
+## 2026-12-11 23:40 +08
+- 改了什么：①新增落地脚本 `scripts/git_land.py`：把干完的工作分支按 Git 流程一次落地——有基线分支时先 PR 合进 `<agent>/main`，再把不含专属说明文件的公共提交摘到从主干切出的分支（该分支与主干的差异里不许出现任何 `*-spec.md`）经 PR 合进主干，再用 `sync/<agent>-main-trunk-<hash4>` 把主干合回基线分支，最后检出停回基线分支并删掉合完的分支；没有基线分支时直接 PR 合进主干。开始前先跑位置检查，落后、脏工作区、直接改在受保护分支上都不开工；遇到冲突、被拒的推送、没合上的 PR 就停下说明，从不强推，也不删没合上的分支；`--dry-run` 只列出每一步和分支名，不跑任何写操作或 gh 调用。②`git_state.py` 抽出共用的「基线分支是否存在」判断（`branches`），两个脚本用同一条规则，原有命令行和 8 条测试不变。③新增 `references/update-loop.md`（观察、记录、变成步骤、案例，外加第五条「自己去发现」），从 `SKILL.md` 路由行和 Layout 指到它；`memory/pitfalls.md` 追加三条通用记录（脚本文件被执行策略拦住、非 ASCII 文字经管道传给 Python 被弄乱、同一个多步落地函数一场对话手写五次）；Git 流程里加一句用 `git_land.py` 落地，Layout 表、关联记录、中英文介绍同步。
+- 为何：用户要求凡是能写成脚本的都写成脚本，并希望演进型技能把工作里显出的东西吸收进来；这场对话里同一个「落地」函数手写了五次，正是该脚本化的步骤。
+- 涉及：`scripts/git_land.py`（新）、`scripts/test_git_land.py`（新，用本地裸远程和假 gh 跑完整落地，不联网）、`scripts/git_state.py`、`references/update-loop.md`（新）、`references/git-workflow.md`、`references/startup-and-layout.md`、`references/cross-reference.md`、`memory/pitfalls.md`、`SKILL.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；脚本测试通过；`kind.txt` 不变。
+
 ## 2026-12-11 23:10 +08
 - 改了什么：①纠错规则新增「从第一次被指出开始」：用户每指出一个错，立刻判断它能不能变成脚本检查（哪怕只能查一部分），能就在同一次改动里做出来，放在对应技能的脚本里，跨技能的放进检查技能的体检脚本；查不了的留作判断规则并写明原因；汇报里说明现在能查出什么。原有的「同类出现两次再按最高层去修」保留。②位置检查脚本新增一个标志：主干或基线分支上有未提交的改动时报「直接在受保护分支上改」，其他分支上的未提交改动仍报原来的标志；补两条测试。③开场同步和 Git 流程里对应提一句，入口路由行和中英文介绍同步。
 - 为何：用户 2026-12-11 要求每次指出错误都要想能不能变成脚本检查；这次对话里「直接在主干工作区改了东西」就是一个可以脚本化的错，其他两个（技能引用了已不存在的技能、演进型技能没写更新机制）由检查技能的体检脚本新增检查覆盖。

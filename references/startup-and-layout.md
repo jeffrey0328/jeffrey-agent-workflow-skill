@@ -15,6 +15,7 @@ Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and 
 2. Act on the flags. `BEHIND_REMOTE`: fast-forward only. `BEHIND_TRUNK`: run the update flow first, the project's own trunk-update flow when its rules define one, otherwise merge the trunk into the base branch on a `sync/<agent>-main-trunk-<id>` branch (§ Git workflow, "Merging the trunk into a base branch") and merge that by pull request. `NOT_ON_EXPECTED`, `DETACHED`, `DIRTY`, `EDITING_PROTECTED`, `UNPUSHED`, `NO_UPSTREAM`, `NO_REPO` and `NO_REMOTE`: § Git workflow, "Before any piece of work".
 3. Do not fast-forward over uncommitted work or from a work branch (`ON_WORK_BRANCH`); report exceptions in one sentence and continue.
 4. If the sync changed this skill or the project's `AGENTS.md`, re-read it before acting.
+5. For a project, also run `scripts/tier_check.py --agent <name> --project <project dir>` to see whether the model tiers are set in the current agent and whether the project has an override file (`references/tier-models.md` § Pre-dispatch checks).
 
 If the project or environment provides a sync script, run it instead of doing this by hand. It must run before the skill is loaded, so the project's `AGENTS.md` is what triggers it; this section is the reason for it.
 
@@ -32,10 +33,10 @@ Read a skill file only after you have confirmed it is the synced, latest version
 | `README-EN.md` | English README; top link jumps to Chinese |
 | `DEVLOG.md` | Chinese update log: newest first, each entry covers what changed, why and files involved |
 | `SKILL.md` | Required attachment, situation routes and global command pointer |
-| `references/` | `workflow.md`, `conversation-norms.md`, `configuration-updates.md`, `git-workflow.md`, `startup-and-layout.md`, `project-rules.md`, `repo-exploration.md`, `requirements-interview.md`, `chat-workflow.md`, `project-without-board.md`, `agent-shapes.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `external-worker.md`, `tier-models.md`, `library-structure.md`, `verification.md`, `corrections.md`, `unattended-runs.md`, `cross-reference.md` (cross-reference map) |
+| `references/` | `workflow.md`, `conversation-norms.md`, `configuration-updates.md`, `git-workflow.md`, `startup-and-layout.md`, `project-rules.md`, `repo-exploration.md`, `requirements-interview.md`, `chat-workflow.md`, `project-without-board.md`, `agent-shapes.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `external-worker.md`, `tier-models.md`, `library-structure.md`, `verification.md`, `corrections.md`, `unattended-runs.md`, `update-loop.md` (how this evolving skill takes in what work shows), `cross-reference.md` (cross-reference map) |
 | `examples/` | [`agent-adapter.md`](../examples/agent-adapter.md) and [`project-rule-bootstrap.mdc`](../examples/project-rule-bootstrap.mdc), selected by `references/project-rules.md` |
 | `memory/` | `pitfalls.md`: experience records (entry fields Symptom, Cause, Do next time); read its `## Distilled` before the work an entry covers, append what a run showed — layout in `jeffrey-agent-check-skill` `references/skill-authoring.md` § Experience records |
-| `scripts/` | `git_state.py` (where a checkout rests, whether it is level with the remote and the trunk, the branch name for new work) and its test `test_git_state.py`; run as § Start of conversation and `references/git-workflow.md` § Git workflow say |
+| `scripts/` | `git_state.py` (where a checkout rests, whether it is level with the remote and the trunk, the branch name for new work) and its test `test_git_state.py`; `git_land.py` (lands the current work branch by pull request along the Default flow, `--dry-run` shows the steps) and its test `test_git_land.py`; `tier_check.py` (checks C1-C4 on the model tiers: global file, project override, pool names) and its test `test_tier_check.py`; run as § Start of conversation and `references/git-workflow.md` § Git workflow say |
 | `kind.txt` | Rewrite policy: one line `演进` or `底本` |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
 
