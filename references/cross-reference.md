@@ -220,3 +220,13 @@ Records **who references each tracked file** and whether the reference is to the
 | sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Experience records | Whole file (layout) |
 | **Cites:** `SKILL.md` § Start of conversation; `references/external-cli-dispatch.md` § Proxy env | Pointer |
 
+## scripts/
+
+### git_state.py / test_git_state.py
+| Referenced by | Scope |
+|---------------|------|
+| `references/git-workflow.md` § Git workflow (before any piece of work; branch names) | Whole file (usage) |
+| `references/startup-and-layout.md` § Start of conversation + § Layout | Whole file (flags and moves) |
+| `references/external-cli-dispatch.md` § Branch discipline | Whole file (start branch, branch name) |
+| sibling `jeffrey-agent-check-skill/scripts/run_agent_check.py` (`sync` check) | Whole file (called as a subprocess) |
+| `test_git_state.py` | `git_state.py` (tests) |
