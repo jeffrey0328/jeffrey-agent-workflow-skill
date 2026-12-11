@@ -252,6 +252,14 @@ Records **who references each tracked file** and whether the reference is to the
 | **Cites:** `scripts/git_state.py` (`check`, `branches`, flags, helpers) | Import |
 | `test_git_land.py` | `git_land.py` (tests; a fake `gh` stands in, the real one is never called) |
 
+### check_reply.py / test_check_reply.py
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` (Every report) | Whole file (usage) |
+| `references/conversation-norms.md` § Language (Report shape) | Whole file (what is checked) |
+| `memory/pitfalls.md` (reports written in the wrong language and shape) | Whole file |
+| `test_check_reply.py` | `check_reply.py` (tests; the rejected 2026-12-12 report is the regression) |
+
 ### tier_check.py / test_tier_check.py
 | Referenced by | Scope |
 |---------------|------|
