@@ -71,7 +71,7 @@ Effective value = global file ⊕ project override, per key: a key present in th
 
 ## New-project ask
 
-Trigger: the agent's main chat creates `<agent>/main` in a project for the first time. That moment happens once, so no "asked" marker is kept. At no other time is the ask raised.
+Trigger: the agent's main chat creates `<agent>/main` in a project for the first time. That moment happens once, so no "asked" marker is kept. At no other time is the ask raised. A project where the agent has no spec file has no `<agent>/main` (`references/git-workflow.md` § Git workflow, Default flow): it never raises the ask and follows the global file.
 
 1. **Card: follow the global table?** The question names the project, states that this agent just created its base branch there, and lists the four current global values. Yes → done, no file. No → continue.
 2. **Enumerate the pool** (the agent does this, no question): the current agent app's pool per its spec, plus the model lists of the CLIs in `references/external-cli-dispatch.md` § Dispatch choices.

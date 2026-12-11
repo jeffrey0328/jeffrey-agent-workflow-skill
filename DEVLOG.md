@@ -1,3 +1,8 @@
+## 2026-12-11 09:50 +08
+- 改了什么：Git 工作流程写明默认流程：项目没有特殊要求时，所有带仓库的改动通过检查后先合进主干；只有这个 agent 在该仓库里有专属说明文件，才有 `<agent>/main` 基线分支，再把合并的提交摘到它上面；没有说明文件就不建基线分支，检出停在主干。`references/git-workflow.md` 的「检出停在哪」「合并后切回哪」「基线分支只在有专属文件时才有」三处改写；`references/startup-and-layout.md` 开场同步里「正常状态」的说法跟着改；`references/tier-models.md` 的新项目问询补一句：没有基线分支的项目不触发问询、按全局档位文件走；两份说明页的 Git 条同步。项目自己的规则另有规定的，仍以项目为准。
+- 为何：用户明确了默认流程应该是先合主干、有说明文件才再进 `<agent>/main`；此前的写法默认每个仓库都有基线分支且检出停在那里，导致本技能仓库在没有 opencode 说明文件时也被迫停在一条从 `qoder/main` 切出的分支上。
+- 涉及：`references/git-workflow.md`、`references/startup-and-layout.md`、`references/tier-models.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；无 `##` 标题改动，`kind.txt` 不变。未改：兄弟技能 `jeffrey-agent-check-skill` 里 `rule-norms.md` § Which home 对基线分支的说法（另一个技能，需要的话单独改）。
+
 ## 2026-12-11 09:20 +08
 - 改了什么：从这条分支删掉 `qoder-spec.md`，并删掉关联记录里「Root spec files (this branch only)」那一节（它只登记这个文件）。
 - 为何：用户指出主干和 opencode 基线上都不该有别的应用的专属说明。查下来，主干 `origin/main` 本来就没有；这条分支（和 `opencode/installed`）是 2026-12-03 从 `qoder/main` 切出来的，所以带着这个文件，且与 `origin/qoder/main` 上的逐字相同，删除不丢内容。本仓库里还没有 `opencode/main`，也没有 opencode 的专属说明，这两件留给用户定。
