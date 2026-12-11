@@ -76,6 +76,7 @@ Project split: [stages, feedback and judgment](references/workflow.md). No split
 | The user points out a mistake, a correction repeats, making a recurring mistake impossible, the rule↔enforcement table, when to run the de-prose audit | `references/corrections.md` |
 | Work that runs while the user is away, the unattended contract and decision log, event-driven automation | `references/unattended-runs.md` |
 | Create or edit a skill and its companions | `/jeffrey-agent-check-skill` |
+| Work in this skill's domain showed something it does not yet hold (a manual step done twice, a preference, a failure, a case, outdated text) | `references/update-loop.md` |
 
 ## Agent-specific spec index
 Read this folder's `<agent>-spec.md` (lowercase app name) on the current app's base branch, if present. Judge ownership automatically per `jeffrey-agent-check-skill/references/content-boundaries.md` § Judging agent-specific content.
