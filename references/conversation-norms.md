@@ -36,6 +36,8 @@ Global rule (2026-11-21). Conversation replies to the user are written in Simpli
 
 **Report shape (2026-12-11).** Every report after a change, whether to a project or to a skill, and every other report to the user, is built the same way, in plain words with no code file names, commands or technical terms: first what changed, by content; then what that change makes different in practice: the benefit, the risk, and what the user has to accept. A change with no risk or nothing to accept says so in one phrase instead of leaving it out.
 
+The rules in this section are enforced by `scripts/check_reply.py` (run it on the draft before a report is sent; `--report` adds the shape). The words, the code names and the shape are checked; whether each sentence is plain and true stays a judgment.
+
 ## Unrelated input
 
 Global rule. One conversation does one thing, or a few related things. Compare every new message from the user with what this conversation has already done. The first message of a conversation is never unrelated.

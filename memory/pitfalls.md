@@ -79,3 +79,11 @@ Right-or-wrong failures observed while using this skill. Each entry: Symptom, Ca
 **Cause**: with no default repository set, the CLI resolved the pull request against `upstream`.
 **Do next time**: nothing by hand; `scripts/git_land.py` now passes `-R <owner/name of origin>` to every `gh` call (`origin_slug`, with a unit test). Also on such a machine a pre-push hook that runs `bun` needs `BUN_PATH`'s folder on the PATH of that one command.
 **Logged**: 2026-12-12
+
+### Reply rules written down but skipped in every report
+
+**Applies to**: every reply to the user, above all reports after a change or a decision.
+**Symptom**: reports came out with English words, code names, commands and no "what changed, then what is different in practice" shape; the user had to remind the agent more than once in one session, although both rules are written in this skill.
+**Cause**: the skill loads as a thin index and the agent read only the sections its current task seemed to need. The reply rules sit in a section about conversation, so they never looked relevant to the task at hand, and nothing looked at a draft before it was sent.
+**Do next time**: a standing line at the top of `SKILL.md` names the rules for every reply, and `scripts/check_reply.py --report <draft file>` runs on the draft before each report; fix every finding first. The rejected 2026-12-12 report is the regression in `scripts/test_check_reply.py`.
+**Logged**: 2026-12-12

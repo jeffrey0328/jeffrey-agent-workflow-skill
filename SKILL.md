@@ -14,6 +14,7 @@ description: >-
 The user's shared operating workflow.
 
 - **Required:** Attach once on the first turn, even if the project sync script is missing; reading `SKILL.md` alone does not count. Keep applying it on later turns.
+- **Every report (2026-12-12):** the reply rules in § Language (Chinese prose, no English words) and § Report shape (what changed, then what is different in practice, with benefit and risk) apply to every reply, not only when the topic is reporting. Before sending a report after a change or a decision, write the draft to a temporary file and run `scripts/check_reply.py --report <file>`; fix every finding first.
 - **Startup:** Follow § Start of conversation; read § Suspended content, § Asking the user, § Language, § Unrelated input and § Memory updates below.
 - Read matching rules in `references/` and relevant cases in `examples/`. Apply only the process the user supplied.
 
