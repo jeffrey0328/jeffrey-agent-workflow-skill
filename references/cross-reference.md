@@ -113,6 +113,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/workflow.md` § When a judgment comes up | § Switching models |
 | `references/configuration-updates.md` § Updating skills + § Memory updates (writers) | § Not configured here |
 | `references/git-workflow.md` § Git workflow (first creation of `<agent>/main`) | § New-project ask |
+| `scripts/tier_check.py` (key set, value shape, override rule as checks) | § Tier set + § Values + § Pre-dispatch checks |
 | `references/delegate-new-chat.md` intro (executor is a new chat, never a subagent; only small pieces may run as a subagent batch) | § Switching models |
 | `references/external-worker.md` § Scope (a worker's subagent batch for its own task's pieces) | § Switching models |
 | `references/external-cli-dispatch.md` § Dispatch choices | Whole file |
@@ -250,3 +251,12 @@ Records **who references each tracked file** and whether the reference is to the
 | `README.md` / `README-EN.md` (功能介绍 / Features) | Whole file |
 | **Cites:** `scripts/git_state.py` (`check`, `branches`, flags, helpers) | Import |
 | `test_git_land.py` | `git_land.py` (tests; a fake `gh` stands in, the real one is never called) |
+
+### tier_check.py / test_tier_check.py
+| Referenced by | Scope |
+|---------------|------|
+| `references/tier-models.md` § Pre-dispatch checks (C1-C4) | Whole file (usage and flags) |
+| `references/startup-and-layout.md` § Start of conversation (step 5) + § Layout | Whole file |
+| `README.md` / `README-EN.md` (功能介绍 / Features) | Whole file |
+| **Cites:** `references/tier-models.md` § Tier set + § Values + § Layering and merge (the key set, the value shape, the override rule); `<agent>-spec.md` § Tier configuration files (file paths, where present) | Pointer |
+| `test_tier_check.py` | `tier_check.py` (tests; temp files only) |

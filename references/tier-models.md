@@ -81,7 +81,7 @@ Trigger: the agent's main chat creates `<agent>/main` in a project for the first
 
 ## Pre-dispatch checks
 
-The main chat runs C1 → C4 before **every** dispatch. Any failure blocks the dispatch.
+The main chat runs C1 → C4 before **every** dispatch. Any failure blocks the dispatch. The checks run as `scripts/tier_check.py --agent <agent> --project <dir> --pool <file>` (the pool file is the current app's own model list as JSON, written from its lookup); the main chat acts on its findings as the items below say.
 
 - **C1 Key set.** The global key set equals § Tier set. Missing key → stop; run § New-project ask steps 2–4 for the missing keys only — enumerate the pool, ask which external subscriptions are usable, then the card with three candidates per missing key (starting suggestion from § Tier set) — write the user's picks into the global file, commit and push the config repo as `SKILL.md` § Updating skills says, then restart at C1. Unknown key → report it and ask on a card whether to delete or rename it.
 - **C2 Global values valid.** Every value is an object per § Values with non-empty `model`, a `run` of `agent` or `cli`, and a `cli` field exactly when `run` is `cli`; `advanced` has `run: agent`; `pure` may be a non-empty list of such objects. Failure → handle as a missing key.
