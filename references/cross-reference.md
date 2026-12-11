@@ -191,6 +191,15 @@ Records **who references each tracked file** and whether the reference is to the
 | `README.md` / `README-EN.md` (功能介绍 / Features, 常见改动 / Common changes) | Whole file |
 | **Cites:** `references/verification.md` (the verification means an unattended run needs) | Pointer |
 
+### update-loop.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` § Rules, Skills and repos route row | Whole file |
+| `references/startup-and-layout.md` § Layout | Whole file |
+| `README.md` / `README-EN.md` (功能介绍 / Features) | Whole file |
+| sibling `jeffrey-agent-check-skill/scripts/run_agent_check.py` (`evolving-loop` check) | Whole file (its presence) |
+| **Cites:** sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Experience records + § Skill kind; `references/corrections.md` § From the first correction; `memory/pitfalls.md`; `references/git-workflow.md`, `references/conversation-norms.md`, `references/project-rules.md`, `references/external-cli-dispatch.md` (the domains it watches) | Pointer |
+
 ## examples/
 
 ### agent-adapter.md
@@ -216,7 +225,7 @@ Records **who references each tracked file** and whether the reference is to the
 ### pitfalls.md
 | Referenced by | Scope |
 |---------------|------|
-| `references/startup-and-layout.md` § Layout | § Distilled + matching records |
+| `references/startup-and-layout.md` § Layout; `references/update-loop.md` (Record step) | § Distilled + matching records |
 | sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Experience records | Whole file (layout) |
 | **Cites:** `SKILL.md` § Start of conversation; `references/external-cli-dispatch.md` § Proxy env | Pointer |
 
@@ -230,3 +239,14 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/external-cli-dispatch.md` § Branch discipline | Whole file (start branch, branch name) |
 | sibling `jeffrey-agent-check-skill/scripts/run_agent_check.py` (`sync` check) | Whole file (called as a subprocess) |
 | `test_git_state.py` | `git_state.py` (tests) |
+| `scripts/git_land.py` | `git_state.py` (`check`, `branches`, `count`, `exists`, `git`, `MOVES`; one decision rule for base vs. no base) |
+
+### git_land.py / test_git_land.py
+| Referenced by | Scope |
+|---------------|------|
+| `references/git-workflow.md` § Git workflow (Default flow) | Whole file (usage) |
+| `references/startup-and-layout.md` § Layout | Whole file |
+| `memory/pitfalls.md` (hand-written landing function entry) | Whole file |
+| `README.md` / `README-EN.md` (功能介绍 / Features) | Whole file |
+| **Cites:** `scripts/git_state.py` (`check`, `branches`, flags, helpers) | Import |
+| `test_git_land.py` | `git_land.py` (tests; a fake `gh` stands in, the real one is never called) |

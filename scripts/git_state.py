@@ -49,6 +49,18 @@ def exists(repo, ref):
     return git(repo, "rev-parse", "--verify", "--quiet", ref)[0] == 0
 
 
+def branches(repo, agent):
+    """(trunk, base): base is `<agent>/main` only when origin/<agent>/main carries `<agent>-spec.md`, else None."""
+    code, trunk_ref = git(repo, "symbolic-ref", "--short", "-q", "refs/remotes/origin/HEAD")
+    trunk = trunk_ref.split("/", 1)[1] if code == 0 and "/" in trunk_ref else "main"
+    base = None
+    if agent and exists(repo, f"origin/{agent}/main"):
+        tree = git(repo, "ls-tree", "--name-only", f"origin/{agent}/main", f"{agent}-spec.md")[1]
+        if tree:
+            base = f"{agent}/main"
+    return trunk, base
+
+
 def check(repo, agent, fetch=True):
     r = {"repo": repo, "agent": agent, "flags": [], "facts": {}}
     flags = r["flags"]
@@ -67,14 +79,7 @@ def check(repo, agent, fetch=True):
 
     code, head = git(repo, "symbolic-ref", "--short", "-q", "HEAD")
     branch = head if code == 0 else None
-    code, trunk_ref = git(repo, "symbolic-ref", "--short", "-q", "refs/remotes/origin/HEAD")
-    trunk = trunk_ref.split("/", 1)[1] if code == 0 and "/" in trunk_ref else "main"
-
-    base = None
-    if agent and exists(repo, f"origin/{agent}/main"):
-        tree = git(repo, "ls-tree", "--name-only", f"origin/{agent}/main", f"{agent}-spec.md")[1]
-        if tree:
-            base = f"{agent}/main"
+    trunk, base = branches(repo, agent)
     expected = base or trunk
     r["facts"].update(branch=branch, trunk=trunk, base=base, expected=expected)
 
