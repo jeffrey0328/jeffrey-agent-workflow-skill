@@ -129,6 +129,17 @@ class Land(unittest.TestCase):
                                                        ("3", ["opencode-spec.md", "b.txt"])])
         self.assertEqual((shared, agent_only, mixed), (["1"], ["2"], ["3"]))
 
+    def test_origin_slug_names_the_origin_repository_not_upstream(self):
+        sub = lambda *a: subprocess.run(a, cwd=self.tmp.name, check=True, capture_output=True)
+        d = os.path.join(self.tmp.name, "slug")
+        os.makedirs(d)
+        subprocess.run(["git", "init", "-q", d], check=True)
+        subprocess.run(["git", "-C", d, "remote", "add", "origin", "https://github.com/me/fork.git"], check=True)
+        subprocess.run(["git", "-C", d, "remote", "add", "upstream", "https://github.com/them/orig.git"], check=True)
+        self.assertEqual(git_land.origin_slug(d), "me/fork")
+        subprocess.run(["git", "-C", d, "remote", "set-url", "origin", "git@github.com:me/ssh-fork.git"], check=True)
+        self.assertEqual(git_land.origin_slug(d), "me/ssh-fork")
+
     # refusing to start
 
     def test_refuses_dirty_and_nothing_to_land_and_trunk(self):
