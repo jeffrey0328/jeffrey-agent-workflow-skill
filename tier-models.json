@@ -1,0 +1,6 @@
+{
+  "advanced": { "model": "openrouter/anthropic/claude-sonnet-5.5", "run": "agent" },
+  "pure": { "model": "openrouter/deepseek/deepseek-v4.1-flash-1017", "run": "agent" },
+  "design": { "model": "openrouter/openai/gpt-image-2.6-sunburst", "run": "agent" },
+  "fallback": { "model": "openrouter/anthropic/claude-opus-5.5", "run": "agent" }
+}
