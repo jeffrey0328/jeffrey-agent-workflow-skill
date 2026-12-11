@@ -1,3 +1,8 @@
+## 2026-12-11 09:20 +08
+- 改了什么：从这条分支删掉 `qoder-spec.md`，并删掉关联记录里「Root spec files (this branch only)」那一节（它只登记这个文件）。
+- 为何：用户指出主干和 opencode 基线上都不该有别的应用的专属说明。查下来，主干 `origin/main` 本来就没有；这条分支（和 `opencode/installed`）是 2026-12-03 从 `qoder/main` 切出来的，所以带着这个文件，且与 `origin/qoder/main` 上的逐字相同，删除不丢内容。本仓库里还没有 `opencode/main`，也没有 opencode 的专属说明，这两件留给用户定。
+- 涉及：`qoder-spec.md`（删除）、`references/cross-reference.md`、`DEVLOG.md`；无 `##` 标题改动（关联记录里只删一整节），`kind.txt` 不变。`opencode/installed` 分支未动。
+
 ## 2026-12-11 08:55 +08
 - 改了什么：档位从六个收成四个，并取消按任务分「纯执行」「高级」。去掉调度（`host`）和拆解（`decompose`）两个档位，它们的活全归高级档：高级档就是主对话自己，负责出计划（对齐需求、拆任务、写每个任务的交接单和验收脚本）、接住执行中冒出来的判断、验收（自己把检查重跑一遍，不信执行者的「已通过」）、派单、归因、写记忆／规则／技能，自己不做执行。每个任务的执行都归执行档（键名仍叫 `pure`，免得已有的档位文件失效，叫法改为「执行」），不再给任务标「执行档位：纯执行／高级」，也不再逐个任务判档；任务表 `.tasks/index.md` 去掉档位列。升级兜底改成一条往上走的链：同一个问题执行档改了两次都没过，由高级档自己接手去改（这是高级档唯一做的执行），高级档也改了两轮没过，才换兜底档开新对话，兜底档也两轮没过就停下交用户；每一档各计两轮，一轮的算法不变；独立活儿没有验收脚本时用户口头判的失败照旧计轮；设计出图照旧永不走兜底。旧档位文件里还留着 `host`、`decompose` 的，由发派前校验的未知键那一步出卡问是删掉还是换名，并由用户决定高级档是否接手它们的旧值。`references/tier-models.md` 的档位表、哪个档位管什么、写记忆规则技能的归属、新项目问询（四题一卡）、校验、兜底、换模型途径、`## Host` 一节改名为 `## Main chat`；`references/workflow.md` 的拆任务、执行、检查三步和「遇到判断」一节；`references/chat-workflow.md` 四步改为主对话定做法、确认、记录并派执行、验收；`references/delegate-new-chat.md` 的「何时派」收成一条（所有任务的执行都派）；`references/agent-shapes.md`、`references/project-without-board.md`、`references/configuration-updates.md`、`references/project-rules.md`、`references/external-cli-dispatch.md`、`references/external-worker.md`、`references/git-workflow.md`、`references/conversation-norms.md` 里把「宿主」改成主对话、去掉档位标记的说法；关联记录里对 `§ Host` 的引用同步改为 `§ Main chat`；两份说明页的功能条与常见改动行同步。
 - 为何：用户要求按这轮对话里的做法改写工作流程：任务不再分执行还是高级，调度档的职责并入高级档，高级档只出计划、做执行中的判断、做验收，同一个问题改两次都改不好就升到高级档去改，还改不好再换兜底档。

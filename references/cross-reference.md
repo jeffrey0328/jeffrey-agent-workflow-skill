@@ -220,11 +220,3 @@ Records **who references each tracked file** and whether the reference is to the
 | sibling `jeffrey-agent-check-skill/references/skill-authoring.md` § Experience records | Whole file (layout) |
 | **Cites:** `SKILL.md` § Start of conversation; `references/external-cli-dispatch.md` § Proxy env | Pointer |
 
-## Root spec files (this branch only)
-
-### qoder-spec.md
-| Referenced by | Scope |
-|---------------|------|
-| `SKILL.md` § Agent-specific spec index (naming rule; file exists only on that agent's base branch) | Whole file |
-| `references/conversation-norms.md` § Suspended content | § Dispatch window; the section remains inactive |
-| **Cites:** `SKILL.md` § Pull requests + § Workflow › When a judgment comes up (dispatch step 3); `references/delegate-new-chat.md` § When to delegate / § Agent-specific procedure; `references/external-cli-dispatch.md` (shared CLI flows; spec keeps only the Qoder-injected proxy detail) + § Dispatch choices + § Worker context; `references/tier-models.md` (Model selection; § Fallback in dispatch step 3; § Switching models in the subagent-pinning status); `stride-workbench` § Handoff and checks + `references/dispatch.md` (board flow) | Pointer |
