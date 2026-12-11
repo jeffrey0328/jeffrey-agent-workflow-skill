@@ -65,7 +65,7 @@ Project split: [stages, feedback and judgment](references/workflow.md). No split
 | Tier, model configuration, switch or fallback | `references/tier-models.md` |
 | Rule vs Skill, rule creation, `.mdc` or where content belongs | `jeffrey-agent-check-skill/references/content-boundaries.md` |
 | Project rules, `AGENTS.md`, `.agents/` or adapters | `references/project-rules.md` §1.0 onward |
-| Large repo, scan timeout, monorepo or UE exploration | `references/repo-exploration.md` |
+| Large repo, scan timeout, monorepo exploration | `references/repo-exploration.md` |
 | Create, extend or move a library; name or file an entry | `references/library-structure.md` |
 | Idea or request with unclear requirements | `references/requirements-interview.md` |
 | Project without the task board; in-project standalone record | `references/project-without-board.md` |
@@ -76,8 +76,6 @@ Project split: [stages, feedback and judgment](references/workflow.md). No split
 | A correction repeats, making a recurring mistake impossible, the rule↔enforcement table, when to run the de-prose audit | `references/corrections.md` |
 | Work that runs while the user is away, the unattended contract and decision log, event-driven automation | `references/unattended-runs.md` |
 | Create or edit a skill and its companions | `/jeffrey-agent-check-skill` |
-
-Routine UE C++ gameplay → `jeffrey-ue-dev-skill`.
 
 ## Agent-specific spec index
 Read this folder's `<agent>-spec.md` (lowercase app name) on the current app's base branch, if present. Judge ownership automatically per `jeffrey-agent-check-skill/references/content-boundaries.md` § Judging agent-specific content.

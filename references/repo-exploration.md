@@ -4,16 +4,16 @@ When exploring **any** user repo—not only during skill authoring—agent shell
 
 ## Typical failure patterns
 
-- Shell: `Get-ChildItem -Recurse`, `find`, or unconstrained file walks over a **plugin root**, **monorepo root**, or trees that include `Intermediate/`, `Binaries/`, `DerivedDataCache/`, `.git`, `node_modules`.
+- Shell: `Get-ChildItem -Recurse`, `find`, or unconstrained file walks over a **plugin root**, **monorepo root**, or trees that include build outputs such as `Binaries/`, `.git`, `node_modules`.
 
 ## Prefer (small scope, named paths)
 
-1. Start from paths the **user named** or from descriptors (`.uplugin`, `*.Build.cs`, `Source/<Module>/`).
+1. Start from paths the **user named** or from descriptors (a plugin manifest, a build file, `Source/<Module>/`).
 2. Use file-finding / search tools with a **directory prefix** (e.g. `Source/MyEditor/Public/MyFeature/`), not the entire plugin or repo root.
 3. Read specific files once located; audit one folder at a time when checking layout or counts.
 4. **Exclude** build artifacts unless the task requires them.
 
-## UE plugin example
+## Plugin example
 
 | Avoid | Prefer |
 |-------|--------|
