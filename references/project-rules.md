@@ -54,7 +54,7 @@ Under `.agents/`, only `.agents/skills/<name>/SKILL.md` is read across agents (c
 | **A — Single hub** | `AGENTS.md` only (or a legacy adapter file only) | Tiny repo, &lt; ~80 lines, no globs yet |
 | **B — Hub + `.mdc`** | `AGENTS.md` + agent-only `.mdc` | Only when agent-only `globs` / `alwaysApply` is really needed |
 | **C — `.mdc` only** | `.mdc` including one `alwaysApply` bootstrap | **Discouraged** (agent-specific hub); migrate to `AGENTS.md` |
-| **D — AGENTS + neutral satellites (recommended)** | `AGENTS.md` (body) + plain `.md` satellites + `.agents/skills/`; optional thin adapter file / agent-specific `.mdc` per §1.0 | Cross-tool + UE/large repos; **migrate legacy adapter file / `.mdc` monoliths here** |
+| **D — AGENTS + neutral satellites (recommended)** | `AGENTS.md` (body) + plain `.md` satellites + `.agents/skills/`; optional thin adapter file / agent-specific `.mdc` per §1.0 | Cross-tool + large repos; **migrate legacy adapter file / `.mdc` monoliths here** |
 
 **Thin hub** lives in **`AGENTS.md` only** (not duplicated in an adapter file or `alwaysApply` `.mdc`):
 
@@ -147,7 +147,7 @@ Write a `.mdc` only after confirming the content cannot be an `AGENTS.md` inline
 
 ### 2.1 Explore the target repo (required)
 
-Read-only, scoped exploration—see **`repo-exploration.md`** for large UE / plugin trees.
+Read-only, scoped exploration—see **`repo-exploration.md`** for large plugin trees.
 
 1. **Existing instructions**: read **`AGENTS.md`**, any adapter file, and list the project `.mdc` rules directory if present; avoid duplicates and contradictions.
 2. **Project docs**: `README`, `docs/`, any `*-map.md` / code map INDEX.
@@ -249,7 +249,7 @@ Agent classifies from the user's request; state one line `Tier: S|M|L` (+ brief 
 | **M** | One feature area | bootstrap + **1** domain skill + code map **one section** |
 | **L** | New tool, cross-module, first time in area | bootstrap + router + workflow skill + code map section |
 
-**Tier discipline:** Use **S** for obvious small fixes (**S** may skip full `jeffrey-ue-dev-skill` unless Build.cs/API changes). Reserve **L** for large/cross-cutting work. Max **2** skills per task.
+**Tier discipline:** Use **S** for obvious small fixes. Reserve **L** for large/cross-cutting work. Max **2** skills per task.
 
 ## Skill trigger table
 
@@ -268,7 +268,7 @@ User may always override with explicit `/skill-name`.
 ## Must not
 
 - Read the **entire** code map every turn.
-- Whole-tree recursive scans on `Plugins/` or `Engine/` (use scoped Glob/Grep).
+- Whole-tree recursive scans on large directories (use scoped Glob/Grep).
 ```
 
 ---
@@ -282,14 +282,14 @@ Rules should contain a **compact trigger table**, not Skill content.
 ```markdown
 | IF | THEN |
 |----|------|
-| Landscape C++ tool in `Plugins/<Plugin>/Landscape*` | `@jeffrey-ue-dev-skill` → `modules/landscape/code-main.md` |
-| PCG node C++ | `@jeffrey-ue-dev-skill` → `modules/pcg/code-main.md` |
+| [Task kind A in `<path>/<feature>*`] | `@<domain>-skill` → `modules/<feature>/code-main.md` |
+| [Task kind B] | `@<other>-skill` → `modules/<feature>/code-main.md` |
 ```
 
 **Bad (in Rule)**
 
 - Pasting `SKILL.md` workflow steps
-- Engine source paths that belong in `ue-*-skill/references/`
+- Source paths that belong in `<domain>-skill/references/`
 - Long tutorials
 
 **Invocation modes** (document in bootstrap rule):
@@ -374,7 +374,7 @@ Project rule files (`AGENTS.md`, `.mdc`, adapter files) are created and updated 
 
 - Classify **S/M/L** before loading skills.
 - Code map INDEX: `docs/code-map.md` — read **one section** per task.
-- Compile before done: per project script or UBT command.
+- Compile before done: per project build script or command.
 - New files → update code map section; no full-map rewrite.
 ```
 
@@ -382,7 +382,7 @@ Project rule files (`AGENTS.md`, `.mdc`, adapter files) are created and updated 
 
 See **`../examples/agent-adapter.md`**.
 
-### 10.3 File-scoped UE plugin rule
+### 10.3 File-scoped plugin rule
 
 ```markdown
 ---
@@ -400,13 +400,13 @@ alwaysApply: false
 
 ## Must not
 
-- Scan entire `Plugins/` or `Engine/` recursively.
+- Scan the entire `Plugins/` tree recursively.
 - Copy engine sample code without aligning to existing <Plugin> modules.
 ```
 
 ### 10.4 Anti-pattern (too long / wrong channel)
 
-Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + pointers only.
+Put multi-step tooling tutorials in **Skills**; keep Rules as triggers + pointers only.
 
 ---
 
