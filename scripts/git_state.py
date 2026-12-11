@@ -28,6 +28,7 @@ MOVES = {
     "NO_UPSTREAM": "branch is not on the remote yet: push it, or judge it first",
     "BEHIND_TRUNK": "does not contain the latest trunk: run the update flow (merge the trunk in on a sync branch, then pull request)",
     "DIRTY": "uncommitted changes: judge them; to park them, commit locally on their own branch first",
+    "EDITING_PROTECTED": "uncommitted edits sit on the trunk or a base branch, which are never edited directly: move them onto a work branch before going on",
 }
 
 
@@ -102,7 +103,7 @@ def check(repo, agent, fetch=True):
     dirty = [l for l in git(repo, "status", "--porcelain")[1].splitlines() if l.strip()]
     r["facts"]["dirty_files"] = len(dirty)
     if dirty:
-        flags.append("DIRTY")
+        flags.append("EDITING_PROTECTED" if branch in {trunk, base} else "DIRTY")
     return r
 
 
