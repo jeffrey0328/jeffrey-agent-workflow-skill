@@ -71,3 +71,11 @@ Right-or-wrong failures observed while using this skill. Each entry: Symptom, Ca
 **Cause**: each reading step was reported as progress, and the writing was left for the next prompt.
 **Do next time**: read only what the edit needs, decide, write, run the check and report in the same turn (see `jeffrey-agent-check-skill` `references/preferences.md` § Working style, One correction, the whole class).
 **Logged**: 2026-12-12
+
+### Landing a fork failed because the GitHub CLI picked the upstream repository
+
+**Applies to**: a repository whose remotes include both a fork `origin` and an `upstream`, landed with `scripts/git_land.py`.
+**Symptom**: `gh pr create` stopped with "No commits between main and the work branch" and blank head and base, although the branch had been pushed.
+**Cause**: with no default repository set, the CLI resolved the pull request against `upstream`.
+**Do next time**: nothing by hand; `scripts/git_land.py` now passes `-R <owner/name of origin>` to every `gh` call (`origin_slug`, with a unit test). Also on such a machine a pre-push hook that runs `bun` needs `BUN_PATH`'s folder on the PATH of that one command.
+**Logged**: 2026-12-12
