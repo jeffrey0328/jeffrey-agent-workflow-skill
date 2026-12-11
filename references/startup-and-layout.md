@@ -11,16 +11,16 @@
 
 Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and skills on it can be hours behind GitHub. On the first turn of every conversation, before relying on any skill or project rule:
 
-1. Bring every checkout you will read or change up to its GitHub branch (`git fetch`, then fast-forward only): the trunk for trunk-resting checkouts, the current agent's base branch for checkouts resting there. The trunk is the normal state when the agent has no spec file in the repository; the base branch exists only where it has one (`references/git-workflow.md` § Git workflow, Default flow). That means this skill, other attached skills, and the project repository.
-2. A project checkout resting on an agent base branch must also contain the latest trunk before any work: after the fetch, `git rev-list --count HEAD..origin/main` is zero. When it is not, run the update flow first — the project's own trunk-update flow when the project's rules define one, otherwise merge the trunk into the base branch (§ Git workflow, "Merging the trunk into a base branch") and push. A trunk-resting checkout is already current after step 1.
-3. Do not fast-forward over uncommitted work or from a task work branch; resting on the trunk or an agent base branch is normal, not a dirty non-default branch. Report exceptions in one sentence and continue.
+1. Run `scripts/git_state.py --agent <current agent app, lowercase name>` for every checkout you will read or change: this skill, other attached skills, and the project repository. It fetches, then reports where the checkout rests against where it belongs, whether it is level with its remote branch, whether it contains the latest trunk, and unfinished work, and prints the move for each flag. A checkout belongs on `<agent>/main` where `origin/<agent>/main` carries `<agent>-spec.md`, otherwise on the trunk (`references/git-workflow.md` § Git workflow, Default flow).
+2. Act on the flags. `BEHIND_REMOTE`: fast-forward only. `BEHIND_TRUNK`: run the update flow first, the project's own trunk-update flow when its rules define one, otherwise merge the trunk into the base branch on a `sync/<agent>-main-trunk-<id>` branch (§ Git workflow, "Merging the trunk into a base branch") and merge that by pull request. `NOT_ON_EXPECTED`, `DETACHED`, `DIRTY`, `UNPUSHED`, `NO_UPSTREAM`, `NO_REPO` and `NO_REMOTE`: § Git workflow, "Before any piece of work".
+3. Do not fast-forward over uncommitted work or from a work branch (`ON_WORK_BRANCH`); report exceptions in one sentence and continue.
 4. If the sync changed this skill or the project's `AGENTS.md`, re-read it before acting.
 
 If the project or environment provides a sync script, run it instead of doing this by hand. It must run before the skill is loaded, so the project's `AGENTS.md` is what triggers it; this section is the reason for it.
 
 Read a skill file only after you have confirmed it is the synced, latest version. Having run the sync is not proof that it worked:
 
-- For each skill checkout, check that `git rev-parse HEAD` equals `origin/` plus the branch it rests on (after the fetch).
+- The script run for the skill checkout reports none of `BEHIND_REMOTE`, `BEHIND_TRUNK` or `NOT_ON_EXPECTED`.
 - Check that `<skills path>/<name>` really points at that checkout.
 - If either check fails, what you would read is a stale copy. Do not treat it as current rules. Fix the sync first, then read.
 
@@ -35,6 +35,7 @@ Read a skill file only after you have confirmed it is the synced, latest version
 | `references/` | `workflow.md`, `conversation-norms.md`, `configuration-updates.md`, `git-workflow.md`, `startup-and-layout.md`, `project-rules.md`, `repo-exploration.md`, `requirements-interview.md`, `chat-workflow.md`, `project-without-board.md`, `agent-shapes.md`, `delegate-new-chat.md`, `external-cli-dispatch.md`, `external-worker.md`, `tier-models.md`, `library-structure.md`, `verification.md`, `corrections.md`, `unattended-runs.md`, `cross-reference.md` (cross-reference map) |
 | `examples/` | [`agent-adapter.md`](../examples/agent-adapter.md) and [`project-rule-bootstrap.mdc`](../examples/project-rule-bootstrap.mdc), selected by `references/project-rules.md` |
 | `memory/` | `pitfalls.md`: experience records (entry fields Symptom, Cause, Do next time); read its `## Distilled` before the work an entry covers, append what a run showed — layout in `jeffrey-agent-check-skill` `references/skill-authoring.md` § Experience records |
+| `scripts/` | `git_state.py` (where a checkout rests, whether it is level with the remote and the trunk, the branch name for new work) and its test `test_git_state.py`; run as § Start of conversation and `references/git-workflow.md` § Git workflow say |
 | `kind.txt` | Rewrite policy: one line `演进` or `底本` |
 | `local.example.md` | Copy to gitignored `local.md` per machine |
 

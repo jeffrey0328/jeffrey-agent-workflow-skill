@@ -16,8 +16,8 @@ A recommended option may be marked with a one-line reason; the user's pick (or t
 
 ## Branch discipline
 
-- **The main chat cuts the branch first.** Before dispatching a task run, the main chat creates/checks out the task branch in the target project, cut from the fresh trunk `origin/main` (naming: `SKILL.md` § Git workflow).
-- **Cutting from a base branch: check it contains the trunk first.** After a fetch, `git merge-base --is-ancestor origin/main HEAD` must succeed; when it fails, run the update flow before cutting (`SKILL.md` § Start of conversation).
+- **The main chat cuts the branch first.** Before dispatching a task run, the main chat creates/checks out the task branch in the target project, cut from the fresh start branch (`origin/<agent>/main` where the project has a base branch, else `origin/main`; `references/git-workflow.md` § Git workflow, Default flow; the name comes from `scripts/git_state.py --branch-name`).
+- **Cutting from a base branch: check it contains the trunk first.** Run `scripts/git_state.py`; `BEHIND_TRUNK` means run the update flow before cutting (`SKILL.md` § Start of conversation).
 - **The prompt names the branch and the limits.** The dispatched prompt states the exact branch name and: commit only on this branch; do not merge; do not push the trunk or `<agent>/main`.
 - **The main chat merges.** After acceptance the main chat performs the merge itself (`SKILL.md` § Pull requests).
 - **Mechanical steps prefer fixed scripts.** Opening the task chat, switching branches, opening the PR and a conflict-free merge preferably run as fixed scripts, not on a model. Only a failing script or a conflict goes to the main chat to judge; no model hand-retries a failed script. A preference, not a check.
