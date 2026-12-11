@@ -129,7 +129,7 @@ When an agent **consumes** project or plugin rules (not when the product auto-in
 - Read an entire multi-section rules file in full by default into context only when the whole file is required. *(prefer Must above)*
 - Author long plugin-specific norms in a dedicated file with a sectioned how-to-read guide; keep root `AGENTS.md` as thin pointers + always-on bootstrap (see **§1.1.1**).
 
-Same rule as Skills: **only needed content enters prompt cache**—see **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Partial read.
+Same rule as Skills: **only needed content enters prompt cache**—see **`jeffrey-agent-check-skill/references/common.md`** § Partial read.
 
 When the user has a **legacy monolithic adapter file**:
 
@@ -212,7 +212,7 @@ Body: concise, actionable bullets and short good/bad examples.
 - Body stay focused (soft cap **&lt; 50 lines** excluding frontmatter); prefer AGENTS §1.1.1 so most short rules never become `.mdc`.
 - **One concern per file**; split when growing.
 - **Actionable** imperatives: Must / Must not / When / Then.
-- **Positive / negative pairing (required):** the single home is `jeffrey-agent-check-skill/references/skill-authoring.md` § Positive / negative norms (applies to Skills and Rules alike); follow it.
+- **Positive / negative pairing (required):** the single home is `jeffrey-agent-check-skill/references/common.md` § Positive / negative norms (applies to Skills and Rules alike); follow it.
 - **Concrete** good/bad snippets where helpful; no vague aspirations.
 - **No narration** that restates what code already says.
 - **English or Chinese**: match the project's human docs unless the user requests otherwise; keep `description` discoverable.
@@ -352,7 +352,7 @@ When the user asks to migrate, or rules already live in a **monolithic adapter f
 
 ## 8.5 Writer model (2026-11-25)
 
-Project rule files (`AGENTS.md`, `.mdc`, adapter files) are created and updated as `host` work (`references/tier-models.md` § Not configured here); the change takes effect only after the user approves it. The content-boundary and language checks in this file and in `jeffrey-agent-check-skill` apply to that writer as to any other.
+Project rule files (`AGENTS.md`, `.mdc`, adapter files) are created and updated as `advanced` work (`references/tier-models.md` § Not configured here); the change takes effect only after the user approves it. The content-boundary and language checks in this file and in `jeffrey-agent-check-skill` apply to that writer as to any other.
 
 ## 9. Updating existing rules
 
@@ -425,7 +425,7 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 - [ ] No Skill body duplication; triggers point to `@skill-name` only.
 - [ ] **`AGENTS.md`** includes tier discipline.
 - [ ] User told: edit **`AGENTS.md`** for short repo-wide rules; satellites for long / path-scoped; **adapter file** for agent-only notes.
-- [ ] **Positive/negative pairing**: every Must not overlaps a Must — **`jeffrey-agent-check-skill/references/skill-authoring.md`** § Positive / negative norms.
+- [ ] **Positive/negative pairing**: every Must not overlaps a Must — **`jeffrey-agent-check-skill/references/common.md`** § Positive / negative norms.
 
 | Topic | File |
 |-------|------|
@@ -436,15 +436,15 @@ Put multi-step UE tooling tutorials in **Skills**; keep Rules as triggers + poin
 
 ## 12. Acceptance and maintenance practices (2026-11-25)
 
-- **Check scripts are read-only to the worker.** The acceptance script is written before implementation (by the `decompose` tier) and locked; a merge fails if the worker's branch changed it.
+- **Check scripts are read-only to the worker.** The acceptance script is written before implementation (by the `advanced` tier, when it plans) and locked; a merge fails if the worker's branch changed it.
 - **A new script must fail first.** Before use, run it against an empty or deliberately wrong implementation; it must fail. A script that passes anything is not a criterion.
-- **Failure classification.** Classify every failed round as code, environment or spec and record the class for the re-dispatch brief. Every round counts toward the two that trigger `fallback`, whatever its class; a round is the executing model changing something and running the check with no pass (`references/tier-models.md` § Fallback). A spec failure is also reported to the host.
-- **Testable but hard may go up early.** A pure-execution task whose acceptance is objectively testable, but whose repeated failures come from implementation difficulty (not from the script), may be re-marked `执行档位：高级` and handled on the `advanced` tier right away, without waiting out the two rounds; tell the user why the mark changed.
+- **Failure classification.** Classify every failed round as code, environment or spec and record the class for the re-dispatch brief. Every round counts toward the two that move the problem up a step of the chain `pure` → `advanced` → `fallback`, whatever its class; a round is the executing model changing something and running the check with no pass (`references/tier-models.md` § Fallback). A spec failure is also reported to the main chat.
+- **Testable but hard may go up early.** A task whose acceptance is objectively testable, but whose repeated failures come from implementation difficulty (not from the script or the Handoff), may be taken over by `advanced` right away, without waiting out the two `pure` rounds; tell the user why.
 - **Verification runs isolated.** Build and test verification runs in a fresh session of its own — clean context, separate from the implementation session it checks; the main chat receives only the result.
 - **Verification artifacts outlive the run.** Recordings, screenshots, diagrams and reports a check produces are kept where the review reads them; a cleanup removes instances and scratch state, never the evidence (`verification.md`).
 - **An exit code of 0 proves nothing about the work.** On every completion notification, before reading the report: `git status --short` on the expected paths (no changes = nothing happened), the log's size/tail (a report vs a bare prompt echo), and grep the log for `usage limit` / `Reconnecting` / `sed: can't read`. Never call a batch done or green until the file changes exist.
 - **Never conclude green from a piped command.** `python check.py 2>&1 | tail -25` reports the exit code of `tail`, always 0. Capture the script's own exit code (`>log 2>&1; echo $?`) and read the summary lines, not the tail.
-- **The host re-runs the acceptance itself; intermittent means unfixed.** A dispatched chat's "N/N passed" is not evidence — the host re-runs the script. When one run is red and another green on identical code, that is a defect to root-cause, not noise to re-roll: demand N consecutive full-suite rounds plus a mutation check (revert the fix and the new assertion must fail deterministically). An assertion that never fails against the old code proves nothing.
+- **The main chat re-runs the acceptance itself; intermittent means unfixed.** A dispatched chat's "N/N passed" is not evidence — the main chat re-runs the script. When one run is red and another green on identical code, that is a defect to root-cause, not noise to re-roll: demand N consecutive full-suite rounds plus a mutation check (revert the fix and the new assertion must fail deterministically). An assertion that never fails against the old code proves nothing.
 - **Runtime status claims need hard evidence.** Before telling the user a detached runner is alive/dead/done, gather at least two of: process creation-time + CPU-time delta over a few seconds; session/state files; on-disk effects (diff, commits, PR list). UI task panels do not show detached CLI jobs; print-mode logs stay empty until exit. Report evidence, not inference; verify before stopping a job too.
 - **Regression is cumulative.** Each task's acceptance script joins the project's full suite; the full suite runs before every merge.
 - **Accepted work is frozen on re-split.** A re-decomposition touches only not-yet-started tasks; accepted tasks reopen only when explicitly marked invalid; the re-split ships as an old-versus-new diff for the user to confirm before it takes effect.

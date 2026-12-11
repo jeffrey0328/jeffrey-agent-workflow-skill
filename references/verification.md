@@ -7,6 +7,7 @@ Read this when a task needs proof that it works, when a project has no scripted 
 | Deciding what counts as proof for a task | § Prove the real artifact |
 | A project has a runnable surface and no way to drive it | § Project verification skill |
 | A review is about to start | § Review reads evidence |
+| A finished change the user can see or operate and will accept by watching it | § Demo video for acceptance |
 | Tests cannot reach the case that breaks a promise | § Formal verification |
 | A decision or a review is contested | § Second opinion |
 
@@ -42,6 +43,19 @@ Run the generated skill's own instructions end to end once: launch, doctor, driv
 ## Review reads evidence (2026-12-07)
 
 A review reads the verification artifacts — recording, screenshot, diagram, report — rather than the diff alone; the diff stays for what artifacts cannot show. For visual or interactive work the artifacts are the primary review material, and the acceptance verdict is given on them.
+
+## Demo video for acceptance (2026-12-11)
+
+A finished change the user can see or operate (a UI, a desktop app, a web page) is accepted on a video of it running. For visual or interactive work the artifacts are the primary review material (§ Review reads evidence), and a video shows the whole flow where a screenshot shows one moment. This section owns when to record and what the video must be; the tools, scripts and the recording procedure are in `jeffrey-agent-toolbox-skill` (`references/desktop-app-recording.md` for a desktop app, `references/browser-capture.md` for a web page).
+
+1. **Prove the change first** (§ Prove the real artifact): the project's checks and the real-artifact run pass. A video of an unproven change is not acceptance material.
+2. **Record the artifact the user will run:** the built or unpacked app with the change, not a dev server, started from a clean copy that holds only committed work, so the video shows the branch and not another session's unfinished edits. Create the copy only where `references/git-workflow.md` § Git workflow allows a worktree: with the user's agreement, inside the project folder. When the working tree holds another session's uncommitted changes and no clean copy is allowed, say so and ask before recording from that tree.
+3. **Isolate it.** Use a throw-away profile and data folder, so the video never shows or touches the user's installed app, background service, sign-in or data. Publishing and installing are the user's step after the review; do neither. A debugging port or any other change made only so the recording can run exists in the throw-away copy alone and never reaches a commit or a push.
+4. **Write the story before recording:** the start state, each action, the result; one caption per action in the user's language; the result held long enough to read. Decide it yourself; ask the user only for what the repository cannot show.
+5. **Record with the toolbox procedure.**
+6. **Read the video yourself before sending it.** Extract frames at the start, at each step and at the end, and read every one: only the app is on screen, no other window and nothing private; the result each caption promises is visible, including content a native view draws.
+7. **Hand it over:** the absolute path, and in plain words what the video shows and what it cannot show (the real frame rate, content that did not load). Wait for the user's verdict before installing or publishing.
+8. **Clean up what the run created:** processes you started, by process id; the clean copy; caches; extracted frames. Keep the video. Ask the user before deleting any other temporary file (`references/git-workflow.md` § Git workflow).
 
 ## Formal verification (2026-12-07)
 
