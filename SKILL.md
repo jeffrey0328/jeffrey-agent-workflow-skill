@@ -73,7 +73,7 @@ Project split: [stages, feedback and judgment](references/workflow.md). No split
 | New chat for pure execution or a Stride task | `references/delegate-new-chat.md` |
 | Run a task via an external CLI | `references/external-cli-dispatch.md` |
 | Prove a change on the real artifact, a project's verification skill and feature map, review by artifacts, a demo video for the user's acceptance, formal verification | `references/verification.md` |
-| A correction repeats, making a recurring mistake impossible, the rule↔enforcement table, when to run the de-prose audit | `references/corrections.md` |
+| The user points out a mistake, a correction repeats, making a recurring mistake impossible, the rule↔enforcement table, when to run the de-prose audit | `references/corrections.md` |
 | Work that runs while the user is away, the unattended contract and decision log, event-driven automation | `references/unattended-runs.md` |
 | Create or edit a skill and its companions | `/jeffrey-agent-check-skill` |
 

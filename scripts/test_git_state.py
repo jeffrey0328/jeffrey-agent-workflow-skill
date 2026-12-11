@@ -53,7 +53,7 @@ class GitState(unittest.TestCase):
     def test_dirty_and_unpushed(self):
         with open(os.path.join(self.work, "b.txt"), "w") as f:
             f.write("y")
-        self.assertEqual(self.flags(), ["DIRTY"])
+        self.assertEqual(self.flags(), ["EDITING_PROTECTED"])
         run(self.work, "add", "-A")
         run(self.work, "commit", "-q", "-m", "b")
         self.assertEqual(self.flags(), ["UNPUSHED"])
@@ -85,6 +85,14 @@ class GitState(unittest.TestCase):
         run(self.work, "push", "-q", "origin", "main")
         run(self.work, "checkout", "-q", "opencode/main")
         self.assertEqual(self.flags(), ["BEHIND_TRUNK"])
+
+    def test_dirty_on_a_work_branch_is_only_dirty(self):
+        run(self.work, "checkout", "-q", "-b", "opencode/thing-abcd")
+        with open(os.path.join(self.work, "b.txt"), "w") as f:
+            f.write("y")
+        flags = self.flags()
+        self.assertIn("DIRTY", flags)
+        self.assertNotIn("EDITING_PROTECTED", flags)
 
     def test_work_branch_and_name(self):
         run(self.work, "checkout", "-q", "-b", "opencode/thing-abcd")
