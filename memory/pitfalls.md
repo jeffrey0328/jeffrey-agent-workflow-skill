@@ -47,3 +47,27 @@ Right-or-wrong failures observed while using this skill. Each entry: Symptom, Ca
 **Cause**: the Default flow existed only as prose, so each landing was rebuilt from it.
 **Do next time**: use `scripts/git_land.py` (`--dry-run` first); turned into steps in `references/git-workflow.md` § Git workflow.
 **Logged**: 2026-12-11
+
+### Submitted a task for human review and did not hang the watcher
+
+**Applies to**: any project run on the task board where a task stops at `awaiting_human`.
+**Symptom**: the user clicked pass on the task page and nothing woke the conversation; the agent only found the accepted task much later through `pull_events`, when the user asked about the callback.
+**Cause**: the rule existed in the board skill (hang the watcher after submit, seed the cursor first) but is four manual steps, so it was skipped after each submit.
+**Do next time**: in the same step as `submit_task` for a human-review task, seed the cursor with `pull_events` and start `stride watch` as a background command; a later submit re-hangs it, because the previous one exits on the agent's own write. The board skill (`stride-workbench`) is vendored from the Stride repository: a helper that does the four steps in one command belongs there, not in this skill.
+**Logged**: 2026-12-12
+
+### A file read ran in the same parallel block as the copy it depended on
+
+**Applies to**: registering a file as a board output, or any step that reads what an earlier command in the same block produces.
+**Symptom**: the decision record registered on the board was a 404 error page of 460 characters, and the task was submitted with it.
+**Cause**: the copy into the served folder and the fetch that read it were issued together, so the fetch ran first; nothing checked what was registered.
+**Do next time**: run a dependent read in its own step after the write; refuse to register when the read does not start with the expected heading; after registering, read the output back and compare its size and first line before submitting.
+**Logged**: 2026-12-12
+
+### Stopped at the read-only part of the user's request
+
+**Applies to**: any turn where the user asks to judge, check or review something.
+**Symptom**: after the user asked whether a lesson belongs in a skill, the turn read four reference files and ended with no change; the user asked again and then lost patience.
+**Cause**: each reading step was reported as progress, and the writing was left for the next prompt.
+**Do next time**: read only what the edit needs, decide, write, run the check and report in the same turn (see `jeffrey-agent-check-skill` `references/preferences.md` § Working style, One correction, the whole class).
+**Logged**: 2026-12-12
