@@ -1,3 +1,5 @@
+# DEVLOG
+
 ## 2026-12-11 23:50 +08
 - 改了什么：新增模型档位检查脚本 `scripts/tier_check.py`（附测试 `scripts/test_tier_check.py`），把 `references/tier-models.md` 派单前四道检查原文照搬成命令：C1 全局文件存在、四个键（advanced、pure、design、fallback）不多不少，缺键、未知键（含旧的 `host`、`decompose`）都报必须修复；C2 每个值合法（有模型名、run 是 agent 或 cli、cli 字段只在 run 为 cli 时出现且是 agent／claude／codex 之一、advanced 只能 run: agent、只有 pure 可以是列表、不许有注释或版本键）；C3 给了 `--project` 时检查项目覆盖文件：键必须是全局键的子集、值不能与全局相同，文件不存在不算错，只报「项目跟随全局文件」并在 JSON 里写 `override.exists=false`；C4 模型名里不许出现 `byok:`、UUID、`sk-`、`token`，给了 `--pool` 时每个 run: agent 的模型（含 advanced）都必须在 agent 自己的模型池里，没给就提示一条「模型名未对照池检查」。脚本只读不写，档位的值永远是用户自己的选择；有必须修复项时退出码为 1，`--json` 输出固定结构。`tier-models.md` 的派单前检查一节、开场同步一节（项目还要跑这个脚本看档位是否已设置、项目有没有覆盖文件）、Layout 表、关联记录和中英文介绍同步。
 - 为何：用户要求项目检查要覆盖「当前 agent 里每个档位的模型有没有设置、项目有没有覆盖文件」，而这四道检查原来只有文字，靠主对话自觉去查。
@@ -53,8 +55,6 @@
 - 为何：用户要求在这条重写分支上继续写新内容之前，先把主干上别的应用新增的改动并进来，避免之后冲突。
 - 涉及：`references/startup-and-layout.md`、`references/git-workflow.md`、`references/conversation-norms.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`（主干两句自动合入）、`DEVLOG.md`；无 `##` 标题改动，两份说明页无需另改。
 
-# DEVLOG
-
 ## 2026-12-10 10:31 +08
 - 改了什么：对话开头同步加一步「落后主干检查」：项目检出停在基线分支的，抓取后数落后主干的提交数（`git rev-list --count HEAD..origin/main`），不为零就先走更新流程再干活——项目规则定了自己的更新流程按项目的，没定就把主干直接合进基线分支（沿用既有的合并步骤）再推送；Git 规矩里「基线落后主干是正常的」改写为「任务之间允许落后、干活前必须已含最新主干」；外部派单的分支纪律补上从基线切分支前的含主干检查（原先主文件引用该检查但那节没写）；两份 README 的同步条与 Git 条同步。
 - 为何：用户 2026-12-10 裁定：干活前至少保证不落后于主干，落后先走更新流程；大部分项目可直接把主干合进基线分支，有些项目有自己的特定流程。
@@ -84,6 +84,11 @@
 - 改了什么：入口保留首次加载规则、按情境跳转和全局命令；主流程、对话规范、配置维护、版本管理、启动与目录正文分层，保留所有旧标题并核对跳转和关联记录。
 - 为何：用户要求精简入口，并以含开工前未提交改动的原始底稿逐节复核，保留原规则、默认行为、旧引用和例外。
 - 涉及：`SKILL.md`、`references/workflow.md`、`references/conversation-norms.md`、`references/configuration-updates.md`、`references/git-workflow.md`、`references/startup-and-layout.md`、`references/cross-reference.md`、`DEVLOG.md`；功能与使用方式未变，两份 README 经检查无需修改。
+
+## 2026-12-03 23:58 +08
+- 改了什么：「记忆更新」一节的告知规则改为「写入前先问、写完必告知」：任何新增、修改、删除记忆（含索引行、用户画像更新，含用户亲口要求记住或忘记的）先用问题卡片给用户看范围、改动和理由，同意后才写；画像自动维护改为当回合提出更新、走同一道门；外部安装流程记进记忆的两处注明同样过门；两份 README 的功能介绍同步。门槛细则在检查技能的 `references/memory-norms.md` § Write。
+- 为何：用户 2026-12-03 明确「以后写入记忆前必须问我」，适用所有写入；本技能原来的「就地更新并通告」与之冲突。
+- 涉及：`SKILL.md`、两份 README、`DEVLOG.md`；关联记录无文件或小节增删，未改。
 
 ## 2026-12-03 20:13 +08
 - 改了什么：检查技能重组后，本仓指向它的指针改到新家。`SKILL.md` § Updating skills 与 `AGENTS.md` 的技能规范指针改为「common.md（共用规范）+ skill-authoring.md（技能形状）」；`references/project-rules.md` 三处（局部读取、肯定否定配对正文、完成清单）改指 common.md 对应节；`references/external-cli-dispatch.md` 的命名豁免指针改指 common.md § Agent-app names；`references/cross-reference.md` 两处被引／引用行同步。
@@ -120,16 +125,6 @@
 - 为何：用户 2026-12-03 重申其 2026-11-17 定的方向「做完通过合并进主干，再 cherry-pick 到应用主干」。2026-11-21 提交 `6731a7b` 曾把方向翻成「先合基线、主干经 cherry-pick 收 squash」，当时日志称之为「纠正」，查无用户拍板记录；按用户裁定恢复原方向。
 - 涉及：`SKILL.md`（Git workflow、Pull requests）、`references/external-cli-dispatch.md`（Branch discipline）、`README.md`、`README-EN.md`、`DEVLOG.md`；关联记录无文件或小节增删，未改。应用专属 spec 里覆盖文件读法的表述在应用基线分支另行同步。
 
-## 2026-12-03 23:58 +08
-- 改了什么：「记忆更新」一节的告知规则改为「写入前先问、写完必告知」：任何新增、修改、删除记忆（含索引行、用户画像更新，含用户亲口要求记住或忘记的）先用问题卡片给用户看范围、改动和理由，同意后才写；画像自动维护改为当回合提出更新、走同一道门；外部安装流程记进记忆的两处注明同样过门；两份 README 的功能介绍同步。门槛细则在检查技能的 `references/memory-norms.md` § Write。
-- 为何：用户 2026-12-03 明确「以后写入记忆前必须问我」，适用所有写入；本技能原来的「就地更新并通告」与之冲突。
-- 涉及：`SKILL.md`、两份 README、`DEVLOG.md`；关联记录无文件或小节增删，未改。
-
-## 2026-12-01 10:28 +08
-- 改了什么：升级兜底的计数改了两处。①一轮的定义写明：执行的模型改了东西并跑了验收（没有脚本就跑测试）没通过，才算一轮；只查原因没改动、主对话或用户再看一眼结果，都不算。②取消「只有代码类失败才计数」：不论原因是代码、环境还是规格，改两轮都没过就在新对话里交给兜底模型，原因分类只写进重派简报，告诉兜底模型往哪查。「兜底再失败两轮就停下来交给用户」不变。
-- 为何：用户 2026-12-01 明确「任何形式的修改两次之后还改不好就要让兜底来改」，并纠正计数口径是「执行的模型改了两次、两次测试都没过」，不是主对话看了两次。此前的写法把环境类失败排除在外，间歇性故障会一直留在原模型上反复查。
-- 涉及：`references/tier-models.md`（兜底一节）、`references/project-rules.md`（验收与维护实践）、`references/project-without-board.md`、`references/agent-shapes.md`、`README.md`、`README-EN.md`、`DEVLOG.md`。
-
 ## 2026-12-01 22:10 +08
 - 改了什么：「向用户提问」一节新增一条：凡能带预设选项的问题，包括一轮回复结尾顺手问的「要不要……」，一律发提问卡片，不许写成普通文字问句；回复结束前先检查有没有这类问题，同一轮里把所有待定的事合成一轮卡片。原文里只写了 `AskQuestion` 这个工具名，改成「各应用的工具名写在该应用的规格文件里」；Qoder 规格文件新增「Question cards」一节，写明本应用用 `AskUserQuestion`。
 - 为何：用户 2026-12-01 指出已经说过无数遍，能给预设答案的问题要发卡片，而我在回复结尾用普通文字问了「要不要一起清掉」。查原文发现两处缺口：工具名与本应用不一致、没覆盖回合结尾的顺手一问。
@@ -160,6 +155,11 @@
 - 为何：用户 2026-12-01 举例，问工作流程里有没有某条规定时就应该调用本技能。原描述只写了对话开头加载，对话中途或压缩之后被问到时不会再触发。
 - 涉及：`SKILL.md`、`DEVLOG.md`；正文未动，两份 README 描述的是使用方式，触发情形没有变化到需要改。
 
+## 2026-12-01 10:28 +08
+- 改了什么：升级兜底的计数改了两处。①一轮的定义写明：执行的模型改了东西并跑了验收（没有脚本就跑测试）没通过，才算一轮；只查原因没改动、主对话或用户再看一眼结果，都不算。②取消「只有代码类失败才计数」：不论原因是代码、环境还是规格，改两轮都没过就在新对话里交给兜底模型，原因分类只写进重派简报，告诉兜底模型往哪查。「兜底再失败两轮就停下来交给用户」不变。
+- 为何：用户 2026-12-01 明确「任何形式的修改两次之后还改不好就要让兜底来改」，并纠正计数口径是「执行的模型改了两次、两次测试都没过」，不是主对话看了两次。此前的写法把环境类失败排除在外，间歇性故障会一直留在原模型上反复查。
+- 涉及：`references/tier-models.md`（兜底一节）、`references/project-rules.md`（验收与维护实践）、`references/project-without-board.md`、`references/agent-shapes.md`、`README.md`、`README-EN.md`、`DEVLOG.md`。
+
 ## 2026-11-30 13:10 +08
 - 改了什么：写 skill、写记忆、写项目规则不再按「当前对话是不是调度档模型」来决定谁写。改成：这是调度档的活，当前对话本身在做调度就直接写，不是就可以新开对话（用调度档的模型）来写；从不判断当前对话是什么模型。同步删掉 `references/tier-models.md` 里「对话模型与调度档配置不一致就提醒一次」那条，改为明说档位模型只决定要新开的对话或子代理用什么模型。涉及 `SKILL.md` 的两条写入者规则、`references/tier-models.md` 两处、`references/project-rules.md` 一处、两份 README 的对应描述。
 - 为何：用户 2026-11-30 澄清：档位只用来在新开对话和开子代理时选模型，对话里不需要判断当前是什么模型，也不需要随时换。
@@ -175,6 +175,16 @@
 - 为何：该节已于 2026-11-29 改成 agent 直接推送，这四处还留着旧说法，互相矛盾；用户 2026-11-29 决定直接删掉旧的「先问」。
 - 涉及：`SKILL.md`、`AGENTS.md`、`references/delegate-new-chat.md`、`references/tier-models.md`、`DEVLOG.md`；无 `##` 标题改动。
 
+## 2026-11-29 18:20 +08
+- 改了什么：`references/tier-models.md` 去掉「原来的返工档已删除」和「此前记忆用高级档、规则与技能用顶级模型走命令行」两处历史说明，现行规则原样保留。
+- 为何：用户 2026-11-29 裁定：「某天从哪里迁来、以前是什么」这类历史句可以删，历史归更新日志。
+- 涉及：`references/tier-models.md`、`DEVLOG.md`。
+
+## 2026-11-29 18:00 +08
+- 改了什么：`references/external-cli-dispatch.md` 删掉整节「费用政策」（订阅金额、取消时间、预付额度、价格比例），并去掉模型键那条里指向它的半句；`references/cross-reference.md` 里指向该节的两处同步删除。外部派单文档只保留怎么派单、什么情况下用哪种外部命令行。额度用完后的充值与等待流程不动。
+- 为何：用户 2026-11-29 裁定：订阅金额、取消时间这类账号信息可以删，外部派单只需要写怎么派、什么情况用，这是工作流程。
+- 涉及：`references/external-cli-dispatch.md`、`references/cross-reference.md`、`DEVLOG.md`；未改任何被引的标题。
+
 ## 2026-11-29 17:40 +08
 - 改了什么：总说明、说明文件、两份 README、更新日志、应用规格和参考文件里仍指用户的「他、他的、him、his、himself」改成中性写法（英文用 they/their/themselves，容易歧义处直接写 the user；中文写「用户」「用户的」），约一百七十处。
 - 为何：用户 2026-11-29 要求改成中性写法。
@@ -184,6 +194,11 @@
 - 改了什么：全文去掉人名：总说明、说明文件、两份 README、更新日志、应用规格和参考文件里指代使用者的人名改成「用户」（英文 the user），日期署名只留日期，没有日期的名字标记去掉；总说明里带人名的那一节标题改名为「Asking the user」，各参考文件和关联记录里引用它的地方同步。技能文件夹名、仓库名、网址等标识符不动。
 - 为何：用户 2026-11-29 要求所有技能和配置里不写用户本人或其他人的名字。
 - 涉及：`SKILL.md`、`AGENTS.md`、`README.md`、`README-EN.md`、`DEVLOG.md`、`qoder-spec.md`、`memory/pitfalls.md`、`references/` 下九个文件、`references/cross-reference.md`；被引的 `##` 标题只有带人名的那一节改名，引用已同步；`kind.txt` 不变。
+
+## 2026-11-29 17:00 +08
+- 改了什么：把混在步骤里的经验剥出来。`SKILL.md` § Start of conversation 去掉「2026-11-14 实测新虚拟机缺 PR」的括号和「2026-11-15 真实案例」一条，三步和检查步骤原样保留；§ Git workflow 去掉「取代 2026-11-26 例外」的历史句，规则本身不变。`references/external-cli-dispatch.md`：代理一节去掉「重试约 1 小时 45 分后正常结束」的括号；「沙箱与 Gradle」一条由实测叙述改写成三步（用完全访问沙箱启动并保留代理环境、加重跑参数、启动失败先按第一步重启再报失败）。`references/repo-exploration.md` 去掉「用户看到智能体卡住」的症状叙述，改成「递归列目录前先指明目录」的约束。被剥出的两件事（旧快照被当成现行规则、代理没开导致的假死）记进新建的 `memory/pitfalls.md`，每条写明症状、原因、下次怎么做，并指回仍在原处的步骤；§ Layout 加 `memory/` 一行，关联记录加对应一节。
+- 为何：用户 2026-11-29 裁定经验只有能写成「做一件事的有序步骤」才进 skill 内容，并要求把现有 skill 里混在一起的部分理出来，且不能改到不能用。
+- 涉及：`SKILL.md`、`references/external-cli-dispatch.md`、`references/repo-exploration.md`、`references/cross-reference.md`、`memory/pitfalls.md`（新）、`DEVLOG.md`；未改任何被引的 `##` 标题。「费用政策」一节含订阅与价格等账号信息，是否拆分待用户裁定，本次未动。
 
 ## 2026-11-29 16:50 +08
 - 改了什么：还原上一轮对项目规则「启动模板」的删除：`references/project-rules.md` 的 §4 模板（八步启动顺序、小中大三档、技能触发表、不许做清单）、§5 的示例行、§6 代码地图指针、§10.1 最小示例、完成清单里的档位一条、归属表里的措辞都恢复原样；`examples/project-rule-bootstrap.mdc` 恢复，`SKILL.md` 目录表和 `references/cross-reference.md` 同步恢复。
@@ -210,21 +225,6 @@
 - 为何：用户 2026-11-29 裁定设计相关只保留品味技能，另外两套试过不好用并停用。
 - 涉及：SKILL.md、README.md、README-EN.md、DEVLOG.md。
 
-## 2026-11-29 18:20 +08
-- 改了什么：`references/tier-models.md` 去掉「原来的返工档已删除」和「此前记忆用高级档、规则与技能用顶级模型走命令行」两处历史说明，现行规则原样保留。
-- 为何：用户 2026-11-29 裁定：「某天从哪里迁来、以前是什么」这类历史句可以删，历史归更新日志。
-- 涉及：`references/tier-models.md`、`DEVLOG.md`。
-
-## 2026-11-29 18:00 +08
-- 改了什么：`references/external-cli-dispatch.md` 删掉整节「费用政策」（订阅金额、取消时间、预付额度、价格比例），并去掉模型键那条里指向它的半句；`references/cross-reference.md` 里指向该节的两处同步删除。外部派单文档只保留怎么派单、什么情况下用哪种外部命令行。额度用完后的充值与等待流程不动。
-- 为何：用户 2026-11-29 裁定：订阅金额、取消时间这类账号信息可以删，外部派单只需要写怎么派、什么情况用，这是工作流程。
-- 涉及：`references/external-cli-dispatch.md`、`references/cross-reference.md`、`DEVLOG.md`；未改任何被引的标题。
-
-## 2026-11-29 17:00 +08
-- 改了什么：把混在步骤里的经验剥出来。`SKILL.md` § Start of conversation 去掉「2026-11-14 实测新虚拟机缺 PR」的括号和「2026-11-15 真实案例」一条，三步和检查步骤原样保留；§ Git workflow 去掉「取代 2026-11-26 例外」的历史句，规则本身不变。`references/external-cli-dispatch.md`：代理一节去掉「重试约 1 小时 45 分后正常结束」的括号；「沙箱与 Gradle」一条由实测叙述改写成三步（用完全访问沙箱启动并保留代理环境、加重跑参数、启动失败先按第一步重启再报失败）。`references/repo-exploration.md` 去掉「用户看到智能体卡住」的症状叙述，改成「递归列目录前先指明目录」的约束。被剥出的两件事（旧快照被当成现行规则、代理没开导致的假死）记进新建的 `memory/pitfalls.md`，每条写明症状、原因、下次怎么做，并指回仍在原处的步骤；§ Layout 加 `memory/` 一行，关联记录加对应一节。
-- 为何：用户 2026-11-29 裁定经验只有能写成「做一件事的有序步骤」才进 skill 内容，并要求把现有 skill 里混在一起的部分理出来，且不能改到不能用。
-- 涉及：`SKILL.md`、`references/external-cli-dispatch.md`、`references/repo-exploration.md`、`references/cross-reference.md`、`memory/pitfalls.md`（新）、`DEVLOG.md`；未改任何被引的 `##` 标题。「费用政策」一节含订阅与价格等账号信息，是否拆分待用户裁定，本次未动。
-
 ## 2026-11-29 15:00 +08
 - 改了什么：`SKILL.md` § Updating skills 就地改写：agent 配置类仓库（skill 仓库、skills 总库、个人配置库）改完后，检查通过、隐私扫描干净、没有需要用户决定的内容时，agent 自己提交、合并、推送，事后告诉用户改了什么，拿不准才问；强推和改写历史不在许可内；其他仓库仍然先问；新建缺失的仓库仍然先问。§ Pull requests 表加一行对应，并在要点里加一条「事后一句话告知」，「其他」一行去掉 skill 修改。两份 README 同步。
 - 为何：用户 2026-11-29 补充：agent 配置相关仓库的合并，没有需要用户决定的内容就直接合并，不必每次都问，拿不准才问。
@@ -235,16 +235,6 @@
 - 为何：用户 2026-11-29 理清工作流程 skill 与产品开发 skill 的边界：无论做产品还是别的事，都希望由模型主动发起提问流程来挖掘用户想要的具体内容，这一流程放在工作流程 skill 更合适；产品 skill 只留产品特有的话题。
 - 涉及：`references/requirements-interview.md`（新）、`SKILL.md`、`README.md`、`README-EN.md`、`references/cross-reference.md`、`DEVLOG.md`（本条）；`qoder-spec.md`、`kind.txt` 不变。
 
-## 2026-11-28 13:30 +08
-- 改了什么：`SKILL.md` § Git workflow 第一条就地改写，取代 2026-11-26 的例外：不另开工作树，更不在项目文件夹外面建；派单前由宿主自己把项目文件夹切到任务分支，并核对任务引用的设计依据已在该分支上，不让对话去切分支或换地方干活；项目文件夹里有不是宿主做的未提交改动、或分支对不上时，宿主停下来问用户，不绕开；只有用户在该对话里同意才可开工作树，且只能开在项目文件夹里，合并后删掉。两份说明页 Git 条同步。
-- 为何：用户 2026-11-28 批评任务 353 派发：项目目录有他人未提交改动时，宿主没问就自作主张在项目外建了工作树，并让对话去那里干活；用户定下：派对话之前就该切好分支，有改动先问用户，工作树不许建在项目以外。
-- 涉及：`SKILL.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；`references/` 里没有提到工作树，不改；`qoder-spec.md` 与 `references/cross-reference.md` 不改；kind.txt 不变。
-
-## 2026-11-28 13:15 +08
-- 改了什么：① `SKILL.md` 在「Asking the user」之前新增一节「Suspended content」：规则、章节或记忆条目被标成「不生效」后一律不再遵循，视同不存在，也不得拿它当拒绝、推迟或提问的理由；标记只能由用户说「生效」来解除，解除时删掉标记行；agent 不得自行加标或去标；节末登记当前被停用的项。② `qoder-spec.md` § Dispatch window 开头加「不生效」标记行，白天晚上的派发窗口（含领任务前查时钟）暂停，直到用户说恢复。
-- 为何：用户 2026-11-28 要求先把白天晚上的派发窗口标为不生效，并立下约定：所有标了不生效的内容都不再遵循，直到标记去掉。
-- 涉及：`SKILL.md`（新增一节）、`qoder-spec.md`（§ Dispatch window 标记行）、`DEVLOG.md`（本条）；`references/cross-reference.md` 无标题改名，不改；两份说明页暂不动；kind.txt 不变。
-
 ## 2026-11-28 21:10 +08
 - 改了什么：档位由七个改为六个，取消小重拆档：① `references/tier-models.md`：档位表删小重拆一行，「推荐①」列改为「起点建议」并改成当前取值；取值由「池内显示名或命令行引用」两种写法，改为统一对象，含 `model`、`run`（`agent` 应用直接用／`cli` 外部命令行，后者为备选路径）、`cli` 三个字段，一档只写一种方式、用不了就停下问用户、不自动切换；纯执行候选全用不了、升级兜底连续失败两轮，都停下交用户决定；删去「拆解档与执行档用不同模型家族」的建议；预检 C2、C4、新项目询问、档位数同步改为六档。② 写记忆、写 skill、写项目规则都由调度档（`host`）的模型承担，改动在 `SKILL.md`（Skill writer、Memory writer）、`references/project-rules.md`、`references/tier-models.md`（Not configured here）。③ 没有任务描述的独立活儿：用户仍会说明要求，宿主据此加提问判档，出卡跟用户确认后才开工；纯执行遇到要判断的事退回宿主；设计类任务里生成图归设计出图档，用代码还原和做 HTML 或其他设计页面归高级档，改动在 `references/chat-workflow.md`、`references/tier-models.md`。④ `qoder-spec.md` 把「命令行引用」一条改为按 `run` 字段区分 `agent` 与 `cli` 两种派发；`references/agent-shapes.md`、`references/cross-reference.md`、`references/project-without-board.md`、`SKILL.md` 路由表、`README.md`、`README-EN.md` 中的档位数、小重拆和相关描述同步。
 - 为何：用户 2026-11-28 重配全部档位：Claude 模型已在应用模型池里，直接按池内名字用，外部命令行降为备选路径；主对话自己判档并先跟用户确认，小重拆没有用处；写记忆和 skill 统一用调度档模型；用户不要「不同家族」这类建议出现在配置里。配套的 `~/.qoder-cn/tier-models.json` 已按新写法改好。
@@ -254,6 +244,16 @@
 - 改了什么：`SKILL.md` 在 § Git workflow 与 § Pull requests 之间新增一节「Privacy in committed content」：机器本地值（带用户名的绝对路径、设备序列号、IP、账号或会话号、令牌、密钥、手机号、邮箱）不进入提交，改放 git 忽略的 `local.md` 并提交 `local.example.md` 占位模板；提交前扫描暂存区、推送前扫描未推送提交；已进入远程历史的值需用户批准才改写历史；密钥类文件不提交、取消跟踪并提出轮换。
 - 为何：用户 2026-11-28 要求涉及隐私的问题由 agent 主动发现并给出方案，不再等用户提醒。这次发现的问题是：手机序列号与 adb 绝对路径已进入远程历史，`settings.json` 含明文密钥却被跟踪。
 - 涉及：`SKILL.md`（新增一节）、`DEVLOG.md`（本条）。
+
+## 2026-11-28 13:30 +08
+- 改了什么：`SKILL.md` § Git workflow 第一条就地改写，取代 2026-11-26 的例外：不另开工作树，更不在项目文件夹外面建；派单前由宿主自己把项目文件夹切到任务分支，并核对任务引用的设计依据已在该分支上，不让对话去切分支或换地方干活；项目文件夹里有不是宿主做的未提交改动、或分支对不上时，宿主停下来问用户，不绕开；只有用户在该对话里同意才可开工作树，且只能开在项目文件夹里，合并后删掉。两份说明页 Git 条同步。
+- 为何：用户 2026-11-28 批评任务 353 派发：项目目录有他人未提交改动时，宿主没问就自作主张在项目外建了工作树，并让对话去那里干活；用户定下：派对话之前就该切好分支，有改动先问用户，工作树不许建在项目以外。
+- 涉及：`SKILL.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；`references/` 里没有提到工作树，不改；`qoder-spec.md` 与 `references/cross-reference.md` 不改；kind.txt 不变。
+
+## 2026-11-28 13:15 +08
+- 改了什么：① `SKILL.md` 在「Asking the user」之前新增一节「Suspended content」：规则、章节或记忆条目被标成「不生效」后一律不再遵循，视同不存在，也不得拿它当拒绝、推迟或提问的理由；标记只能由用户说「生效」来解除，解除时删掉标记行；agent 不得自行加标或去标；节末登记当前被停用的项。② `qoder-spec.md` § Dispatch window 开头加「不生效」标记行，白天晚上的派发窗口（含领任务前查时钟）暂停，直到用户说恢复。
+- 为何：用户 2026-11-28 要求先把白天晚上的派发窗口标为不生效，并立下约定：所有标了不生效的内容都不再遵循，直到标记去掉。
+- 涉及：`SKILL.md`（新增一节）、`qoder-spec.md`（§ Dispatch window 标记行）、`DEVLOG.md`（本条）；`references/cross-reference.md` 无标题改名，不改；两份说明页暂不动；kind.txt 不变。
 
 ## 2026-11-27 14:34 +08
 - 改了什么：① `SKILL.md` § Pull requests 的回调一条改写：任务台的 `task.accepted` 事件不论经可选的推送回调送达，还是经 `pull_events` / `stride watch` 拉取获得，被唤醒的 agent 都立即合并该合并请求，再按项目自己的派发步骤走；「没有项目过滤」一句收窄为推送回调可能不带项目过滤（`project_id` 为空属正常），先核对任务是否属于当前项目的做法不变。② 两份说明页「合并请求不在 GitHub 上审」一条同步：中文页把「含回调」改为验收事件可推送送达也可拉取获得，英文页改为任务台 `task.accepted` 事件经推送或拉取到达时合并，其余文字不动。③ `references/project-without-board.md` 一级标题由「Project work without the 任务台」改为「Project work without the task board」，正文不动。
@@ -365,6 +365,11 @@
 - 为何：用户 2026-11-25 指示：codex 额度用尽了按照提示的时间之后再继续；补充：提示时间大于 5 小时再问我用 cursor 还是 claudecode 还是直接当前 agent 对话完成。
 - 涉及：`references/external-cli-dispatch.md`、`DEVLOG.md`（本条）；无文件/被引标题增删，cross-reference 不变；README 功能条为概述不逐条列规则，无需改；kind.txt 不变。
 
+## 2026-11-24 14:08 +08
+- 改了什么：agent 面向文件标题与正文英文化（仅语言转换，零语义／规则改动，文件名不改）。`references/cross-reference.md` 标题「# 关联记录 / Cross-reference map」改为「# Cross-reference map」，表头「范围」译 Scope，行内 整篇／模板／指针 译 Whole file／Templates／Pointer，中文说明句译英文，被引用的中文 README 章节名加「」引号保留以便引用仍可解析；`references/project-rules.md` 的 读法 译 how-to-read（line）、验收单元 译 acceptance unit，禁止 作为关键词加反引号保留；`references/delegate-new-chat.md` 的 任务台 作为口头专名加「」引号、纯执行 作为档位令牌加反引号保留。引号内触发语、模板令牌（执行档位：纯执行 等）与样例模板内引用的外部中文章节名按规范原样保留。
+- 为何：用户要求全舰队 agent 面向文件标题与正文英文化。
+- 涉及：`references/cross-reference.md`、`references/project-rules.md`、`references/delegate-new-chat.md`、`DEVLOG.md`（本条）。`qoder-spec.md` 的同类修复在 qoder/main 侧另走分支 PR；README 两文件为人用页面不动；SKILL.md 标题本已英文未动；kind.txt 不变。
+
 ## 2026-11-24 14:02 +08
 - 改了什么：`references/external-cli-dispatch.md` 新增 § Progress watchdog：外部命令行派单运行期间每半小时主动查一次进度；连续运行半小时未完成、无回调无通知就主动探一次（日志 mtime、进程是否还在、预期副作用是否出现），防进程被静默杀掉；静默日志不等于死亡，探明卡住走代理诊断。记忆条目整条撤销前的有效事实并入本文件：Claude Code 节补通道禁探测规则（用户配置的通道禁探针/压测/身份检测，403 报告由用户选），Codex 节补计费通道（用户的 OpenAI/ChatGPT auth），§ Cost policy 补订阅全貌（Premium $30/月、约 2026-12 退订、周池 4× Plus、$12 信用分配计划、千问真空期联动）。两份 README 功能条同步看门狗。
 - 为何：用户 2026-11-24：流程进了工作流记忆就不用留了；跑命令行用别家 API 都可能被静默杀掉，必须每半小时查一次进度，半小时没做完没回调没通知就主动查。
@@ -379,11 +384,6 @@
 - 改了什么：新增共享参考文件 `references/external-cli-dispatch.md`：Cursor／Claude Code／Codex 三个外部命令行的派单流程从 qoder-spec.md（Qoder 基分支）迁到主干，所有代理共用；合并记忆中未迁的实测细节——Cursor 每次派单带 `--yolo`、多行提示词在首个换行处被静默截断（单行提示词＋指令文件＋`.ps1` 包装）、会话真实模型验证；Codex「用codex」触发词、`exec resume --last -i` 续跑（不认 `-s`/`-C`/`-m`，用 `-c` 覆盖）、Gradle 构建/测试检查必须 `-s danger-full-access`＋`--rerun-tasks`（`--add-dir` 两种路径形式实测无效）；代理环境变量保留与「代理应用本身必须开着」的诊断步骤写成宿主无关表述。未点名模型必须先弹卡列全部选项的规则随迁。SKILL.md 加路由行与 Layout 行；cross-reference.md 加新文件行组；两份 README 简介、功能条、怎么用表、常见改动表同步。
 - 为何：用户 2026-11-24 指示把跑 codex、cursor、claudecode 的流程都迁进本 skill，选定落点为共享参考文件；配套给 jeffrey-agent-check-skill 的命名禁令加「外部命令行派单目标」豁免（另仓库分支）。qoder-spec 侧收缩为指针＋Qoder 注入代理细节，在 qoder/main 侧另走分支 PR。
 - 涉及：`references/external-cli-dispatch.md`（新）、`SKILL.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；kind.txt 不变。
-
-## 2026-11-24 14:08 +08
-- 改了什么：agent 面向文件标题与正文英文化（仅语言转换，零语义／规则改动，文件名不改）。`references/cross-reference.md` 标题「# 关联记录 / Cross-reference map」改为「# Cross-reference map」，表头「范围」译 Scope，行内 整篇／模板／指针 译 Whole file／Templates／Pointer，中文说明句译英文，被引用的中文 README 章节名加「」引号保留以便引用仍可解析；`references/project-rules.md` 的 读法 译 how-to-read（line）、验收单元 译 acceptance unit，禁止 作为关键词加反引号保留；`references/delegate-new-chat.md` 的 任务台 作为口头专名加「」引号、纯执行 作为档位令牌加反引号保留。引号内触发语、模板令牌（执行档位：纯执行 等）与样例模板内引用的外部中文章节名按规范原样保留。
-- 为何：用户要求全舰队 agent 面向文件标题与正文英文化。
-- 涉及：`references/cross-reference.md`、`references/project-rules.md`、`references/delegate-new-chat.md`、`DEVLOG.md`（本条）。`qoder-spec.md` 的同类修复在 qoder/main 侧另走分支 PR；README 两文件为人用页面不动；SKILL.md 标题本已英文未动；kind.txt 不变。
 
 ## 2026-11-24 08:53 +08
 - 改了什么：`qoder-spec.md` § External CLI dispatch 标题扩为 (Cursor, Claude Code, Codex)；新增 Codex 通道（`codex exec -s workspace-write -C <项目> "<prompt>"`，0.170.0 实测；必须保留 Qoder 注入的代理变量否则重连失败；出图走内置图像工具；模型目录 `codex debug models`、`-m` 传 slug）；Claude 补 `--model` 别名说明；新增「模型必问」规则：凡 CLI 派单用户未点名模型，启动前必须问题卡询问且列全可用选项（Cursor `agent models`／Codex `codex debug models`／Claude `--help` 别名＋全名），不许静默用默认。
@@ -405,15 +405,15 @@
 - 为何：用户 2026-11-22 对比 frontend-design 与 taste-skill 原文后指示：安装 taste-skill，并在工作流程 skill 里加上做设计时询问按哪个 skill 的原则执行；随后补充：项目 AGENTS.md 已写明用哪个就不用问。两套原则在动效与版式自由度上直接冲突，必须先选边再动手。
 - 涉及：`SKILL.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；无 references／scripts／examples 文件或标题增删，cross-reference 不变；kind.txt 不变。
 
-## 2026-11-22 01:03 +08
-- 改了什么：跨 skill 复述清成指针。§ Rules, Skills and repos 分类段与 § Agent-specific spec index 归属段只留触发句＋指向边界文件；§ Git workflow 基分支条的存放句改指 check skill rule-norms § Which home；`references/project-rules.md` §1.0 分支存放段改双指针（归属家＋机制家）。
-- 为何：用户 2026-11-22：不同 skill 里不要有同样的内容和同类内容；复述非必要不要复述；涉及对应 skill 的内容对话里会挂上该 skill，复述大多数情况下毫无意义。
-- 涉及：`SKILL.md`、`references/project-rules.md`、`DEVLOG.md`；同步 main 与各代理基分支。check skill 侧同轮另记。
-
 ## 2026-11-22 01:10 +08
 - 改了什么：`references/rule-vs-skill.md` 整文件并入检查技能 `references/content-boundaries.md`（决策标准表、启发式、两条核心判断、分类确认流程、规则创建流程 A–F、应用专属内容存放指针、归属判断五条测试＋试金石＋行动），本仓删除该文件。指针全部改指边界文件对应节：`SKILL.md` § Rules, Skills and repos 正文与路由行、§ Agent-specific spec index 归属判断指针、§ Layout 参考清单；`references/project-rules.md` 四处（分类前置门、多步工作流行、创建步骤第 1 步、模板表）；`references/delegate-new-chat.md` § Agent-specific procedure 存放规则指针；两份 README 功能条；`references/cross-reference.md` 删原文件组、project-rules 与 delegate-new-chat 组的被引/引用行改指边界文件。
 - 为何：用户 2026-11-22：「有边界文件就不需要 rule vs skill 了吧，都写到一起就好了」——分类与归属判断本就是边界问题，单一文件承载，避免两处维护。
 - 涉及：删除 `references/rule-vs-skill.md`；`SKILL.md`、`references/project-rules.md`、`references/delegate-new-chat.md`、`references/cross-reference.md`、两份 README、`DEVLOG.md`。检查技能侧吸收与配套另记。本会话改动仍在 cursor/main 检出工作树，推送时按应用归属落分支。
+
+## 2026-11-22 01:03 +08
+- 改了什么：跨 skill 复述清成指针。§ Rules, Skills and repos 分类段与 § Agent-specific spec index 归属段只留触发句＋指向边界文件；§ Git workflow 基分支条的存放句改指 check skill rule-norms § Which home；`references/project-rules.md` §1.0 分支存放段改双指针（归属家＋机制家）。
+- 为何：用户 2026-11-22：不同 skill 里不要有同样的内容和同类内容；复述非必要不要复述；涉及对应 skill 的内容对话里会挂上该 skill，复述大多数情况下毫无意义。
+- 涉及：`SKILL.md`、`references/project-rules.md`、`DEVLOG.md`；同步 main 与各代理基分支。check skill 侧同轮另记。
 
 ## 2026-11-22 00:50 +08
 - 改了什么：`references/rule-vs-skill.md` § Decision criteria 就地补「技能还是规则模糊时的核心判断」两条（2026-11-22）：一看归属积累——该主题是否已有技能且里面已有很多条，有则就地迭代该技能，不另立平行规则；二看可步骤化——内容能否写成一步一步的执行步骤，能则技能（流程），不能、只是声明式约束则规则。
@@ -566,3 +566,4 @@
 - 叫法只存各 skill 自己的 `SKILL.md`（`## Names` + YAML `description`）。应用按 `description` 匹配。不把叫法抄进 `.mdc`。
 - 创建 skill：先问用户叫法；英文 `README.md`（GitHub 默认）+ 中文 `README.zh.md`（一键跳转）；其余全英文；同一轮推送 GitHub。用户读中文 README；每次更新两份都刷新。
 - 产品/项目仓库：中文 `README.md`（做什么）+ 中文 `DEVLOG.md`（做到哪）；其余全英文。每次更新两份都检查。
+
