@@ -79,12 +79,16 @@ def value_problems(key, value):
     return out
 
 
-def forbidden(model):
+def forbidden(model, provider_sep=None):
     low = model.lower()
     if re.match(r"^byok:", model, re.I):
         return "a byok: key"
     if UUID.search(model):
         return "a UUID"
+    # The secret-word scan covers the model part only where the provider separator is
+    # known: a provider name may legitimately carry "token" or "sk-" (2026-12-15).
+    part = model.split(provider_sep, 1)[1] if provider_sep and provider_sep in model else model
+    low = part.lower()
     if "sk-" in low or "token" in low:
         return "something that looks like a secret (sk- or token)"
     return None
@@ -160,7 +164,7 @@ def run_checks(global_path, override_path, pool_path, provider_sep=None):
         if not isinstance(data, dict):
             continue
         for key, model in all_models(data):
-            shape = forbidden(model)
+            shape = forbidden(model, provider_sep)
             if shape:
                 findings.append(finding("C4", MUST, f"{label}: the model of '{key}' looks like {shape}: replace it with a display name; if already committed, treat it as a leak and report"))
 
