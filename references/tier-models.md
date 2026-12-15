@@ -10,6 +10,7 @@ Which model fills each workflow tier, how the configuration is layered, how a ne
 | Before every dispatch | § Pre-dispatch checks |
 | Two failed rounds on one problem (acceptance, or failures the user declares) | § Fallback |
 | Work needs another model or tier | § Switching models |
+| A model is offered by several providers | § Values (the provider pick), § Pre-dispatch checks (C5) |
 
 ## Tier set
 
@@ -52,6 +53,8 @@ The file holds only the tier mapping: no comment keys, no version key.
 
 **Every value is the user's pick (2026-11-25).** The agent never writes a tier value on its own, into the global file or an override. A review recommendation, an earlier draft or a starting suggestion is not the user's approval: each value goes on the card and is written only after the user answers it.
 
+**The provider is part of the pick (2026-12-15).** Where the current app's pool offers the same model through more than one provider, every candidate on a model card names its provider, and the same model under two providers is two candidates; the provider is the user's to pick, never the agent's. Before every dispatch on such a model the provider is asked again (§ Pre-dispatch checks, C5), even when the tier value already records one: the user's standing choice (2026-12-15), a fresh pick each dispatch rather than a settled question (`SKILL.md` § Asking the user). The answer settles the provider of this dispatch; it does not rewrite the tier value.
+
 ## Main chat
 
 - The main chat is the `advanced` tier (2026-12-11; it was the `host` tier before). Its model is chosen when the chat is opened. A running chat never changes model and never switches mid-way.
@@ -81,12 +84,13 @@ Trigger: the agent's main chat creates `<agent>/main` in a project for the first
 
 ## Pre-dispatch checks
 
-The main chat runs C1 → C4 before **every** dispatch. Any failure blocks the dispatch. The checks run as `scripts/tier_check.py --agent <agent> --project <dir> --pool <file>` (the pool file is the current app's own model list as JSON, written from its lookup); the main chat acts on its findings as the items below say.
+The main chat runs C1 → C5 before **every** dispatch. Any failure blocks the dispatch. The checks run as `scripts/tier_check.py --agent <agent> --project <dir> --pool <file>` (the pool file is the current app's own model list as JSON, written from its lookup; add `--provider-sep <char>` where the app's spec names the separator its pool ids put between provider and model); the main chat acts on its findings as the items below say.
 
 - **C1 Key set.** The global key set equals § Tier set. Missing key → stop; run § New-project ask steps 2–4 for the missing keys only — enumerate the pool, ask which external subscriptions are usable, then the card with three candidates per missing key (starting suggestion from § Tier set) — write the user's picks into the global file, commit and push the config repo as `SKILL.md` § Updating skills says, then restart at C1. Unknown key → report it and ask on a card whether to delete or rename it.
 - **C2 Global values valid.** Every value is an object per § Values with non-empty `model`, a `run` of `agent` or `cli`, and a `cli` field exactly when `run` is `cli`; `advanced` has `run: agent`; `pure` may be a non-empty list of such objects. Failure → handle as a missing key.
 - **C3 Project override is a subset of differences.** Project keys ⊆ global keys, and each project value differs from the global one. Unknown key → stop and report. A value equal to the global one → delete it (task branch + merge request into `<agent>/main`) and tell the user; an emptied file is deleted.
 - **C4 Names are real.** Every effective `model` with `run: agent` — `advanced` included — appears in this run's live pool enumeration; every `run: cli` entry names a listed CLI and a model that CLI lists. No value matches `^byok:`, a UUID shape, `sk-` or `token`. Name not found → do not guess; replace it through a three-choice card, in the layer it came from. Forbidden pattern → stop, do not commit, replace it with a display name; if already committed, treat it as a leak and report.
+- **C5 Provider pick.** Runs where the app's pool ids name the provider through a separator (the separator is in the app's spec, passed as `--provider-sep`). For every effective `run: agent` value that is dispatched — `pure` (each candidate) and `fallback` — the check groups the pool by model name and lists the providers offering it. More than one provider → ask the user on a card which provider this dispatch uses, one option per provider, and dispatch only after the answer. The ask repeats before every dispatch even when the tier value already records a provider (the user's standing choice, 2026-12-15; § Values). `advanced` is the running chat, not a dispatch, and is not checked here; its provider is settled when its chat is opened (§ Values).
 
 ## Fallback
 

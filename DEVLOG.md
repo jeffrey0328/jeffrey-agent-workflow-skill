@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-15 11:17 +08
+- 改了什么：新增「同一模型有多个提供商时问用户用哪个」规范。① `references/tier-models.md` § Values 加「提供商也是用户选择的一部分」：选模型时同一模型挂不同提供商各列一个候选，代理不替用户挑；每次派发前都再出卡问一次（即使档位里已记录提供商），答案只定本次派发、不写回档位表；§ Pre-dispatch checks 新增 C5（按模型名给模型池分组，执行档每个候选与兜底档的生效模型若有多个提供商就报告，主对话出卡问、答后才派发；高级档是跑着的对话本身、不被派发，不在此查），开头路由表加一行。② `scripts/tier_check.py` 加 `--provider-sep` 实现 C5（报告级，不改退出码语义）；`scripts/test_tier_check.py` 加 7 条用例，共 30 条全过。③ `references/conversation-norms.md`「不让用户重复」补一句：用户明说每次都问的选择是每次的新选择，不算已答过的问题。④ `references/agent-shapes.md`、`references/project-without-board.md`、`references/startup-and-layout.md` 的 C1–C4 改 C1–C5。⑤ `opencode-spec.md` 记录本应用提供商分隔符为 `/`（依据已记录的模型池 id 形态，应用专属、只进基线分支）。⑥ 中英文 README 的档位条、脚本检查条与对话纪律条同步，关联记录更新。
+- 为何：用户 2026-12-15 要求「工作流程加一条：如果同一个模型有多个提供商的时候来问我用哪个」；确认卡上用户选了「每次用前都问」（即使档位里已记录也照问），故写成每次派发前的常设选择，并落进派发前检查脚本让它每次都跑。
+- 涉及：`references/tier-models.md`、`references/conversation-norms.md`、`references/agent-shapes.md`、`references/project-without-board.md`、`references/startup-and-layout.md`、`references/cross-reference.md`、`scripts/tier_check.py`、`scripts/test_tier_check.py`、`opencode-spec.md`、`README.md`、`README-EN.md`、`DEVLOG.md`（本条）；无被引标题改名；四个档位键不变；`kind.txt` 不变。
+
 ## 2026-12-12 03:20 +08
 - 改了什么：新增 `scripts/check_reply.py` 和 `scripts/test_check_reply.py`，检查回复草稿里的英文词，报告模式下再检查代码名、文件名、反引号和“改了什么、再说实际变化（好处、风险）”的顺序；`SKILL.md` 顶部加了一条“每份报告”的常驻提示，要求发送前先跑这个检查；`references/conversation-norms.md` 的 Language 一节指向它；`references/cross-reference.md` 登记了新脚本；`memory/pitfalls.md` 记了根因。
 - 为何：用户 2026-12-12 两次指出报告没按他的工作流程写，并追问为什么规则写了还要提醒。根因是技能只作为薄索引加载，我只读了当前任务看起来需要的章节，回复规则从来不显得“相关”，发送前也没有任何检查。按 `references/corrections.md`，能脚本化的部分用脚本消掉，不再靠记忆。
