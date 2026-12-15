@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-15 11:25 +08
+- 改了什么：修掉派发前检查 C4 的一个误报：疑似密钥词（`sk-`、`token`）原来扫整个「提供商/模型名」，提供商名里合法含有这些字母时（如本机的 `alibaba-token-plan-cn`）会被当成密钥拦下。现在给了 `--provider-sep` 时只扫分隔符后的模型部分，没给时仍扫整个值；`byok:` 前缀与 UUID 检查不变。`references/tier-models.md` 的 C4 条同步改写；`scripts/test_tier_check.py` 加 4 条用例（共 34 条全过）；`memory/pitfalls.md` 记一条。用本机真实模型池复跑：误报消失，C5 的提供商询问照常报出。
+- 为何：上一改动（提供商询问）用真实模型池验证时暴露此误报，确认是旧脚本已有行为（非本次引入），用户裁定修掉。
+- 涉及：`scripts/tier_check.py`、`scripts/test_tier_check.py`、`references/tier-models.md`（C4 条）、`memory/pitfalls.md`、`DEVLOG.md`（本条）；无被引标题改名，关联记录无需改；中英文 README 的「模型名真实且不含密钥形态」表述仍准确，不改；四个档位键与 `kind.txt` 不变。
+
 ## 2026-12-15 11:17 +08
 - 改了什么：新增「同一模型有多个提供商时问用户用哪个」规范。① `references/tier-models.md` § Values 加「提供商也是用户选择的一部分」：选模型时同一模型挂不同提供商各列一个候选，代理不替用户挑；每次派发前都再出卡问一次（即使档位里已记录提供商），答案只定本次派发、不写回档位表；§ Pre-dispatch checks 新增 C5（按模型名给模型池分组，执行档每个候选与兜底档的生效模型若有多个提供商就报告，主对话出卡问、答后才派发；高级档是跑着的对话本身、不被派发，不在此查），开头路由表加一行。② `scripts/tier_check.py` 加 `--provider-sep` 实现 C5（报告级，不改退出码语义）；`scripts/test_tier_check.py` 加 7 条用例，共 30 条全过。③ `references/conversation-norms.md`「不让用户重复」补一句：用户明说每次都问的选择是每次的新选择，不算已答过的问题。④ `references/agent-shapes.md`、`references/project-without-board.md`、`references/startup-and-layout.md` 的 C1–C4 改 C1–C5。⑤ `opencode-spec.md` 记录本应用提供商分隔符为 `/`（依据已记录的模型池 id 形态，应用专属、只进基线分支）。⑥ 中英文 README 的档位条、脚本检查条与对话纪律条同步，关联记录更新。
 - 为何：用户 2026-12-15 要求「工作流程加一条：如果同一个模型有多个提供商的时候来问我用哪个」；确认卡上用户选了「每次用前都问」（即使档位里已记录也照问），故写成每次派发前的常设选择，并落进派发前检查脚本让它每次都跑。
