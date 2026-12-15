@@ -1,6 +1,6 @@
 # opencode specification
 
-opencode-specific tool bindings and runtime behavior for `jeffrey-agent-workflow-skill`. Every fact below names where it was read (source file in the opencode repository, or an observation on this machine) and the date it was read: 2026-12-11. A fact with no such mark is not recorded here.
+opencode-specific tool bindings and runtime behavior for `jeffrey-agent-workflow-skill`. Every fact below names where it was read (source file in the opencode repository, or an observation on this machine) and the date it was read: source facts 2026-12-11, machine observations re-checked 2026-12-15. A fact with no such mark is not recorded here.
 
 ## Asking the user
 
@@ -8,9 +8,10 @@ opencode-specific tool bindings and runtime behavior for `jeffrey-agent-workflow
 
 ## Paths
 
-- Global skills: `~/.config/opencode/skills/<id>/SKILL.md` (observed: this skill is loaded from there). A skill's frontmatter carries `name` and `description`. Source: `packages/core/src/plugin/skill/extend.md` § Skill.
-- Global config: `~/.config/opencode/opencode.json` (observed). Global instructions: `~/.config/opencode/AGENTS.md`; project instructions: `AGENTS.md` where the guidance applies. Source: `extend.md` § Instructions.
+- Global skills: `~/.blackbean/skills/<id>/SKILL.md` (observed 2026-12-15: this skill's folder lives under that directory on this machine). A skill's frontmatter carries `name` and `description`. Source: `packages/core/src/plugin/skill/extend.md` § Skill.
+- Global config: `~/.blackbean/opencode.json` (observed 2026-12-15: the file exists on this machine). Global instructions: `~/.blackbean/AGENTS.md` (source: `extend.md`; not present on this machine, observed 2026-12-15); project instructions: `AGENTS.md` where the guidance applies. Source: `extend.md` § Instructions.
 - Plugins are listed in the config's `plugins` entries, as a package name, a directory or an object with `package` and `options`. Source: `extend.md` § Plugin; observed in `opencode.json`.
+- The pre-2026-12-15 root `~/.config/opencode` is legacy and unused (the root moved to `~/.blackbean` on 2026-12-15); global paths belong under `~/.blackbean`.
 
 ## Agent shape and model pinning
 
@@ -53,4 +54,4 @@ opencode-specific tool bindings and runtime behavior for `jeffrey-agent-workflow
 ## Proxy environment
 
 - No code under `packages/core/src` sets `HTTP_PROXY` or `HTTPS_PROXY` for shell runs; the only reader found is a websocket option (`packages/core/src/effect/websocket-constructor/options.ts`). opencode therefore injects nothing: an external-CLI run keeps whatever the session inherited (`references/external-cli-dispatch.md` § Proxy env).
-- Observed: `~/.config/opencode/service.json` has an `env` entry with `HTTPS_PROXY`. What reads it was not traced.
+- Observed 2026-12-15: `~/.blackbean/service.json` has an `env` entry with `HTTPS_PROXY`. What reads it was not traced.
