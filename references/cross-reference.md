@@ -37,6 +37,7 @@ Records **who references each tracked file** and whether the reference is to the
 |---------------|------|
 | `SKILL.md` § Suspended content + § Asking the user + § Language + § Unrelated input + § Research and evidence | Matching sections |
 | `references/workflow.md` § Workflow, step 1 | § Asking the user |
+| `references/tier-models.md` § Values + § Pre-dispatch checks (C5) | § Asking the user (the provider ask repeats by the user's standing choice) |
 | **Cites:** `<agent>-spec.md` § Dispatch window (where present); `stride-workbench`; `references/delegate-new-chat.md` § Agent-specific procedure | § Suspended content / § Asking the user / § Language / § Unrelated input |
 
 ### workflow.md
@@ -127,7 +128,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/project-without-board.md` § Unchanged | § Tier set + § Pre-dispatch checks + § Fallback |
 | `references/agent-shapes.md` § Tiers as roles + § Translation + § Who does what + § Unchanged in both shapes | § Tier set (incl. Not configured here) + § Main chat + § Pre-dispatch checks + § Switching models + § Values + § Fallback |
 | `references/verification.md` § Second opinion | § Switching models › Second opinion |
-| **Cites:** `SKILL.md` § Agent-specific spec index (§ Switching models: subagent pinning per app) + § Updating skills; `references/external-cli-dispatch.md` § Dispatch choices (CLI list, thinking level and forwarding mode asked); `references/project-rules.md` § Acceptance and maintenance practices (failure triage before fallback); `references/chat-workflow.md` (§ Tier set Which tier applies + Not configured here: the standalone-chat flow); `references/agent-shapes.md` § Translation (§ Switching models: both ways carried by roles) | Pointer |
+| **Cites:** `SKILL.md` § Agent-specific spec index (§ Switching models: subagent pinning per app) + § Updating skills + § Asking the user (§ Values + C5: the provider ask is a fresh pick every dispatch); `references/external-cli-dispatch.md` § Dispatch choices (CLI list, thinking level and forwarding mode asked); `references/project-rules.md` § Acceptance and maintenance practices (failure triage before fallback); `references/chat-workflow.md` (§ Tier set Which tier applies + Not configured here: the standalone-chat flow); `references/agent-shapes.md` § Translation (§ Switching models: both ways carried by roles) | Pointer |
 
 ### requirements-interview.md
 | Referenced by | Scope |
@@ -263,8 +264,8 @@ Records **who references each tracked file** and whether the reference is to the
 ### tier_check.py / test_tier_check.py
 | Referenced by | Scope |
 |---------------|------|
-| `references/tier-models.md` § Pre-dispatch checks (C1-C4) | Whole file (usage and flags) |
+| `references/tier-models.md` § Pre-dispatch checks (C1-C5) | Whole file (usage and flags) |
 | `references/startup-and-layout.md` § Start of conversation (step 5) + § Layout | Whole file |
 | `README.md` / `README-EN.md` (功能介绍 / Features) | Whole file |
-| **Cites:** `references/tier-models.md` § Tier set + § Values + § Layering and merge (the key set, the value shape, the override rule); `<agent>-spec.md` § Tier configuration files (file paths, where present) | Pointer |
+| **Cites:** `references/tier-models.md` § Tier set + § Values + § Layering and merge (the key set, the value shape, the override rule, the provider pick); `<agent>-spec.md` § Tier configuration files (file paths, where present) + the pool section (the provider separator, where present) | Pointer |
 | `test_tier_check.py` | `tier_check.py` (tests; temp files only) |

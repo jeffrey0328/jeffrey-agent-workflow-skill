@@ -45,12 +45,12 @@ class TierCheck(unittest.TestCase):
                 d[k] = v
         return d
 
-    def run_check(self, glob=GOOD, override=None, pool=True, project=True):
+    def run_check(self, glob=GOOD, override=None, pool=True, project=True, sep=None):
         if glob is not None:
             self.write(self.glob, glob)
         if override is not None:
             self.write(self.override, override)
-        return tier_check.run_checks(self.glob, self.override if project else None, self.pool if pool else None)
+        return tier_check.run_checks(self.glob, self.override if project else None, self.pool if pool else None, sep)
 
     def findings(self, report, severity=None, code=None):
         return [f for f in report["findings"] if (severity is None or f["severity"] == severity) and (code is None or f["code"] == code)]
@@ -197,6 +197,54 @@ class TierCheck(unittest.TestCase):
             f.write("not json")
         r = self.run_check()
         self.assertTrue(self.findings(r, "must-fix", "C4"))
+
+    def test_c5_reports_a_model_offered_by_several_providers(self):
+        self.write(self.pool, POOL + ["other/small"])
+        r = self.run_check(sep="/")
+        c5 = self.findings(r, "review", "C5")
+        self.assertEqual(len(c5), 1)
+        self.assertIn("prov/small", c5[0]["text"])
+        self.assertIn("other, prov", c5[0]["text"])
+        self.assertIn("every dispatch", c5[0]["text"])
+        self.assertEqual(self.must(r), [])
+
+    def test_c5_silent_when_one_provider_offers_the_model(self):
+        r = self.run_check(sep="/")
+        self.assertEqual(self.findings(r, code="C5"), [])
+
+    def test_c5_silent_without_the_separator(self):
+        self.write(self.pool, POOL + ["other/small"])
+        r = self.run_check()
+        self.assertEqual(self.findings(r, code="C5"), [])
+
+    def test_c5_uses_the_effective_override_value(self):
+        self.write(self.pool, POOL + ["other/new"])
+        r = self.run_check(override={"pure": {"model": "prov/new", "run": "agent"}}, sep="/")
+        c5 = self.findings(r, "review", "C5")
+        self.assertEqual(len(c5), 1)
+        self.assertIn("prov/new", c5[0]["text"])
+
+    def test_c5_skips_advanced_and_cli_values(self):
+        self.write(self.pool, POOL + ["other/big"])
+        r = self.run_check(sep="/")
+        self.assertEqual(self.findings(r, code="C5"), [])
+
+    def test_c5_checks_fallback(self):
+        self.write(self.pool, POOL + ["other/other"])
+        r = self.run_check(sep="/")
+        c5 = self.findings(r, "review", "C5")
+        self.assertEqual(len(c5), 1)
+        self.assertIn("'fallback'", c5[0]["text"])
+
+    def test_c5_review_keeps_exit_code_zero(self):
+        self.write(self.glob, GOOD)
+        self.write(self.pool, POOL + ["other/small"])
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = tier_check.main(["--agent", "opencode", "--global", self.glob,
+                                    "--pool", self.pool, "--provider-sep", "/"])
+        self.assertEqual(code, 0)
+        self.assertIn("[review] C5", buf.getvalue())
 
     def test_cli_json_output_and_exit_codes(self):
         self.write(self.glob, GOOD)

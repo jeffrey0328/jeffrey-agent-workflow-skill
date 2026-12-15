@@ -27,6 +27,7 @@ opencode-specific tool bindings and runtime behavior for `jeffrey-agent-workflow
 - The pool is read with the models lookup the `subagent` tool names ("look the model up with the models tool, filtering to your own provider first"). Source: `subagent.ts`, the `model` parameter description. In Code Mode it is the model search under `tools.opencode`, whose namespace description reads "searching the available models".
 - `tools.opencode.models` takes `query`, `provider`, `type` (`chat` by default, or `image`, `video`), `all`, `limit` and `offset`, and lists each provider's models with the `id` already carrying the provider prefix (observed: `openrouter/meta/muse-ember-1.1:free` under provider `openrouter`). Read 2026-12-11.
 - A tier value for `run: agent` is that `id` as listed, with `#variant` appended when a variant is named (variants are listed per model); the live run above used exactly this form.
+- The provider separator for C5 (`references/tier-models.md` § Pre-dispatch checks) is `/`: a pool id splits at the first `/` into provider and model, the `providerID/modelID` form recorded above (source: `subagent.ts` input schema; observed in the pool 2026-12-11). Run `tier_check.py` with `--provider-sep /`. Recorded 2026-12-15.
 
 ## Tier configuration files
 
