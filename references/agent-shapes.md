@@ -11,7 +11,7 @@ Which shape the current agent app is, and how it creates a role and pins its mod
 
 - **The human-facing role is `advanced`.** It carries every `advanced` duty (`references/tier-models.md` § Tier set: planning, judgment, acceptance, dispatch, and the fix after two failed `pure` rounds) and runs on the effective `advanced` value. It does no other execution.
 - **Every other role carries one tier:** role = that tier's duty + the tier's effective model for the project + the projects the human-facing role assigns it. The `pure`, `design` and `fallback` work is done by roles of those tiers, created or assigned by the human-facing role when the stage needs them. A tier may have several roles for parallel tasks, all on the same effective value.
-- **Values per project.** A role's model comes from the effective value (global file ⊕ project override) of the project it serves; a project whose value differs gets its own role. Creating, re-assigning or re-pinning a role is a dispatch: C1–C4 run first (`references/tier-models.md` § Pre-dispatch checks).
+- **Values per project.** A role's model comes from the effective value (global file ⊕ project override) of the project it serves; a project whose value differs gets its own role. Creating, re-assigning or re-pinning a role is a dispatch: C1–C5 run first (`references/tier-models.md` § Pre-dispatch checks).
 - **A role's model is fixed at creation**, as a running chat's is (`references/tier-models.md` § Main chat). A changed tier value takes effect through a new role.
 
 ## Translation
@@ -35,4 +35,4 @@ Which shape the current agent app is, and how it creates a role and pins its mod
 
 ## Unchanged in both shapes
 
-Tier values are the user's picks (`references/tier-models.md` § Values); C1–C4 before every dispatch; the escalation chain `pure` → `advanced` → `fallback` after two counted rounds on a problem (a change plus a failed check, whatever the cause), and `design` never falls back (§ Fallback there); the project and standalone-chat flows; `SKILL.md` § Git workflow and § Pull requests.
+Tier values are the user's picks (`references/tier-models.md` § Values); C1–C5 before every dispatch; the escalation chain `pure` → `advanced` → `fallback` after two counted rounds on a problem (a change plus a failed check, whatever the cause), and `design` never falls back (§ Fallback there); the project and standalone-chat flows; `SKILL.md` § Git workflow and § Pull requests.
