@@ -87,3 +87,11 @@ Right-or-wrong failures observed while using this skill. Each entry: Symptom, Ca
 **Cause**: the skill loads as a thin index and the agent read only the sections its current task seemed to need. The reply rules sit in a section about conversation, so they never looked relevant to the task at hand, and nothing looked at a draft before it was sent.
 **Do next time**: a standing line at the top of `SKILL.md` names the rules for every reply, and `scripts/check_reply.py --report <draft file>` runs on the draft before each report; fix every finding first. The rejected 2026-12-12 report is the regression in `scripts/test_check_reply.py`.
 **Logged**: 2026-12-12
+
+### Secret-word scan flagged a legitimate provider name
+
+**Applies to**: the pre-dispatch tier check on an app whose provider names may carry the letters "token" or "sk-".
+**Symptom**: C4 rejected a valid tier value because the provider prefix contained the word "token", blocking a model whose name was a real pool entry.
+**Cause**: the secret-word scan covered the whole provider-qualified name, the provider prefix included.
+**Do next time**: nothing by hand; `scripts/tier_check.py` now scans only the model part after the provider separator when `--provider-sep` is passed, and the whole value otherwise (unit tests cover both sides: a provider name carrying "token" passes clean, a secret word in the model part is still flagged).
+**Logged**: 2026-12-15

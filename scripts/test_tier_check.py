@@ -180,6 +180,23 @@ class TierCheck(unittest.TestCase):
         r = self.run_check(override={"pure": {"model": "byok:x", "run": "agent"}}, pool=False)
         self.assertTrue(self.findings(r, "must-fix", "C4"))
 
+    def test_provider_name_carrying_token_is_not_a_secret_with_sep(self):
+        r = self.run_check(glob=self.good(advanced={"model": "token-plan-prov/big", "run": "agent"}), pool=False, sep="/")
+        self.assertEqual(self.findings(r, "must-fix", "C4"), [])
+
+    def test_secret_word_in_the_model_part_is_still_flagged_with_sep(self):
+        for name in ["prov/my-token-model", "prov/sk-abc123"]:
+            r = self.run_check(glob=self.good(fallback={"model": name, "run": "agent"}), pool=False, sep="/")
+            self.assertTrue(self.findings(r, "must-fix", "C4"), name)
+
+    def test_secret_word_without_sep_still_scans_the_whole_value(self):
+        r = self.run_check(glob=self.good(advanced={"model": "token-plan-prov/big", "run": "agent"}), pool=False)
+        self.assertTrue(self.findings(r, "must-fix", "C4"))
+
+    def test_byok_prefix_is_flagged_even_with_sep(self):
+        r = self.run_check(glob=self.good(fallback={"model": "byok:abc/x", "run": "agent"}), pool=False, sep="/")
+        self.assertTrue(self.findings(r, "must-fix", "C4"))
+
     def test_pool_rejects_unknown_agent_model_even_for_advanced(self):
         r = self.run_check(glob=self.good(advanced={"model": "prov/ghost", "run": "agent"}))
         m = self.findings(r, "must-fix", "C4")
