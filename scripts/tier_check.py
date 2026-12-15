@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Pre-dispatch checks C1-C4 for the model tiers (references/tier-models.md § Pre-dispatch checks).
+"""Pre-dispatch checks C1-C5 for the model tiers (references/tier-models.md § Pre-dispatch checks).
 
     python scripts/tier_check.py --agent NAME [--project DIR] [--global PATH]
-                                 [--override-rel REL] [--pool FILE] [--json]
+                                 [--override-rel REL] [--pool FILE] [--provider-sep CHAR] [--json]
 
 Reads only; never writes a tier value (every value is the user's pick). The global file is
 `tier-models.json` in this skill's folder; the project override is `<DIR>/<REL>` (default
 `.<NAME>/tier-models.json`); a missing override means the project follows the global file.
 FILE is a JSON list of the model ids the current agent app shows in its pool (the agent writes
-it from its own model lookup). Exit 0: no must-fix; exit 1: at least one must-fix.
+it from its own model lookup). CHAR is the separator the app's pool ids put between provider
+and model (from the app's spec); with it, C5 reports every dispatched model that several
+providers offer, so the main chat asks the user which provider to use before every dispatch.
+Exit 0: no must-fix; exit 1: at least one must-fix.
 """
 import argparse
 import json
@@ -123,7 +126,7 @@ def check_file(data, code, label, global_data=None):
     return out
 
 
-def run_checks(global_path, override_path, pool_path):
+def run_checks(global_path, override_path, pool_path, provider_sep=None):
     findings = []
     g_exists, g_data, g_err = load(global_path)
     o_exists, o_data, o_err = (False, None, None) if override_path is None else load(override_path)
@@ -176,6 +179,33 @@ def run_checks(global_path, override_path, pool_path):
                     for key, model in agent_models(data):
                         if model not in pool:
                             findings.append(finding("C4", MUST, f"{label}: model '{model}' of '{key}' is not in the agent's pool: do not guess, replace it through a three-choice card"))
+            if provider_sep:
+                # C5: group the pool by model name; a dispatched model offered by several
+                # providers goes to the user on a card before every dispatch (advanced is
+                # the running chat, not a dispatch, and stays out).
+                groups = {}
+                for pid in pool:
+                    if provider_sep in pid:
+                        provider, model_part = pid.split(provider_sep, 1)
+                        groups.setdefault(model_part, set()).add(provider)
+                effective = dict(g_data) if isinstance(g_data, dict) else {}
+                if isinstance(o_data, dict):
+                    effective.update(o_data)
+                seen = set()
+                for key in ("pure", "fallback"):
+                    for it in items_of(effective.get(key)):
+                        if not (isinstance(it, dict) and it.get("run") == "agent" and isinstance(it.get("model"), str)):
+                            continue
+                        model = it["model"]
+                        if (key, model) in seen or provider_sep not in model:
+                            continue
+                        seen.add((key, model))
+                        providers = groups.get(model.split(provider_sep, 1)[1], set())
+                        if len(providers) > 1:
+                            findings.append(finding("C5", REVIEW,
+                                                    f"model '{model}' of '{key}' is offered by {len(providers)} providers "
+                                                    f"({', '.join(sorted(providers))}): ask the user on a card which provider this dispatch uses, "
+                                                    "one option per provider, and dispatch only after the answer; the ask repeats every dispatch"))
     else:
         findings.append(finding("C4", REVIEW, "model names not checked against the pool (pass --pool)"))
     return report
@@ -188,13 +218,14 @@ def main(argv=None):
     ap.add_argument("--global", dest="global_path")
     ap.add_argument("--override-rel")
     ap.add_argument("--pool")
+    ap.add_argument("--provider-sep", dest="provider_sep")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     skill_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     global_path = a.global_path or os.path.join(skill_dir, "tier-models.json")
     rel = a.override_rel or f".{a.agent}/tier-models.json"
     override = os.path.normpath(os.path.join(a.project, rel)) if a.project else None
-    report = run_checks(global_path, override, a.pool)
+    report = run_checks(global_path, override, a.pool, a.provider_sep)
     if a.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
