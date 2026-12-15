@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-15 14:50 +08
+- 改了什么：把 `opencode-spec.md` 里的全局配置根路径从 `~/.config/opencode` 改成 `~/.blackbean`——全局技能目录、全局配置文件 `opencode.json`、全局指令文件 `AGENTS.md` 三条路径改写；带「observed」的说法按今天（2026-12-15）在本机的复看重写：技能目录与 `opencode.json` 确实在该根下，`AGENTS.md` 尚未存在；代理环境一节里 `service.json` 的 `HTTPS_PROXY` 观察改到 `~/.blackbean/service.json`（本机复看仍有该 env 项，读它的人仍未追踪）；并补一句旧根目录 `~/.config/opencode` 自 2026-12-15 起废弃不用。
+- 为何：本应用 2026-12-15 把全局配置根路径迁到 `~/.blackbean`，旧目录不再使用（依据：本机全局技能与配置文件的实际位置、`service.json` 的实际内容）。原 spec 写的是旧路径，代理据此把内容写进了已废弃目录。
+- 涉及：`opencode-spec.md`、`DEVLOG.md`；两份 README 未写该路径，不改；`references/cross-reference.md` 不登记 `*-spec.md`，不改；四个档位键与 `kind.txt` 不变。
+
 ## 2026-12-15 11:25 +08
 - 改了什么：修掉派发前检查 C4 的一个误报：疑似密钥词（`sk-`、`token`）原来扫整个「提供商/模型名」，提供商名里合法含有这些字母时（如本机的 `alibaba-token-plan-cn`）会被当成密钥拦下。现在给了 `--provider-sep` 时只扫分隔符后的模型部分，没给时仍扫整个值；`byok:` 前缀与 UUID 检查不变。`references/tier-models.md` 的 C4 条同步改写；`scripts/test_tier_check.py` 加 4 条用例（共 34 条全过）；`memory/pitfalls.md` 记一条。用本机真实模型池复跑：误报消失，C5 的提供商询问照常报出。
 - 为何：上一改动（提供商询问）用真实模型池验证时暴露此误报，确认是旧脚本已有行为（非本次引入），用户裁定修掉。
