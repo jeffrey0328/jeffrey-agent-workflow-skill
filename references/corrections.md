@@ -12,7 +12,7 @@ Read this when the user corrects an agent for something an agent did before, whe
 
 ## From the first correction (2026-12-11)
 
-Every time the user points out a mistake, ask at once, without waiting for it to repeat, whether it can become a script check, wholly or in part. When it can, build the check in the same change: in `scripts/` of the skill that owns the work, or, for a check that applies across skills, in `jeffrey-agent-check-skill` `scripts/run_agent_check.py`. When only a part can be scripted, script that part and leave the rest as a judgment rule whose table row says why. Say in the report what the check now catches. A mistake that cannot be scripted at all stays a judgment rule, and the report says so.
+Every time the user points out a mistake, ask at once, without waiting for it to repeat, whether it can become a script check, wholly or in part. When it can, build the check in the same change, judging its scope first (2026-12-16): a check that only targets the current project — its own paths, structure or conventions — is stored only inside that project and recorded in the project's `AGENTS.md` rule table (§ The rule table), the enforcement cell naming the script; a check that applies across skills goes in `jeffrey-agent-check-skill` `scripts/run_agent_check.py`; any other check goes in `scripts/` of the skill that owns the work. When only a part can be scripted, script that part and leave the rest as a judgment rule whose table row says why. Say in the report what the check now catches. A mistake that cannot be scripted at all stays a judgment rule, and the report says so.
 
 ## Fix at the highest level that works (2026-12-07)
 
