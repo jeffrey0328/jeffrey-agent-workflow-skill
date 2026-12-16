@@ -27,7 +27,7 @@ Fix the most frequent classes now, one commit each.
 
 ## Prove the check fails first (2026-12-07)
 
-Every new check fails on a real past mistake before it is trusted, and the same command runs locally and in CI. An exception goes on the offending line with a reason, an expiry date and the user's approval.
+Every new check fails on a real past mistake before it is trusted, and the same command runs locally and in CI. An exception goes on the offending line with a reason and the user's approval.
 
 ## The rule table (2026-12-07)
 
