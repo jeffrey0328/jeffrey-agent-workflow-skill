@@ -95,3 +95,11 @@ Right-or-wrong failures observed while using this skill. Each entry: Symptom, Ca
 **Cause**: the secret-word scan covered the whole provider-qualified name, the provider prefix included.
 **Do next time**: nothing by hand; `scripts/tier_check.py` now scans only the model part after the provider separator when `--provider-sep` is passed, and the whole value otherwise (unit tests cover both sides: a provider name carrying "token" passes clean, a secret word in the model part is still flagged).
 **Logged**: 2026-12-15
+
+### An expiry date nothing reads
+
+**Applies to**: writing or reviewing a rule that adds a safeguard field (a date, an owner, a tag) to an exception or waiver.
+**Symptom**: the correction rule required every check exception to carry an expiry date, but no script read the date, no behavior was defined for its passing, and no dated exception had ever been written.
+**Cause**: the field guarded a failure mode (a temporary waiver turning permanent) that existing triggers already cover: the exception sits on the offending line, and the gate runs before every use and update of that content, forcing a re-judgment then.
+**Do next time**: before keeping a safeguard field, name what reads it and what happens when it trips; when nothing does and an existing trigger already forces the revisit, drop the field — a rule is dropped once its mistake cannot happen.
+**Logged**: 2026-12-16
