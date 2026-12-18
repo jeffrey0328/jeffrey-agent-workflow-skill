@@ -2,14 +2,14 @@
 
 | Situation | Read |
 | --- | --- |
-| First turn, before relying on skills or project rules | § Start of conversation |
+| First invocation of any skill in a conversation; first turn, before relying on project rules | § Start of conversation |
 | Finding file roles, experience records or the cross-reference map before editing | § Layout |
 | Installing or locating the canonical checkout | § Install paths |
 | Updating a product or project | § Projects |
 
 ## Start of conversation
 
-Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and skills on it can be hours behind GitHub. On the first turn of every conversation, before relying on any skill or project rule:
+Global rule. A Cloud VM boots from a prebuilt snapshot, so the repositories and skills on it can be hours behind GitHub. Sync a skill's checkout the first time that skill is invoked in a conversation (the `skill` tool call, an `@` or `/` attach, or reading its files), not later and not only on the first turn: the text the invocation returns may already be stale, so the sync is the first action after it, before acting on that text. Later invocations of the same skill in the conversation do not sync again. On the first turn of every conversation, also sync the project repository before relying on any project rule:
 
 1. Run `scripts/git_state.py --agent <current agent app, lowercase name>` for every checkout you will read or change: this skill, other attached skills, and the project repository. It fetches, then reports where the checkout rests against where it belongs, whether it is level with its remote branch, whether it contains the latest trunk, and unfinished work, and prints the move for each flag. A checkout belongs on `<agent>/main` where `origin/<agent>/main` carries `<agent>-spec.md`, otherwise on the trunk (`references/git-workflow.md` § Git workflow, Default flow).
 2. Act on the flags. `BEHIND_REMOTE`: fast-forward only. `BEHIND_TRUNK`: run the update flow first, the project's own trunk-update flow when its rules define one, otherwise merge the trunk into the base branch on a `sync/<agent>-main-trunk-<id>` branch (§ Git workflow, "Merging the trunk into a base branch") and merge that by pull request. `NOT_ON_EXPECTED`, `DETACHED`, `DIRTY`, `EDITING_PROTECTED`, `UNPUSHED`, `NO_UPSTREAM`, `NO_REPO` and `NO_REMOTE`: § Git workflow, "Before any piece of work".
