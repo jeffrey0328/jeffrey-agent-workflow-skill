@@ -9,9 +9,14 @@ opencode-specific tool bindings and runtime behavior for `jeffrey-agent-workflow
 ## Paths
 
 - Global skills: `~/.blackbean/skills/<id>/SKILL.md` (observed 2026-12-15: this skill's folder lives under that directory on this machine). A skill's frontmatter carries `name` and `description`. Source: `packages/core/src/plugin/skill/extend.md` § Skill.
-- Global config: `~/.blackbean/opencode.json` (observed 2026-12-15: the file exists on this machine). Global instructions: `~/.blackbean/AGENTS.md` (source: `extend.md`; not present on this machine, observed 2026-12-15); project instructions: `AGENTS.md` where the guidance applies. Source: `extend.md` § Instructions.
+- Global config: `~/.blackbean/opencode.json` (observed 2026-12-15: the file exists on this machine). Global instructions: `~/.blackbean/AGENTS.md` (source: `extend.md`; present on this machine, observed 2026-12-18: it carries the start-of-conversation bind line below); project instructions: `AGENTS.md` where the guidance applies. Source: `extend.md` § Instructions.
 - Plugins are listed in the config's `plugins` entries, as a package name, a directory or an object with `package` and `options`. Source: `extend.md` § Plugin; observed in `opencode.json`.
 - The pre-2026-12-15 root `~/.config/opencode` is legacy and unused (the root moved to `~/.blackbean` on 2026-12-15); global paths belong under `~/.blackbean`. Data lives in `~/.blackbean/data` and cache in `~/.blackbean/cache` (observed 2026-12-16); the old data root `~/.local/share/opencode` and cache root `~/.cache/opencode` were migrated and removed on 2026-12-16.
+
+## Start of conversation binding
+
+- `~/.blackbean/AGENTS.md` carries one line that every conversation reads before its first action: "Every conversation: before your first action, load the `jeffrey-agent-workflow-skill` skill; before using any other skill, sync its checkout first." That line is this skill's install bind point for the always-on rule; a host that does not inject this file falls back to the skill description alone. Observed 2026-12-18.
+- The sync runs as `python scripts/preflight.py --agent opencode --skill <skill dir> [--project <dir>]`, before acting on the returned skill text (`references/startup-and-layout.md` § Start of conversation).
 
 ## Agent shape and model pinning
 
