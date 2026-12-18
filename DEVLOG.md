@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-18 22:07 +08
+- 改了什么：工作流程技能按「先止漏、再瘦身」重排。① 总目录改成顶部五条每次都要遵守的核心规矩（先同步、中文与汇报形状、有选项的问题都上卡片、判断不猜、写入归高级档），加一张按情形列全必读项的路线表（同一文件可出现在多行）；技能描述第一句写明每次对话行动前加载、用任何别的技能前先同步它的检出、工作换阶段就重新加载，触发词放在前三百字内。② 新增 `scripts/preflight.py`：一条命令对本次要读的技能检出和项目仓库取回并快进只落后远程的干净检出，其余旗标连同处理办法报出；开场同步规则改为先跑这一条，`git_state.py` 留作细查。③ 新增 `scripts/check_hub.py` 检查总目录引用的路径存在、每份参考都被路由、没有「hub §」断链、描述前三百字含加载与同步。④ 验收与维护实践从项目规则文件拆出为 `references/acceptance.md`，按情形直接路由。⑤ 项目规则编写（含两个示例模板）迁到规范检查技能，大仓库探索也迁去；库的统一结构与通用库根键迁到设计品味技能。⑥ 独立对话流程并入 `references/workflow.md` 的「独立对话流程」一节，删原文件。⑦ 看门狗、「新开对话要告知」各自独立成节，提问一节拆出「结尾问题也上卡片」「卡片自带上下文」等小标题。⑧ 四次真实漏写成 `examples/case-index.md` 案例，经验记录填上「已提炼」表。⑨ 全局指令文件加一行，要求每次对话行动前先加载本技能、用别的技能前先同步；`opencode-spec.md` 记下这行的位置与原文作为安装绑定。⑩ 所有指向旧总目录小节的指针改为直接指向参考文件，关联记录、两份说明和本机配置示例同步。
+- 为何：用户指出实际执行里漏得厉害（调用技能前没先同步、回复规矩和结尾卡片屡次没做到），要求用自然语言说到相关内容就能命中、命中一处又不漏别的；采纳 Opus 5.5 只读分析方案：不拆成多个技能，改成核心规矩常驻、按情形列全必读项、脚本兜底，并把不属于工作流程的内容归回已有归属的技能。
+- 涉及：`SKILL.md`、`references/`（`acceptance.md` 新；`workflow.md`、`conversation-norms.md`、`delegate-new-chat.md`、`external-cli-dispatch.md`、`git-workflow.md`、`startup-and-layout.md`、`tier-models.md`、`configuration-updates.md`、`agent-shapes.md`、`project-without-board.md`、`requirements-interview.md`、`update-loop.md`、`cross-reference.md` 改；`chat-workflow.md`、`project-rules.md`、`repo-exploration.md`、`library-structure.md` 迁出）、`scripts/`（`preflight.py`、`test_preflight.py`、`check_hub.py`、`test_check_hub.py` 新）、`examples/case-index.md`（新；原两个模板随项目规则迁出）、`memory/pitfalls.md`、`opencode-spec.md`、`AGENTS.md`、`local.example.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；规范检查技能、设计品味技能与视频剪辑技能侧的指针和日志另行同步。
+
 ## 2026-12-18 20:50 +08
 - 改了什么：开场同步的触发改为每个对话里第一次调用某个技能时，先同步该技能的检出，再按它的内容行事；同一对话里再次调用不再同步。项目仓库仍在第一轮同步。
 - 为何：用户发现技能落后远程十二个提交却用了旧规则，原因是同步只绑在对话第一轮，没绑在技能被调用的那一刻。

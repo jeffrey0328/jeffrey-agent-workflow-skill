@@ -4,7 +4,16 @@ Right-or-wrong failures observed while using this skill. Each entry: Symptom, Ca
 
 ## Distilled
 
-(Empty until the log shows a pattern.)
+Patterns across the log; consult these before adding a new rule.
+
+| Pattern | Entries that show it | Do next time |
+|---------|----------------------|--------------|
+| A precondition on the agent's own action is skipped until one command does it and an always-apply line names it | Stale skill snapshot read as current rules; Reply rules written down but skipped in every report; Submitted a task for human review and did not hang the watcher | Put the rule in the hub's always-apply block and give it a script (`preflight.py`, `check_reply.py`, `check_hub.py`); do not rely on a reference section alone |
+| Prose rules lose to habit; the same correction repeats | Reply rules written down but skipped in every report; Stopped at the read-only part of the user's request | Lift the rule or script it; a repeated correction gets a case in `examples/` |
+| Claimed state must come from a command run now, not from assumption | Stale skill snapshot read as current rules; An exit code of 0 proves nothing (acceptance); Landing a fork failed because the GitHub CLI picked the upstream repository | Read the script's own output (`OK` / `synced`, exit code, guard), re-run it before concluding, and fix the check when it misses a case |
+| A dependent step must run after its input exists | A file read ran in the same parallel block as the copy it depended on | Sequence dependent reads in their own step; read back what was registered |
+| Environment, not the task, explains a mystery stall | Stalled external run that was not dead; Script file blocked by the machine's execution policy; Non-ASCII text piped from the shell into Python came out mangled | Check the environment first (proxy app, policy, encoding), then retry nothing blindly; record the cause |
+| A safeguard nobody reads is dropped; a rule whose mistake cannot happen is deleted | An expiry date nothing reads | Name what reads a field and what happens when it trips; otherwise drop it |
 
 ## Log
 

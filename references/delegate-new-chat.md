@@ -38,7 +38,7 @@ When the user asks to continue in a new **main** chat, keep the `advanced` respo
 4. **Start the watcher in the background** after the chat starts. Watch the returned session, or use the opening time to identify a manually created chat. Notify on the turn-end event only.
 5. **Wait for the turn-end event, and only that.** The transcript is written in batches and can stay quiet for many minutes while the chat works (it also stays quiet while the chat waits for the user to approve a tool call). A quiet transcript is not a finished chat. Do not stop the watch on a timeout, and do not start work that touches the same files until the turn-end event arrives. To see progress without the transcript, look at the files the Handoff names.
 6. **Verify yourself.** Read the new chat's final report, then run the Handoff's Verify checks yourself and read the code or artifacts the report points to; the report is a claim, not evidence. The turn-end event proves the chat stopped, not that the task worked. Send what failed back to the executor with a new brief; a problem that has failed two rounds moves up (`references/tier-models.md` § Fallback).
-7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit, merge and push still follow **Updating skills**: the agent does them itself once the check passes. Project-task commits and post-acceptance merges follow `SKILL.md` § Pull requests: the agent merges itself.
+7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit, merge and push still follow **Updating skills**: the agent does them itself once the check passes. Project-task commits and post-acceptance merges follow `references/git-workflow.md` § Pull requests: the agent merges itself.
 
 ## Stride task dispatch
 
@@ -57,7 +57,10 @@ The exact way to open and watch a new chat belongs to each agent app, not to the
 - The watcher finds the chat by the opening time, not by a baseline taken before the chat exists.
 - The transcript may be written in batches, so a quiet watcher is normal.
 - If the app cannot pre-fill, write the prompt to a file, give the user the path, and tell the user to paste it into a new chat.
-- **Watchdog at 30 minutes (2026-11-24).** A dispatched run (new chat or external CLI job) that has not reported done within 30 minutes of launch must be inspected proactively, never waited on silently: check the log or transcript for recent writes, whether the process is alive, and what the last line was doing. A long wait with no result reads as ignored work. Install a monitor when the job outlives the turn so the check is not left to memory.
+
+## Watchdog
+
+**Watchdog at 30 minutes (2026-11-24).** A dispatched run (new chat or external CLI job) that has not reported done within 30 minutes of launch must be inspected proactively, never waited on silently: check the log or transcript for recent writes, whether the process is alive, and what the last line was doing. A long wait with no result reads as ignored work. Install a monitor when the job outlives the turn so the check is not left to memory.
 
 ## Limits
 

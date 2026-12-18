@@ -1,95 +1,57 @@
 ---
 name: jeffrey-agent-workflow-skill
 description: >-
-  Load on every first turn for the user's shared operating workflow: startup sync,
-  requirements, task splitting and handoff, model tiers, Git and pull requests,
-  conversation and evidence rules, memory and skill updates, and external installs.
-  Routes Rule vs Skill triage, project rules (AGENTS.md, adapters, .mdc), libraries,
-  large-repo exploration and external CLI dispatch. The task board itself uses
-  stride-workbench. 工作流程 skill / 工作流 skill / workflow skill / jeffrey-agent-workflow-skill.
+  Load before acting in every conversation and before using any other skill
+  (sync that skill's checkout first); reload when the work changes stage.
+  Covers the user's operating workflow: aligning requirements and splitting
+  tasks, dispatching to a chat, subagent or external CLI, model tiers and
+  fallback, verifying a change and recording a demo video, Git, commit, merge
+  and pull requests, writing project rules and AGENTS.md, building a library,
+  exploring a large repo, unattended runs, corrections, installing skills and
+  plugins, skill and memory updates, question cards, reply rules, research
+  evidence. 工作流程 skill / 工作流 skill / workflow skill /
+  jeffrey-agent-workflow-skill.
 ---
 
 # Agent workflow
 
-The user's shared operating workflow.
+The user's shared operating workflow. Read **every** item in the matching row; if two rows match, read both. Reload this hub when the work changes stage.
 
-- **Required:** Attach once on the first turn, even if the project sync script is missing; reading `SKILL.md` alone does not count. Keep applying it on later turns.
-- **Every report (2026-12-12):** the reply rules in § Language (Chinese prose, no English words) and § Report shape (what changed, then what is different in practice, with benefit and risk) apply to every reply, not only when the topic is reporting. Before sending a report after a change or a decision, write the draft to a temporary file and run `scripts/check_reply.py --report <file>`; fix every finding first.
-- **Startup:** Follow § Start of conversation; read § Suspended content, § Asking the user, § Language, § Unrelated input and § Memory updates below.
-- Read matching rules in `references/` and relevant cases in `examples/`. Apply only the process the user supplied.
+## Always apply
 
-## Workflow
-Project split: [stages, feedback and judgment](references/workflow.md). No split: [standalone chat](references/chat-workflow.md).
+1. **Sync first.** Before acting on a skill's text, sync its checkout: `python scripts/preflight.py --agent <agent> --skill <dir>`; on the first turn also the project repo. Re-read if the text changed. Rule: `references/startup-and-layout.md` § Start of conversation.
+2. **Chinese prose, report shape.** Replies are Simplified Chinese with no English words in prose. A report after a change or decision: what changed, then what is different in practice (benefit, risk, what to accept). Run `python scripts/check_reply.py --report <file>` on the draft; fix every finding. Rule: `references/conversation-norms.md` § Language.
+3. **Cards for every question with options.** Any yes/no or preset question, including a closing one, goes on a question card carrying its own context. Never ask what the user already answered. Rule: `references/conversation-norms.md` § Asking the user.
+4. **No guessed judgment.** Stop and report up the chain; the main chat judges, the user last. Rule: `references/workflow.md` § When a judgment comes up.
+5. **Writers.** Memory, skill and rule writes are `advanced` work; ask before a memory write and say afterwards what changed. Rule: `references/configuration-updates.md` § Memory updates.
 
-## Suspended content
-[Suspension and restoration](references/conversation-norms.md#suspended-content)
+## Situations — read every item in the row
 
-## Asking the user
-[Questions and cards](references/conversation-norms.md#asking-the-user)
-
-## Language
-[User-facing replies](references/conversation-norms.md#language)
-
-## Unrelated input
-[Unrelated requests and new-chat notices](references/conversation-norms.md#unrelated-input)
-
-## Research and evidence
-[Research and lookup](references/conversation-norms.md#research-and-evidence)
-
-## Installing external skills and plugins
-[First install, repeat install or reported problem](references/configuration-updates.md#installing-external-skills-and-plugins)
-
-## Updating skills
-[Skill maintenance and any content edit](references/configuration-updates.md#updating-skills)
-
-## Memory updates
-[Memory writes and profile maintenance](references/configuration-updates.md#memory-updates)
-
-## Start of conversation
-[Sync before relying on a checkout](references/startup-and-layout.md#start-of-conversation)
-
-## Git workflow
-[Project branches and repository workflow](references/git-workflow.md#git-workflow)
-
-## Privacy in committed content
-[Before a commit, push or secret collection](references/git-workflow.md#privacy-in-committed-content)
-
-## Pull requests
-[Acceptance, merge and callbacks](references/git-workflow.md#pull-requests)
-
-## Rules, Skills and repos
-
-**Before creating:** follow `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage and confirmation, even for built-in `create-rule` or `create-skill`.
-
-| Situation | Read |
+| The user says, or the work is | Read all of these |
 | --- | --- |
-| Tier, model configuration, switch or fallback | `references/tier-models.md` |
-| Rule vs Skill, rule creation, `.mdc` or where content belongs | `jeffrey-agent-check-skill/references/content-boundaries.md` |
-| Project rules, `AGENTS.md`, `.agents/` or adapters | `references/project-rules.md` §1.0 onward |
-| Large repo, scan timeout, monorepo exploration | `references/repo-exploration.md` |
-| Create, extend or move a library; name or file an entry | `references/library-structure.md` |
-| Idea or request with unclear requirements | `references/requirements-interview.md` |
-| Project without the task board; in-project standalone record | `references/project-without-board.md` |
-| Role-based app | `references/agent-shapes.md` |
-| Hand off execution to a subagent or separate chat, including a board task | `references/delegate-new-chat.md` |
-| Run a task via an external CLI | `references/external-cli-dispatch.md` |
-| Prove a change on the real artifact, a project's verification skill and feature map, review by artifacts, a demo video for the user's acceptance, formal verification | `references/verification.md` |
-| The user points out a mistake, a correction repeats, making a recurring mistake impossible, the rule↔enforcement table, when to run the de-prose audit | `references/corrections.md` |
-| Work that runs while the user is away, the unattended contract and decision log, event-driven automation | `references/unattended-runs.md` |
-| Create or edit a skill and its companions | `/jeffrey-agent-check-skill` |
-| Work in this skill's domain showed something it does not yet hold (a manual step done twice, a preference, a failure, a case, outdated text) | `references/update-loop.md` |
+| new project or feature, requirements unsettled | `references/workflow.md` § Workflow · `references/requirements-interview.md` · `references/tier-models.md` § Switching models · `references/delegate-new-chat.md` · `references/verification.md` · `references/git-workflow.md` |
+| a request done directly, no split | `references/workflow.md` § Standalone flow · `references/tier-models.md` § Tier set · `references/delegate-new-chat.md` · `references/verification.md` |
+| hand off execution to a chat, subagent or role; a board task | `references/delegate-new-chat.md` · `references/tier-models.md` § Switching models + § Fallback · `references/git-workflow.md` § Git workflow · `references/conversation-norms.md` § Announcing a new chat |
+| an external CLI the user names | `references/external-cli-dispatch.md` · `references/external-worker.md` · `references/delegate-new-chat.md` § Watchdog · `references/tier-models.md` § Dispatch choices |
+| model tiers, two failed rounds, fallback, parallel work | `references/tier-models.md` · `references/workflow.md` § Workflow step 5 · `references/acceptance.md` |
+| acceptance, demo video, verification, review by artifacts, formal proof | `references/verification.md` · `references/acceptance.md` · `references/tier-models.md` § Fallback |
+| commit, merge, pull request, branch, trunk sync, worktree | `references/git-workflow.md` · `references/startup-and-layout.md` § Start of conversation · `references/tier-models.md` § New-project ask |
+| project rules, AGENTS.md, .mdc, migrating project rules | `jeffrey-agent-check-skill/references/project-rules.md` · `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage · `jeffrey-agent-check-skill/references/repo-exploration.md` |
+| a library, filing an entry, a principle | `jeffrey-design-taste-skill/references/library.md` · `jeffrey-design-taste-skill/references/library-structure.md` |
+| unattended runs, working while away, event automation | `references/unattended-runs.md` · `references/verification.md` § Prove the real artifact |
+| a correction, a recurring review comment, the same mistake again | `references/corrections.md` · `jeffrey-agent-check-skill/references/de-prose-audit.md` |
+| installing an external skill or plugin | `references/configuration-updates.md` § Installing external skills and plugins · `jeffrey-agent-check-skill/references/memory-norms.md` § Write |
+| editing a skill, a memory write, a profile update | `references/configuration-updates.md` § Updating skills + § Memory updates · `jeffrey-agent-check-skill/references/skill-authoring.md` · `references/cross-reference.md` · `references/git-workflow.md` § Pull requests |
+| research, looking something up | `references/conversation-norms.md` § Research and evidence |
+| a message may not belong here, opening a new chat | `references/conversation-norms.md` § Unrelated input + § Announcing a new chat · `references/delegate-new-chat.md` § Agent-specific procedure |
+| role-based app, no task board, a large repo | `references/agent-shapes.md` · `references/project-without-board.md` · `jeffrey-agent-check-skill/references/repo-exploration.md` |
+| a rule marked 不生效 / NOT IN EFFECT | `references/conversation-norms.md` § Suspended content |
+| after work in this skill's domain | `references/update-loop.md` · `memory/pitfalls.md` § Distilled |
 
 ## Agent-specific spec index
-Read this folder's `<agent>-spec.md` (lowercase app name) on the current app's base branch, if present. Judge ownership automatically per `jeffrey-agent-check-skill/references/content-boundaries.md` § Judging agent-specific content.
+
+Read this folder's `<agent>-spec.md` (lowercase app name) on the current app's base branch, if present. Ownership: `jeffrey-agent-check-skill/references/content-boundaries.md` § Judging agent-specific content.
 
 ## Global commands
+
 Run `/tokenreview` directly to open the token usage page.
-
-## Layout
-[File roles and experience records](references/startup-and-layout.md#layout)
-
-## Install paths
-[Canonical checkout and installation](references/startup-and-layout.md#install-paths)
-
-## Projects
-[Project documentation updates](references/startup-and-layout.md#projects)
