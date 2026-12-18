@@ -84,7 +84,8 @@ Records **who references each tracked file** and whether the reference is to the
 ### delegate-new-chat.md
 | Referenced by | Scope |
 |---------------|------|
-| `SKILL.md` § Rules, Skills and repos route row; `references/workflow.md` § Workflow steps 3–4; `references/conversation-norms.md` § Unrelated input | § Stride tasks: one chat per task (concept + pointer) / § When to delegate / § Agent-specific procedure |
+| `SKILL.md` § Rules, Skills and repos route row; `references/workflow.md` § Workflow step 4; `references/chat-workflow.md` § Steps 3; `references/conversation-norms.md` § Unrelated input | Handoff and dispatch / § Agent-specific procedure |
+| `references/tier-models.md` § Switching models (new-chat route) | Handoff and dispatch |
 | `README.md` / `README-EN.md` (Features / Common changes / 「功能介绍」/「常见改动」) | Whole file |
 | `stride-workbench` `references/dispatch.md` (intro + § What to do) + `references/workflow.md` § Handoff and checks › Dispatch | Points to the app spec via § Agent-specific procedure (pointer) |
 | `<agent>-spec.md` on each agent's base branch | § Agent-specific procedure (contract); each spec carries its own execution details |
@@ -117,7 +118,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/configuration-updates.md` § Updating skills + § Memory updates (writers) | § Not configured here |
 | `references/git-workflow.md` § Git workflow (first creation of `<agent>/main`) | § New-project ask |
 | `scripts/tier_check.py` (key set, value shape, override rule as checks) | § Tier set + § Values + § Pre-dispatch checks |
-| `references/delegate-new-chat.md` intro (executor is a new chat, never a subagent; only small pieces may run as a subagent batch) | § Switching models |
+| `references/delegate-new-chat.md` intro + § Stride task dispatch; `references/chat-workflow.md` § Steps 3 | § Switching models |
 | `references/external-worker.md` § Scope (a worker's subagent batch for its own task's pieces) | § Switching models |
 | `references/external-cli-dispatch.md` § Dispatch choices | Whole file |
 | `references/external-cli-dispatch.md` § Codex CLI (quota card skips `design`) + § Worker context (model switch → new session) | § Fallback |
@@ -127,7 +128,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/chat-workflow.md` § Steps 1 (the main chat works out the how-to; no tier judgment) | § Tier set (Which tier applies) |
 | `references/chat-workflow.md` § Shared mechanics | § Switching models |
 | `references/chat-workflow.md` § Steps 4 (failed rounds) | § Fallback |
-| `references/project-without-board.md` § Unchanged | § Tier set + § Pre-dispatch checks + § Fallback |
+| `references/project-without-board.md` § Unchanged | § Tier set + § Pre-dispatch checks + § Fallback + § Switching models |
 | `references/agent-shapes.md` § Tiers as roles + § Translation + § Who does what + § Unchanged in both shapes | § Tier set (incl. Not configured here) + § Main chat + § Pre-dispatch checks + § Switching models + § Values + § Fallback |
 | `references/verification.md` § Second opinion | § Switching models › Second opinion |
 | `references/project-rules.md` § Acceptance and maintenance practices (early takeover and delegated pieces) | § Fallback |

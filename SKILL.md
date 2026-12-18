@@ -71,7 +71,7 @@ Project split: [stages, feedback and judgment](references/workflow.md). No split
 | Idea or request with unclear requirements | `references/requirements-interview.md` |
 | Project without the task board; in-project standalone record | `references/project-without-board.md` |
 | Role-based app | `references/agent-shapes.md` |
-| New chat for pure execution or a Stride task | `references/delegate-new-chat.md` |
+| Hand off execution to a subagent or separate chat, including a board task | `references/delegate-new-chat.md` |
 | Run a task via an external CLI | `references/external-cli-dispatch.md` |
 | Prove a change on the real artifact, a project's verification skill and feature map, review by artifacts, a demo video for the user's acceptance, formal verification | `references/verification.md` |
 | The user points out a mistake, a correction repeats, making a recurring mistake impossible, the rule↔enforcement table, when to run the de-prose audit | `references/corrections.md` |

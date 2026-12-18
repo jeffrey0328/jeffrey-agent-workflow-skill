@@ -263,7 +263,7 @@ User may always override with explicit `/skill-name`.
 
 ## Context
 
-- **One conversation = one [acceptance unit]** (compile-passing chunk); **new chat** for the next unit.
+- **Keep an execution record for each [acceptance unit]** (compile-passing chunk); choose the dispatch route in the workflow skill's tier-model guide.
 
 ## Must not
 

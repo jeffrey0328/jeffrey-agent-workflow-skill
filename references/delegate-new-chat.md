@@ -1,10 +1,10 @@
-# Hand a task's execution to a new chat
+# Hand off execution
 
-Use this for **task-sized execution** on `pure` (`references/tier-models.md` § Tier set): the plan is decided and what is left is carrying it out (copy, move, edit, implement, run, report). Open a task chat for that work. For a bounded piece of a task, follow the subagent route in `references/tier-models.md` § Switching models. Where the app can only pre-fill, the user starts the chat on the selected model. For board dispatch, the task board flow is in `stride-workbench` `references/dispatch.md`; opening and watching the chat follow § Agent-specific procedure.
+Use this when a plan is settled and the work is ready for `pure` execution. Choose the dispatch route in `references/tier-models.md` § Switching models. The Handoff and verification apply regardless of route; the opening and watching steps below apply when using a new chat. For board dispatch, also follow `stride-workbench` `references/dispatch.md` for board operations.
 
 ## When to delegate
 
-The main chat delegates execution. Task-sized work goes to a new `pure` chat; bounded pieces use the subagent route above. The main chat fixes the same problem itself after two failed `pure` rounds (`references/tier-models.md` § Fallback).
+The main chat delegates execution with a Handoff and retains the acceptance decision. For failed execution rounds, follow `references/tier-models.md` § Fallback.
 
 - **A 「任务台」 task:** the Handoff (`.stride/<task id>/plan.md`) and the script checks (`checks.json`) were written when the work was split, so delegate right away. A task without a Handoff is not delegated until the Handoff is written. The rules for them are `stride-workbench` § Handoff and checks.
 - **Ad-hoc work outside the board:** the main chat writes the Handoff to the plans directory first, then delegates (§ Steps). A short Handoff is fine for a small piece; it still goes through one.
@@ -31,17 +31,18 @@ When the user asks to continue in a new **main** chat, keep the `advanced` respo
 
 ## Steps
 
-1. **Write the Handoff** to `<plans dir>/<task>.md` (the current agent app's plans directory). Put everything the other chat needs there; it does not see this conversation. Limits name what it must not do (version bumps, DEVLOG, commit, push) when the parent keeps those.
+1. **Write the Handoff** to `<plans dir>/<task>.md` (the current agent app's plans directory). Give the executor everything it needs to work from the brief and files. Include limits on version bumps, DEVLOG, commit and push where the main chat retains those decisions.
+   - **When using a subagent:** send the Handoff to the subagent on the execution model. Use the task's assigned directory and record the run for follow-up. When it reports back, verify the checks and artifacts as in step 6 before accepting the work. Steps 2–5 apply only to a separate new chat.
 2. **Open the prompt once.** Use the current agent app's new-chat procedure with a prompt like: read the plan file and execute its Handoff. Use full paths. Keep the prompt short; long text goes in the plan file.
-3. **Tell the user** to create the new chat, pick the model, and send. Opening only pre-fills: it cannot create the chat, send, or set a model. Then stop. Do not hand anything over and do not start watching until the user says the chat is created.
-4. **Start the watcher in the background** after the user confirms. It must find a chat created after the opening time, so it works although the chat already exists. Notify on the turn-end event only.
+3. **Confirm the chat has started.** Where the app only pre-fills, tell the user to select the model and send, then wait for the user to confirm the chat was created. Where the app starts the chat itself, use the resulting session record.
+4. **Start the watcher in the background** after the chat starts. Watch the returned session, or use the opening time to identify a manually created chat. Notify on the turn-end event only.
 5. **Wait for the turn-end event, and only that.** The transcript is written in batches and can stay quiet for many minutes while the chat works (it also stays quiet while the chat waits for the user to approve a tool call). A quiet transcript is not a finished chat. Do not stop the watch on a timeout, and do not start work that touches the same files until the turn-end event arrives. To see progress without the transcript, look at the files the Handoff names.
 6. **Verify yourself.** Read the new chat's final report, then run the Handoff's Verify checks yourself and read the code or artifacts the report points to; the report is a claim, not evidence. The turn-end event proves the chat stopped, not that the task worked. Send what failed back to the executor with a new brief; a problem that has failed two rounds moves up (`references/tier-models.md` § Fallback).
 7. **Finish.** Do the parts the Handoff left to the parent. For skill-repo changes, commit, merge and push still follow **Updating skills**: the agent does them itself once the check passes. Project-task commits and post-acceptance merges follow `SKILL.md` § Pull requests: the agent merges itself.
 
-## Stride tasks: one chat per task
+## Stride task dispatch
 
-Every 「任务台」 task runs in a new chat of its own. One **main chat** drives the progress: it claims tasks on the board, opens the task chats, and does the 「任务台」 ticking and submission; it does not execute tasks itself. The task chat owns execution, checks and submission. **Route every follow-up piece before sending it:** a follow-up on the same task returns to the original task chat; a follow-up that belongs to another tier (a `design` revision, or a problem the escalation chain moved to `fallback`) opens a **new chat** on that tier's model with a handoff file — never stuff it into the original chat. The main chat verifies each result itself and does the board writes. The execution details — handoff prerequisite, opening the chat, model selection, watching to the turn end and verifying — are agent-specific and live in the current agent app's spec (`SKILL.md` § Agent-specific spec index). This dispatch division is this skill's; how to operate the stride tool itself (claim, callbacks, wrap-up, merge on acceptance) is `stride-workbench` `references/dispatch.md`.
+The main chat drives progress, chooses a supported executor via `references/tier-models.md` § Switching models, verifies each result and handles the board updates. The executor implements and checks the task. Keep the execution run associated with the task so feedback goes back to the same executor when the app supports resuming it. Route work that has moved to another tier through that tier's own procedure. Use `stride-workbench` `references/dispatch.md` for claim, callbacks, submission, wrap-up and merge on acceptance; use the current app's spec for its dispatch and monitoring capabilities.
 
 ## Multi-variant requests
 

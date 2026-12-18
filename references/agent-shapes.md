@@ -21,8 +21,8 @@ Which shape the current agent app is, and how it creates a role and pins its mod
 | Main chat (`advanced`) | The human-facing `advanced` role |
 | Way 1: new chat or run, re-dispatched (`references/tier-models.md` § Switching models) | A fresh session of a role of the needed tier, or a new role |
 | Way 2, judgment: subagent pinned to a model | One short question to a role of the needed tier; the answer returns to the human-facing role |
-| Way 2, parallel small pieces: a batch of pinned subagents | Several short calls in one round, one piece each, to `pure` roles, made by the human-facing role or by the role holding the task (for its own task's pieces); the results return to the caller, and a task role's results ride in its report to the human-facing role. The disjoint-files condition holds unless the app's spec records that each role session works on its own copy of the files |
-| Task chat, one task per chat | The role session holding the task, one task per session |
+| Way 2, execution: a pinned subagent | Assign the task or piece to a `pure` role. For independent pieces, dispatch in parallel using the test in `references/tier-models.md` § Switching models. The results return to the caller |
+| Execution run associated with a task | Record the role session or call that holds the task so acceptance and feedback can find it |
 | `advanced` takes a problem over after two failed `pure` rounds | The human-facing role fixes it itself; no new role |
 | Fallback re-dispatch in a new chat | A fresh `fallback` role session with the re-dispatch brief; the failed roles' session ids go in the task notes |
 | `design` revision continues the generation session | The `design` role keeps that task's generation session |
