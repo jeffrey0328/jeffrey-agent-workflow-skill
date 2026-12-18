@@ -5,7 +5,7 @@ One skill, one four-tier system, two carriers (writer design, 2026-11-26, open t
 - **Conversational app** — opens as many chats as it needs. Every rule in this skill is written in its terms (main chat, new chat, subagent); follow them as written.
 - **Role-based app** — work is split into roles; each role has a duty, the projects it takes part in and a fixed model, and one role faces the human and creates or assigns the other roles. Read the rest of the skill through the translation below.
 
-Which shape the current agent app is, and how it creates a role and pins its model, is in its spec (`SKILL.md` § Agent-specific spec index). Until the spec records role-model pinning as verified, the app runs no role mode: stop and report. How a role-based app takes unrelated input (`SKILL.md` § Unrelated input) is its spec's to state too (2026-11-26).
+Which shape the current agent app is, and how it creates a role and pins its model, is in its spec (`SKILL.md` § Agent-specific spec index). Until the spec records role-model pinning as verified, the app runs no role mode: stop and report. How a role-based app takes unrelated input (`references/conversation-norms.md` § Unrelated input) is its spec's to state too (2026-11-26).
 
 ## Tiers as roles
 
@@ -26,13 +26,13 @@ Which shape the current agent app is, and how it creates a role and pins its mod
 | `advanced` takes a problem over after two failed `pure` rounds | The human-facing role fixes it itself; no new role |
 | Fallback re-dispatch in a new chat | A fresh `fallback` role session with the re-dispatch brief; the failed roles' session ids go in the task notes |
 | `design` revision continues the generation session | The `design` role keeps that task's generation session |
-| Every new chat is announced (`SKILL.md` § Unrelated input) | Every role created or assigned is announced: which role, which task, which model |
+| Every new chat is announced (`references/conversation-norms.md` § Announcing a new chat) | Every role created or assigned is announced: which role, which task, which model |
 
 ## Who does what
 
-- **Only the human-facing role dispatches.** It creates and assigns roles, hands out tasks, counts failed rounds, keeps the dispatch record, does the acceptance bookkeeping (board or `references/project-without-board.md`) and is the only role that speaks to the user or asks the user on a card. Every other role finishes its task or stops and reports to it (`SKILL.md` § Workflow › When a judgment comes up), within the limits of `references/external-worker.md` § Scope and § Output; a role holding a task may make the parallel-pieces calls of the Translation table for its own task, and creating roles, opening sessions and speaking to the user stay with the human-facing role.
-- **Writers stay fixed.** Memory entries, skill files and rule files are written by the human-facing `advanced` role, which announces memory writes (`SKILL.md` § Memory updates; `references/tier-models.md` § Tier set, Not configured here).
+- **Only the human-facing role dispatches.** It creates and assigns roles, hands out tasks, counts failed rounds, keeps the dispatch record, does the acceptance bookkeeping (board or `references/project-without-board.md`) and is the only role that speaks to the user or asks the user on a card. Every other role finishes its task or stops and reports to it (`references/workflow.md` § When a judgment comes up), within the limits of `references/external-worker.md` § Scope and § Output; a role holding a task may make the parallel-pieces calls of the Translation table for its own task, and creating roles, opening sessions and speaking to the user stay with the human-facing role.
+- **Writers stay fixed.** Memory entries, skill files and rule files are written by the human-facing `advanced` role, which announces memory writes (`references/configuration-updates.md` § Memory updates; `references/tier-models.md` § Tier set, Not configured here).
 
 ## Unchanged in both shapes
 
-Tier values are the user's picks (`references/tier-models.md` § Values); C1–C5 before every dispatch; the escalation chain `pure` → `advanced` → `fallback` after two counted rounds on a problem (a change plus a failed check, whatever the cause), and `design` never falls back (§ Fallback there); the project and standalone-chat flows; `SKILL.md` § Git workflow and § Pull requests.
+Tier values are the user's picks (`references/tier-models.md` § Values); C1–C5 before every dispatch; the escalation chain `pure` → `advanced` → `fallback` after two counted rounds on a problem (a change plus a failed check, whatever the cause), and `design` never falls back (§ Fallback there); the project and standalone-chat flows; `references/git-workflow.md` § Git workflow and § Pull requests.
