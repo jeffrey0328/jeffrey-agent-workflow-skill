@@ -1,15 +1,17 @@
 # Hand a task's execution to a new chat
 
-Use this for **execution**, which is every task's execution and is `pure`'s alone (`references/tier-models.md` § Tier set, 2026-12-11): the plan is decided and what is left is carrying it out (copy, move, edit, implement, run, report). The executor is a new chat, never a subagent: task-sized work changes model only through a new chat (`references/tier-models.md` § Switching models); only small pieces cut out of work — by the main chat, or by the task chat for its own task — may run as a subagent batch, per that section's way 2. Where the app can only pre-fill, the user starts that chat on the model the user picks. Stride task dispatch: how to mark the task chat, open it, pick its model, watch it and hand it back is agent-specific — read the current agent app's spec (`SKILL.md` § Agent-specific spec index). The board flow (claim, callbacks, wrap-up) is `stride-workbench` `references/dispatch.md`. How a new chat is opened and watched is specific to each agent app: see **Agent-specific procedure**.
+Use this for **task-sized execution** on `pure` (`references/tier-models.md` § Tier set): the plan is decided and what is left is carrying it out (copy, move, edit, implement, run, report). Open a task chat for that work. For a bounded piece of a task, follow the subagent route in `references/tier-models.md` § Switching models. Where the app can only pre-fill, the user starts the chat on the selected model. For board dispatch, the task board flow is in `stride-workbench` `references/dispatch.md`; opening and watching the chat follow § Agent-specific procedure.
 
 ## When to delegate
 
-Delegate every task's execution (2026-12-11). The main chat does not weigh the Handoff against doing the work itself, and there is no task it keeps because it is small: it is the `advanced` tier and does not execute, so every edit, move, implementation or run that carries out a task goes to a new `pure` chat. The one execution it does itself is the fix after two failed `pure` rounds (`references/tier-models.md` § Fallback).
+The main chat delegates execution. Task-sized work goes to a new `pure` chat; bounded pieces use the subagent route above. The main chat fixes the same problem itself after two failed `pure` rounds (`references/tier-models.md` § Fallback).
 
 - **A 「任务台」 task:** the Handoff (`.stride/<task id>/plan.md`) and the script checks (`checks.json`) were written when the work was split, so delegate right away. A task without a Handoff is not delegated until the Handoff is written. The rules for them are `stride-workbench` § Handoff and checks.
 - **Ad-hoc work outside the board:** the main chat writes the Handoff to the plans directory first, then delegates (§ Steps). A short Handoff is fine for a small piece; it still goes through one.
 
 Judgment calls, design decisions, planning and acceptance, and writing memory, rules and skills are not execution. The main chat does them itself, whatever the Handoff size.
+
+When the user asks to continue in a new **main** chat, keep the `advanced` responsibilities and use the user's requested model for that chat. Extend the Handoff with the current project directory, decisions and limits, completed steps with evidence, unresolved items, and where to stop for the user's review. Carry forward the execution-tier choice for delegated pieces. The new main chat picks up from the verified state.
 
 ## What each piece does
 

@@ -6,7 +6,7 @@ You are an external worker: a model run through a command line by the user's mai
 
 - Commit only on the branch the brief names. Never merge, never push the trunk or the base branch.
 - Anything the brief and the files do not settle: stop and report it. Do not guess. A brief that carries a Handoff plan also binds you to the worker rules at its top.
-- Do not write any memory — including your own CLI's memory. Do not edit skills, rules or global configuration. Do not touch the 任务台. Do not start other agents. Each of these is allowed only when the brief names it. One standing exception (`references/tier-models.md` § Switching models, way 2): for small pieces of your own task you may run a batch of subagents, one per piece, each on the model the brief names, when the pieces touch disjoint files and none needs another's output — subagents only, never a new chat or session.
+- Do not write any memory — including your own CLI's memory. Do not edit skills, rules or global configuration. Do not touch the 任务台. Do not start other agents. Each of these is allowed only when the brief names it. One standing exception (`references/tier-models.md` § Switching models, way 2): for small pieces of your own task you may use one subagent per piece, on the model the brief names. Apply that section's parallelism test before running pieces together. Opening new chats stays with the main chat.
 - Follow the project's rules on project facts, code and releases. Skip the parts written for the host app: link-format reply rules, skill attachment, board flow, first-turn sync.
 
 ## Evidence
