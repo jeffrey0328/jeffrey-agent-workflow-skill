@@ -110,12 +110,10 @@ The main chat runs C1 → C5 before **every** dispatch. Any failure blocks the d
 
 ## Switching models
 
-A running chat never changes model (§ Main chat). When work needs another model or another tier's capability, there are exactly two legal ways (2026-11-25):
+A running chat never changes model (§ Main chat). The tier determines who does the work and on which model; the current app's capabilities determine how it runs.
 
-1. **A new chat or run, re-dispatched** — every task's execution on `pure`, and the `fallback` takeover (§ Fallback). Every task-sized piece of work goes this way; a whole task never goes to a subagent.
-2. **A subagent** — a chat spawns a subagent pinned to the needed model; its result comes back to the chat that spawned it. Two uses:
-   - **Judgment** — the main chat spawns it for short judgment-type work (one call, one answer).
-    - **Small execution pieces** — the main chat, or a task chat within its own task, sends a bounded piece with settled steps to one `pure` subagent. Give each piece its fixed inputs, allowed paths, expected output and how to check it. Run independent pieces concurrently using the test below. The main chat reads the actual outputs and verification evidence and makes the acceptance decision. A task chat reports each piece's evidence and unresolved issues back to the main chat. For failed checks, see § Fallback.
+1. **A new chat or run** — use this if the app cannot run the execution task through a subagent with the selected model, required tools, workspace and evidence return, or if the user asks for a new chat. Follow `references/delegate-new-chat.md`. The `fallback` takeover still uses a fresh chat or run (§ Fallback). A configured external command-line run follows `references/external-cli-dispatch.md` § Dispatch choices.
+2. **A subagent** — the default for `pure` execution where supported, for a whole task or a piece of one. The main chat gives the executor a Handoff, including fixed inputs, allowed paths, expected outputs and checks. For independent pieces, run them concurrently using the test below. The executor returns the artifacts, check results and open issues. The main chat reads the evidence and decides acceptance; an executor that delegates pieces includes their results in its report. For failed checks, see § Fallback. The main chat may also use a subagent for a short second opinion on a judgment, keeping the decision itself.
 
 **Deciding what can run in parallel.** Apply this test to whole tasks and small pieces before dispatch:
 
@@ -125,4 +123,4 @@ A running chat never changes model (§ Main chat). When work needs another model
 
 **Second opinion (2026-12-07).** A contested decision or a review may ask for a second opinion: the same brief runs on a model from another vendor, through whichever of the two ways the current agent app supports. The model is the user's pick, never the agent's, and a second opinion never changes who carries a task. The chat that asked for it owns the result: it reads the second opinion and writes its own summary. Verification-side use: `verification.md` § Second opinion.
 
-Whether and how an app pins a subagent to a model is in its spec (`SKILL.md` § Agent-specific spec index). Until the spec records the mechanism as verified, way 2 is unavailable on that app: judgment work also goes through way 1, and no parallel batch runs. On a role-based app both ways are carried by roles (`references/agent-shapes.md` § Translation).
+Read the current app's spec for supported dispatch methods and verified model pinning (`SKILL.md` § Agent-specific spec index). If subagent model pinning is unavailable, use the supported new-chat or role-session route on the selected model. On a role-based app both ways are carried by roles (`references/agent-shapes.md` § Translation).
