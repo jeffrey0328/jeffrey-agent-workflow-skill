@@ -31,7 +31,7 @@ The split lands as one pull request that creates the store. Every later change t
 | Board step | Without the board |
 | --- | --- |
 | Tasks on the board, with Handoffs | `.tasks/index.md` + `.tasks/<id>.md` |
-| Claim | The main chat takes the next `todo` row in order and sets it `in progress` on the task branch |
+| Claim | The main chat takes ready `todo` rows in order up to the available execution capacity and sets each `in progress` on its task branch |
 | Acceptance on the board | The main chat re-runs the script checks and they pass, then the user agrees in conversation; the main chat sets `accepted` |
 | `task.accepted` callback, then merge | No callback: the main chat merges right after the user's agreement, along the unchanged branch path of `SKILL.md` § Git workflow |
 | Evidence uploads | No upload step; the main chat shows the evidence acceptance needs in conversation and summarizes it in `.tasks/<id>.md` |
@@ -39,4 +39,4 @@ The split lands as one pull request that creates the store. Every later change t
 
 ## Unchanged
 
-The tiers (`references/tier-models.md` § Tier set); pre-dispatch checks C1–C5 (§ Pre-dispatch checks there); the escalation chain `pure` → `advanced` → `fallback` (a round is a change plus a failed check, whatever the cause), and `design` never falling back (`references/tier-models.md` § Fallback); one task per chat or role, one task at a time; the Git workflow, task ids in every commit title and the epic/batch exception; locked check scripts, cumulative regression and the batch cap (`references/project-rules.md` § Acceptance and maintenance practices).
+The tiers (`references/tier-models.md` § Tier set); pre-dispatch checks C1–C5 (§ Pre-dispatch checks there); the escalation chain `pure` → `advanced` → `fallback` (a round is a change plus a failed check, whatever the cause), and `design` never falling back (§ Fallback there); dispatch and parallelism (§ Switching models there); the Git workflow, task ids in every commit title and the epic/batch exception; locked check scripts, cumulative regression and the batch cap (`references/project-rules.md` § Acceptance and maintenance practices).
