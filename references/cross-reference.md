@@ -22,6 +22,8 @@ Records **who references each tracked file** and whether the reference is to the
 | Referenced by | Scope |
 |---------------|------|
 | `SKILL.md` § Git workflow + § Privacy in committed content + § Pull requests | Matching sections |
+| `references/tier-models.md` § Switching models (separate checkouts for independent branch work) | § Git workflow |
+| `references/verification.md` § Demo video for acceptance (separate checkout for recording) | § Git workflow |
 | **Cites:** `references/external-cli-dispatch.md` § Branch discipline; `references/tier-models.md` § New-project ask; sibling `jeffrey-agent-check-skill/references/rule-norms.md` § Which home | § Git workflow |
 | **Cites:** sibling `jeffrey-agent-toolbox-skill/references/private-input.md` | § Privacy in committed content |
 | **Cites:** `SKILL.md` § Asking the user; sibling `jeffrey-agent-check-skill/references/preferences.md` § Working style; the repository's `AGENTS.md` | § Pull requests |
@@ -128,6 +130,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/project-without-board.md` § Unchanged | § Tier set + § Pre-dispatch checks + § Fallback |
 | `references/agent-shapes.md` § Tiers as roles + § Translation + § Who does what + § Unchanged in both shapes | § Tier set (incl. Not configured here) + § Main chat + § Pre-dispatch checks + § Switching models + § Values + § Fallback |
 | `references/verification.md` § Second opinion | § Switching models › Second opinion |
+| `references/project-rules.md` § Acceptance and maintenance practices (early takeover and delegated pieces) | § Fallback |
 | **Cites:** `SKILL.md` § Agent-specific spec index (§ Switching models: subagent pinning per app) + § Updating skills + § Asking the user (§ Values + C5: the provider ask is a fresh pick every dispatch); `references/external-cli-dispatch.md` § Dispatch choices (CLI list, thinking level and forwarding mode asked); `references/project-rules.md` § Acceptance and maintenance practices (failure triage before fallback); `references/chat-workflow.md` (§ Tier set Which tier applies + Not configured here: the standalone-chat flow); `references/agent-shapes.md` § Translation (§ Switching models: both ways carried by roles) | Pointer |
 
 ### requirements-interview.md
