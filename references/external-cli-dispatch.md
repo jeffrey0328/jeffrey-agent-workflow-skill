@@ -1,10 +1,10 @@
 # External CLI dispatch
 
-Run a task through an external tool's command line instead of a chat session. The user never types CLI commands — the agent runs them. Trigger phrases: **「使用 cursor 跑 <模型> 执行 <任务>」** (Cursor CLI), **「用 claude」/「使用 claude 执行 <任务>」** (Claude Code CLI), **「用codex cli…」/「用codex…」**(Codex CLI). Files and images are forwarded as absolute paths inside the prompt. The CLI names here are dispatch targets, not the host agent app — the naming exemption is `jeffrey-agent-check-skill` `references/skill-authoring.md` § Agent-app names. Any agent app with a shell can follow this file; host-specific details (e.g. which proxy env the host session injects) live in that app's spec.
+Run a task through an external tool's command line instead of a chat session. The user never types CLI commands — the agent runs them. Trigger phrases: **「使用 cursor 跑 <模型> 执行 <任务>」** (Cursor CLI), **「用 claude」/「使用 claude 执行 <任务>」** (Claude Code CLI), **「用codex cli…」/「用codex…」**(Codex CLI). Files and images are forwarded as absolute paths inside the prompt. The CLI names here are dispatch targets, not the host agent app — the naming exemption is `jeffrey-agent-check-skill` `references/common.md` § Agent-app names. Any agent app with a shell can follow this file; host-specific details (e.g. which proxy env the host session injects) live in that app's spec.
 
 ## Dispatch choices — required ask (2026-11-24/25)
 
-Whenever the user asks the agent to run one of these CLIs (the trigger phrases above), settle **three choices before launching**. Whatever the user's request already states is settled — never re-ask it. For a tier whose model the tier configuration (`references/tier-models.md`) already fixes, the model item counts as settled; thinking level and forwarding mode are still asked. The rest go on **one question-card round** (batched, not serial):
+Whenever the user asks the agent to run one of these CLIs (the trigger phrases above), settle **three choices before launching**. Whatever the user's request already states is settled. Use `references/tier-models.md` to recommend the model and thinking level for this run. The remaining choices go on **one question-card round** (batched, not serial):
 
 1. **Model** — if not named, ask on a card that **lists all available options**, enumerated live from the CLI: Cursor `agent models`; Codex `codex debug models`; Claude Code the `--help` alias list plus full names. Never silently run the CLI default.
 2. **Thinking level** — ask which effort/reasoning level, listing what the chosen model/CLI offers: Cursor encodes it in the model key (the `-thinking-high` / `-high` variants in `agent models`); Codex `-c model_reasoning_effort="<level>"` (the config default sits in `~/.codex/config.toml`); Claude Code `--effort <low|medium|high|xhigh|max>`.
@@ -12,35 +12,35 @@ Whenever the user asks the agent to run one of these CLIs (the trigger phrases a
    - **Verbatim (原文转发):** send only the question/content the user wants forwarded, exactly as the user wrote it — nothing added around it.
    - **Rewritten (优化后转发):** first understand the user's message, then rewrite what the user wants done into concise wording a model parses easily — no verbosity — to cut interpretation loss and input cost. Keep every requirement and constraint, add no scope. (Cursor's single-line prompt + instruction-file pattern still carries the rewritten brief.)
 
-A recommended option may be marked with a one-line reason; the user's pick (or the user's standing instruction, e.g. the Cursor tier policy) wins. Record the three choices in the task notes/dispatch log. A follow-up on the same topic resumes the existing session (§ Worker context › Same topic, same session) and keeps its three choices — no new ask. Only a new session, for a new topic, asks again.
+A recommended option may be marked with a one-line reason; the user's pick wins. Record the three choices in the dispatch log and use `references/tier-models.md` § Local event log for recommendation history. A follow-up on the same topic resumes the existing session with the same choices. A new run or a second recommendation after unavailability requires a fresh choice.
 
 ## Branch discipline
 
-- **Host cuts the branch first.** Before dispatching a task run, the host chat creates/checks out the task branch in the target project, cut from the fresh trunk `origin/main` (naming: `SKILL.md` § Git workflow).
-- **Cutting from a base branch: check it contains the trunk first.** After a fetch, `git merge-base --is-ancestor origin/main HEAD` must succeed; when it fails, run the update flow before cutting (`SKILL.md` § Start of conversation).
+- **The main chat cuts the branch first.** Before dispatching a task run, the main chat creates/checks out the task branch in the target project, cut from the fresh start branch (`origin/<agent>/main` where the project has a base branch, else `origin/main`; `references/git-workflow.md` § Git workflow, Default flow; the name comes from `scripts/git_state.py --branch-name`).
+- **Cutting from a base branch: check it contains the trunk first.** Run `scripts/git_state.py`; `BEHIND_TRUNK` means run the update flow before cutting (`references/startup-and-layout.md` § Start of conversation).
 - **The prompt names the branch and the limits.** The dispatched prompt states the exact branch name and: commit only on this branch; do not merge; do not push the trunk or `<agent>/main`.
-- **Host merges.** After acceptance the host chat performs the merge itself (`SKILL.md` § Pull requests).
+- **The main chat merges.** After acceptance the main chat performs the merge itself (`references/git-workflow.md` § Pull requests).
 - **Mechanical steps prefer fixed scripts.** Opening the task chat, switching branches, opening the PR and a conflict-free merge preferably run as fixed scripts, not on a model. Only a failing script or a conflict goes to the main chat to judge; no model hand-retries a failed script. A preference, not a check.
 
 ## Worker context
 
 A new session sees only its brief and the files; a resumed session also keeps everything said earlier in it.
 
-- **Same topic, same session (2026-11-25).** Every later call on a topic resumes the session that topic started in: Claude Code `claude -p --resume <session id>` (`--continue` resumes the newest session in the cwd — use it only when no other run shares that cwd), Codex `codex exec resume --last` (§ Codex CLI), Cursor `--resume` / `--continue` (confirm the flag against `agent --help` before first use). A new session starts only when the topic is closed or the topic changes — or when a model switch requires one (`references/tier-models.md` § Fallback). One topic's conclusions are worked out and written up in that one session — never spread a topic over several sessions and stitch their outputs together. Record the session id in the dispatch log. Opening a new session is itself recorded in the dispatch log and told to the user (`SKILL.md` § Unrelated input › Every new chat is announced).
-- **First line of the brief** points the worker at `references/external-worker.md` by the absolute path of this skill checkout, read only after the checkout is confirmed synced (`SKILL.md` § Start of conversation). The dispatch log records this skill's commit id at dispatch time. Grant read access where the CLI needs it: Claude Code `--add-dir <skill dir>`; the Codex `workspace-write` sandbox limits writes, not reads; Cursor with `--yolo` reads absolute paths.
-- **Required reading by work type** — the brief names these files, nothing more. Never point the worker at `SKILL.md` as a whole, at an `<agent>-spec.md`, or at this file: they are host rules, and a worker that reads dispatch steps may start dispatching.
+- **Same topic, same session (2026-11-25).** Every later call on a topic resumes the session that topic started in: Claude Code `claude -p --resume <session id>` (`--continue` resumes the newest session in the cwd — use it only when no other run shares that cwd), Codex `codex exec resume --last` (§ Codex CLI), Cursor `--resume` / `--continue` (confirm the flag against `agent --help` before first use). A new session starts only when the topic is closed or the topic changes — or when a model switch requires one (`references/tier-models.md` § Fallback). One topic's conclusions are worked out and written up in that one session — never spread a topic over several sessions and stitch their outputs together. Record the session id in the dispatch log. Opening a new session is itself recorded in the dispatch log and told to the user (`references/conversation-norms.md` § Announcing a new chat).
+- **First line of the brief** points the worker at `references/external-worker.md` by the absolute path of this skill checkout, read only after the checkout is confirmed synced (`references/startup-and-layout.md` § Start of conversation). The dispatch log records this skill's commit id at dispatch time. Grant read access where the CLI needs it: Claude Code `--add-dir <skill dir>`; the Codex `workspace-write` sandbox limits writes, not reads; Cursor with `--yolo` reads absolute paths.
+- **Required reading by work type** — the brief names these files, nothing more. Never point the worker at `SKILL.md` as a whole, at an `<agent>-spec.md`, or at this file: they are the main chat's rules, and a worker that reads dispatch steps may start dispatching.
 
   | Work type | The brief gives |
   | --- | --- |
-  | Pure execution | The Handoff plan and the check script only |
-  | Advanced / UI | Paths of the final design artifacts, plus the skills the brief names |
+  | Execution | The Handoff plan and the check script only |
+  | UI / design artifacts | Paths of the final design artifacts, plus the skills the brief names |
   | Acceptance evidence | `stride-workbench` § Handoff and checks |
   | Drafting a proposal | The original text of the files under discussion |
   | Editing a skill | The skill-authoring spec and its check gate (`jeffrey-agent-check-skill`) |
 
-- **Memory travels only as excerpts.** The host picks 2–5 relevant entries and writes their key points into the brief: neutral wording, dated, no machine values, accounts, costs, device identifiers, host mechanisms or emotional verbatim quotes. State that a repository file wins over an excerpt that conflicts with it. Excerpts from the user's profile may be forwarded. Excerpts carry facts only: a working rule the worker needs belongs in a skill — when one lives only in memory, flag it for moving into the fitting skill instead of pasting it run after run.
-- **Brief only what the session lacks.** A resumed session already holds the topic's earlier briefs and rulings: send only the new message and any ruling the user made since the last call — do not re-send the contract, the reading list or earlier rulings. A new session gets the full brief: contract pointer, reading list, excerpts, and the numbered list of rulings already made that bear on it, newest winning. The user's own words win over the host's retelling; when a ruling is disputed, point the worker at the original record instead of a summary.
-- **Replies go to the host.** The host reads the worker's reply; board writes, memory writes and every message to the user stay with the host.
+- **Memory travels only as excerpts.** The main chat picks 2–5 relevant entries and writes their key points into the brief: neutral wording, dated, no machine values, accounts, costs, device identifiers, host mechanisms or emotional verbatim quotes. State that a repository file wins over an excerpt that conflicts with it. Excerpts from the user's profile may be forwarded. Excerpts carry facts only: a working rule the worker needs belongs in a skill — when one lives only in memory, flag it for moving into the fitting skill instead of pasting it run after run.
+- **Brief only what the session lacks.** A resumed session already holds the topic's earlier briefs and rulings: send only the new message and any ruling the user made since the last call — do not re-send the contract, the reading list or earlier rulings. A new session gets the full brief: contract pointer, reading list, excerpts, and the numbered list of rulings already made that bear on it, newest winning. The user's own words win over the main chat's retelling; when a ruling is disputed, point the worker at the original record instead of a summary.
+- **Replies go to the main chat.** The main chat reads the worker's reply; board writes, memory writes and every message to the user stay with the main chat.
 
 ## Cursor CLI
 
@@ -79,7 +79,7 @@ A new session sees only its brief and the files; a resumed session also keeps ev
 
 ## Progress watchdog (2026-11-24)
 
-The 30-minute proactive-check rule is dispatch-flow content, stated once in `references/delegate-new-chat.md` § Agent-specific procedure (Watchdog at 30 minutes); it covers every dispatch method. CLI-specific probes for that check: every external-CLI run is on another provider's API and the process can be killed silently mid-run — probe whether the log's mtime is advancing, the CLI process still exists, and the expected side effects (files, git, PR, 任务台) are appearing. A quiet log is not proof of death — print-mode logs may flush only at exit. If the probes say stalled, follow the proxy diagnosis below.
+The 30-minute proactive-check rule is dispatch-flow content, stated once in `references/delegate-new-chat.md` § Watchdog; it covers every dispatch method. CLI-specific probes for that check: every external-CLI run is on another provider's API and the process can be killed silently mid-run — probe whether the log's mtime is advancing, the CLI process still exists, and the expected side effects (files, git, PR, 任务台) are appearing. A quiet log is not proof of death — print-mode logs may flush only at exit. If the probes say stalled, follow the proxy diagnosis below.
 
 ## Proxy env (all three CLIs)
 
