@@ -99,4 +99,6 @@ The two-round count belongs to the same problem and resets at each escalation st
 
 ## Switching models
 
+Every new subagent dispatch, including read-only work and second opinions, must pass the confirmed model explicitly, with the provider and thinking variant where the carrier supports them. Use the current app's spec for the exact model argument. If the subagent route cannot pin the selected model, use a supported new chat or run that can, or report the blocker before dispatch. An omitted model, an inherited model, and an agent default are not substitutes for an explicit choice.
+
 Prefer subagents for bounded execution where the app supports the requested model, tools, directory and result return. Identify independent work at planning time and dispatch it proactively when permitted: inputs are ready, results do not depend on one another, writes and exclusive resources do not conflict, and each result can be checked and integrated separately. The main chat keeps judgment and acceptance. Use a new chat or run when the subagent route cannot carry the confirmed selection or the user requests that route. For second opinions, the user picks the model and the requesting chat owns the judgment.
