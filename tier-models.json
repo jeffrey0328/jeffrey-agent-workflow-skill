@@ -1,6 +1,0 @@
-{
-  "advanced": { "model": "alibaba-token-plan-cn/qwen4-max", "run": "agent" },
-  "pure": { "model": "alibaba-token-plan-cn/deepseek-v4.1-flash-1017", "run": "agent" },
-  "design": { "model": "openrouter/openai/gpt-image-2.6-sunburst", "run": "agent" },
-  "fallback": { "model": "openrouter/openai/gpt-6.3-astra", "run": "agent" }
-}
