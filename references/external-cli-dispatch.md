@@ -4,7 +4,7 @@ Run a task through an external tool's command line instead of a chat session. Th
 
 ## Dispatch choices — required ask (2026-11-24/25)
 
-Whenever the user asks the agent to run one of these CLIs (the trigger phrases above), settle **three choices before launching**. Whatever the user's request already states is settled — never re-ask it. For a tier whose model the tier configuration (`references/tier-models.md`) already fixes, the model item counts as settled; thinking level and forwarding mode are still asked. The rest go on **one question-card round** (batched, not serial):
+Whenever the user asks the agent to run one of these CLIs (the trigger phrases above), settle **three choices before launching**. Whatever the user's request already states is settled. Use `references/tier-models.md` to recommend the model and thinking level for this run. The remaining choices go on **one question-card round** (batched, not serial):
 
 1. **Model** — if not named, ask on a card that **lists all available options**, enumerated live from the CLI: Cursor `agent models`; Codex `codex debug models`; Claude Code the `--help` alias list plus full names. Never silently run the CLI default.
 2. **Thinking level** — ask which effort/reasoning level, listing what the chosen model/CLI offers: Cursor encodes it in the model key (the `-thinking-high` / `-high` variants in `agent models`); Codex `-c model_reasoning_effort="<level>"` (the config default sits in `~/.codex/config.toml`); Claude Code `--effort <low|medium|high|xhigh|max>`.
@@ -12,7 +12,7 @@ Whenever the user asks the agent to run one of these CLIs (the trigger phrases a
    - **Verbatim (原文转发):** send only the question/content the user wants forwarded, exactly as the user wrote it — nothing added around it.
    - **Rewritten (优化后转发):** first understand the user's message, then rewrite what the user wants done into concise wording a model parses easily — no verbosity — to cut interpretation loss and input cost. Keep every requirement and constraint, add no scope. (Cursor's single-line prompt + instruction-file pattern still carries the rewritten brief.)
 
-A recommended option may be marked with a one-line reason; the user's pick (or the user's standing instruction, e.g. the Cursor tier policy) wins. Record the three choices in the task notes/dispatch log. A follow-up on the same topic resumes the existing session (§ Worker context › Same topic, same session) and keeps its three choices — no new ask. Only a new session, for a new topic, asks again.
+A recommended option may be marked with a one-line reason; the user's pick wins. Record the three choices in the dispatch log and use `references/tier-models.md` § Local event log for recommendation history. A follow-up on the same topic resumes the existing session with the same choices. A new run or a second recommendation after unavailability requires a fresh choice.
 
 ## Branch discipline
 

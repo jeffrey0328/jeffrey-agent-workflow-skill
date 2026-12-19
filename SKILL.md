@@ -30,12 +30,13 @@ The user's shared operating workflow. Read **every** item in the matching row; i
 | The user says, or the work is | Read all of these |
 | --- | --- |
 | new project or feature, requirements unsettled | `references/workflow.md` § Workflow · `references/requirements-interview.md` · `references/tier-models.md` § Switching models · `references/delegate-new-chat.md` · `references/verification.md` · `references/git-workflow.md` |
-| a request done directly, no split | `references/workflow.md` § Standalone flow · `references/tier-models.md` § Tier set · `references/delegate-new-chat.md` · `references/verification.md` |
+| starting work or adding scope to unfinished work; short task or project split | `references/workflow.md` § Standalone flow · `references/tier-models.md` § Switching models · `references/verification.md` |
+| changes are verified; deciding whether to merge or package | `references/workflow.md` § Finish verified work · `references/git-workflow.md` § Pull requests |
 | hand off execution to a chat, subagent or role; a board task | `references/delegate-new-chat.md` · `references/tier-models.md` § Switching models + § Fallback · `references/git-workflow.md` § Git workflow · `references/conversation-norms.md` § Announcing a new chat |
 | an external CLI the user names | `references/external-cli-dispatch.md` · `references/external-worker.md` · `references/delegate-new-chat.md` § Watchdog · `references/tier-models.md` § Dispatch choices |
 | model tiers, two failed rounds, fallback, parallel work | `references/tier-models.md` · `references/workflow.md` § Workflow step 5 · `references/acceptance.md` |
 | acceptance, demo video, verification, review by artifacts, formal proof | `references/verification.md` · `references/acceptance.md` · `references/tier-models.md` § Fallback |
-| commit, merge, pull request, branch, trunk sync, worktree | `references/git-workflow.md` · `references/startup-and-layout.md` § Start of conversation · `references/tier-models.md` § New-project ask |
+| commit, merge, pull request, branch, trunk sync, worktree | `references/git-workflow.md` · `references/startup-and-layout.md` § Start of conversation |
 | project rules, AGENTS.md, .mdc, migrating project rules | `jeffrey-agent-check-skill/references/project-rules.md` · `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage · `jeffrey-agent-check-skill/references/repo-exploration.md` |
 | a library, filing an entry, a principle | `jeffrey-design-taste-skill/references/library.md` · `jeffrey-design-taste-skill/references/library-structure.md` |
 | unattended runs, working while away, event automation | `references/unattended-runs.md` · `references/verification.md` § Prove the real artifact |
