@@ -24,8 +24,8 @@ opencode-specific tool bindings and runtime behavior for `jeffrey-agent-workflow
 - The `subagent` tool takes `agent`, `prompt`, `description`, an optional `sessionID` (continue an existing child) and an optional `model`, written `providerID/modelID` or `providerID/modelID#variant`. Source: `packages/core/src/tool/plugin/subagent.ts`, the input schema.
 - The model is checked: it must parse as `providerID/modelID[#variant]`, be an available chat model (image, video and decision models are refused), and the variant, if named, must exist for it; each failure is a tool error. Source: `subagent.ts`, `resolveModelRef`.
 - The child's model is the explicit `model`, else the agent's configured model, else the parent's. A child is created with `parentID` set to the calling session. Source: `subagent.ts`, the `override ?? agent.model ?? parent.model` line and the `sessions.create` call.
-- The tool's own text says to set `model` only when the user explicitly asks for a model. A tier value in the user's tier file is the user's explicit choice (`references/tier-models.md` § Values); the tool text is recorded here so the reading is the user's to overrule.
-- Status: verified by a live run on 2026-12-11. A child started with `model: "openrouter/meta/muse-ember-1.1:free"` from a session running another model was stored with `parent_id` set to the caller, `agent` `explore`, and `model` `{"id":"meta/muse-ember-1.1:free","providerID":"openrouter"}`; its assistant message carries the same model. Read from `~/.blackbean/data/opencode.db` (before 2026-12-16 `~/.local/share/opencode/opencode.db`), tables `session_v2` and `session_message`. Way 2 of `references/tier-models.md` § Switching models is therefore available.
+- The tool's own text says to set `model` only when the user explicitly asks for a model. A choice the user confirms for this run is explicit (`references/tier-models.md` § Recommendation order).
+- Status: verified by a live run on 2026-12-11. A child started with `model: "openrouter/meta/muse-ember-1.1:free"` from a session running another model was stored with `parent_id` set to the caller, `agent` `explore`, and `model` `{"id":"meta/muse-ember-1.1:free","providerID":"openrouter"}`; its assistant message carries the same model. Read from `~/.blackbean/data/opencode.db` (before 2026-12-16 `~/.local/share/opencode/opencode.db`), tables `session_v2` and `session_message`. This verifies the pinned subagent route in `references/tier-models.md` § Switching models.
 - A child's `directory` equals its parent's in that database (same run), so children share the caller's working tree: a batch runs only on pieces that touch disjoint files.
 
 ## Model pool
@@ -33,13 +33,7 @@ opencode-specific tool bindings and runtime behavior for `jeffrey-agent-workflow
 - The pool is read with the models lookup the `subagent` tool names ("look the model up with the models tool, filtering to your own provider first"). Source: `subagent.ts`, the `model` parameter description. In Code Mode it is the model search under `tools.opencode`, whose namespace description reads "searching the available models".
 - `tools.opencode.models` takes `query`, `provider`, `type` (`chat` by default, or `image`, `video`), `all`, `limit` and `offset`, and lists each provider's models with the `id` already carrying the provider prefix (observed: `openrouter/meta/muse-ember-1.1:free` under provider `openrouter`). Read 2026-12-11.
 - A tier value for `run: agent` is that `id` as listed, with `#variant` appended when a variant is named (variants are listed per model); the live run above used exactly this form.
-- The provider separator for C5 (`references/tier-models.md` § Pre-dispatch checks) is `/`: a pool id splits at the first `/` into provider and model, the `providerID/modelID` form recorded above (source: `subagent.ts` input schema; observed in the pool 2026-12-11). Run `tier_check.py` with `--provider-sep /`. Recorded 2026-12-15.
-
-## Tier configuration files
-
-- The global tier file is `tier-models.json` in this skill's folder, on the branch that carries this spec. It holds only the tier mapping that `references/tier-models.md` defines; its values are the user's picks and are never written from this spec.
-- A project override is `.opencode/tier-models.json` in the project, on the project's `opencode/main`. `.opencode/` is the project-level directory opencode reads for its own configuration (`packages/core/src/plugin/skill/extend.md`, § Skill and § Plugin).
-- Neither file exists yet; a missing file follows `references/tier-models.md` § Pre-dispatch checks (C1).
+- A pool id splits at the first `/` into provider and model. Pass `--provider-sep /` when using `tier_check.py` to clarify provider choices (`references/tier-models.md` § Pre-dispatch checks).
 
 ## New-chat delegation (`references/delegate-new-chat.md`)
 
