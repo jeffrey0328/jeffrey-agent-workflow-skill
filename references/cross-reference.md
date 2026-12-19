@@ -28,8 +28,7 @@ Records **who references each tracked file** and whether the reference is to the
 | Referenced by | Scope |
 |---------------|-------|
 | `SKILL.md` § Situations table rows + § Always apply item 1 | Matching sections |
-| `references/workflow.md` § Workflow step 7 | § Pull requests |
-| `references/tier-models.md` § Switching models + § New-project ask | § Git workflow |
+| `references/workflow.md` § Workflow steps 4 and 7 + § Standalone flow step 4 + § Finish verified work | § Git workflow / § Pull requests |
 | `references/verification.md` § Demo video for acceptance | § Git workflow |
 | `references/configuration-updates.md` § Updating skills | § Privacy in committed content |
 | `references/external-cli-dispatch.md` § Branch discipline | § Git workflow |
@@ -37,7 +36,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/agent-shapes.md` § Unchanged in both shapes | § Git workflow + § Pull requests |
 | `references/project-without-board.md` § Task store + § What replaces the board | § Git workflow |
 | sibling `jeffrey-agent-check-skill/references/common.md` § Committed content; `project-norms.md` § Agent-specific rule format; `project-rules.md` § 1.0; `skill-authoring.md` § Agent-specific spec file | § Git workflow / § Privacy in committed content |
-| **Cites:** `references/external-cli-dispatch.md` § Branch discipline; `references/tier-models.md` § New-project ask; `references/startup-and-layout.md` § Start of conversation; sibling `jeffrey-agent-check-skill/references/rule-norms.md` § Which home; sibling `jeffrey-agent-toolbox-skill/references/private-input.md` (§ Privacy in committed content); `references/conversation-norms.md` § Asking the user; sibling `jeffrey-agent-check-skill/references/preferences.md` § Working style; the repository's `AGENTS.md` (§ Pull requests) | Matching sections |
+| **Cites:** `references/external-cli-dispatch.md` § Branch discipline; `references/startup-and-layout.md` § Start of conversation; sibling `jeffrey-agent-check-skill/references/rule-norms.md` § Which home; sibling `jeffrey-agent-toolbox-skill/references/private-input.md` (§ Privacy in committed content); `references/conversation-norms.md` § Asking the user; sibling `jeffrey-agent-check-skill/references/preferences.md` § Working style; the repository's `AGENTS.md` (§ Pull requests) | Matching sections |
 
 ### configuration-updates.md
 | Referenced by | Scope |
@@ -45,10 +44,10 @@ Records **who references each tracked file** and whether the reference is to the
 | `SKILL.md` § Situations table rows + § Always apply item 5 | Matching sections |
 | `references/agent-shapes.md` § Who does what | § Memory updates |
 | `references/startup-and-layout.md` § Layout | Whole file |
-| `references/tier-models.md` § Tier set (Not configured here) | § Not configured here |
+| `references/workflow.md` § Standalone flow step 3 | § Updating skills / § Memory updates |
 | sibling `jeffrey-repo-sync-skill/references/playbook.md` | § Updating skills |
 | sibling `jeffrey-agent-check-skill/references/common.md` § Before writing; sibling `jeffrey-agent-check-skill/references/preferences.md` § Working style | § Updating skills |
-| **Cites:** `references/tier-models.md` § Not configured here; `references/git-workflow.md` § Privacy in committed content; `references/startup-and-layout.md` § Install paths; `references/conversation-norms.md` § Asking the user; sibling `jeffrey-agent-check-skill/references/common.md`, `skill-authoring.md` and `memory-norms.md` § Write | § Updating skills / § Memory updates |
+| **Cites:** `references/tier-models.md` § Tier set; `references/workflow.md` § Standalone flow; `references/git-workflow.md` § Privacy in committed content; `references/startup-and-layout.md` § Install paths; `references/conversation-norms.md` § Asking the user; sibling `jeffrey-agent-check-skill/references/common.md`, `skill-authoring.md` and `memory-norms.md` § Write | § Updating skills / § Memory updates |
 
 ### conversation-norms.md
 | Referenced by | Scope |
@@ -56,7 +55,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `SKILL.md` § Situations table rows + § Always apply items 2-3 | Matching sections |
 | `references/workflow.md` § Workflow step 1 + § When a judgment comes up + § Standalone flow | § Asking the user |
 | `references/requirements-interview.md` § Lead with knowledge + § Rounds | § Asking the user / § Language |
-| `references/tier-models.md` § Values + § Pre-dispatch checks (C5) | § Asking the user |
+| `references/tier-models.md` § Recommendation order | § Asking the user |
 | `references/git-workflow.md` § Pull requests | § Asking the user |
 | `references/configuration-updates.md` § Updating skills | § Asking the user |
 | `references/agent-shapes.md` § Translation + § Unchanged in both shapes | § Announcing a new chat / § Unrelated input |
@@ -68,14 +67,16 @@ Records **who references each tracked file** and whether the reference is to the
 ### workflow.md
 | Referenced by | Scope |
 |---------------|-------|
-| `SKILL.md` § Situations table rows | Whole file |
-| `references/tier-models.md` § Tier set (Which tier applies) | § Standalone flow |
+| `SKILL.md` § Situations table rows | § Workflow / § Standalone flow / § Finish verified work |
+| `references/tier-models.md` § Tier set | § Standalone flow |
+| `references/configuration-updates.md` § Updating skills | § Standalone flow (short-task path) |
+| § Workflow step 7 + § Standalone flow step 4 (within this file) | § Finish verified work |
 | `references/project-without-board.md` § Task store | § Standalone flow |
 | `references/requirements-interview.md` intro | § Workflow step 1 |
 | `references/agent-shapes.md` § Unchanged in both shapes | § Workflow / § Standalone flow |
 | `README.md` / `README-EN.md` | Whole file |
 | sibling `jeffrey-product-dev-skill/references/intake.md` | § Workflow step 1 |
-| **Cites:** `references/tier-models.md`, `references/agent-shapes.md`, `references/requirements-interview.md`, `references/project-without-board.md`, `references/delegate-new-chat.md`, `references/conversation-norms.md` § Asking the user, `references/verification.md`, `references/git-workflow.md` § Git workflow + § Pull requests, `references/acceptance.md`, `SKILL.md` § Agent-specific spec index, `stride-workbench`, `stride-toolbox` `run_checks.py` | Workflow and dispatch |
+| **Cites:** `references/tier-models.md` (including § Switching models for independent execution), `references/configuration-updates.md`, `references/agent-shapes.md`, `references/requirements-interview.md`, `references/project-without-board.md`, `references/delegate-new-chat.md`, `references/conversation-norms.md` § Asking the user, `references/verification.md`, `references/git-workflow.md` § Git workflow + § Pull requests, `references/acceptance.md`, `SKILL.md` § Agent-specific spec index, `stride-workbench`, `stride-toolbox` `run_checks.py` | Workflow, dispatch and closeout |
 
 ### acceptance.md
 | Referenced by | Scope |
@@ -112,7 +113,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `SKILL.md` § Situations table rows | Whole file |
 | `references/startup-and-layout.md` § Layout | Whole file |
 | `references/git-workflow.md` § Git workflow (project trunk content) | § Branch discipline |
-| `references/tier-models.md` § Values + § Dispatch choices | Whole file |
+| `references/tier-models.md` § Dispatch choices | Whole file |
 | `references/update-loop.md` (domains it watches) | Whole file |
 | `README.md` / `README-EN.md` | Whole file |
 | `<agent>-spec.md` (external-CLI section; Model selection) | Pointer; § Dispatch choices + § Worker context |
@@ -127,27 +128,27 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/startup-and-layout.md` § Layout | Whole file |
 | `references/agent-shapes.md` § Who does what (limits of every non-host role) | § Scope + § Output |
 | `README.md` / `README-EN.md` | Whole file |
-| **Cites:** `references/tier-models.md` § Switching models (§ Scope: way 2 parallel-pieces exception) | Pointer |
+| **Cites:** `references/tier-models.md` § Switching models (independence criteria) | Pointer |
 
 ### tier-models.md
 | Referenced by | Scope |
 |---------------|-------|
 | `SKILL.md` § Situations table rows | Whole file |
-| `references/workflow.md` § Workflow step 3 + § When a judgment comes up + § Standalone flow | § Switching models / § Fallback |
-| `references/configuration-updates.md` § Updating skills + § Memory updates | § Not configured here |
-| `references/git-workflow.md` § Git workflow | § New-project ask |
+| `references/workflow.md` § Workflow steps 3 and 5 + § When a judgment comes up + § Standalone flow | § Tier set / § Switching models (including independence criteria) / § Fallback |
+| `references/external-worker.md` § Scope | § Switching models (independence criteria) |
+| `references/configuration-updates.md` § Updating skills + § Memory updates | § Tier set |
 | `references/acceptance.md` | § Fallback |
 | `references/project-without-board.md` § Unchanged | § Tier set + § Pre-dispatch checks + § Fallback + § Switching models |
 | `references/agent-shapes.md` § Tiers as roles + § Translation + § Who does what + § Unchanged in both shapes | Matching sections |
 | `references/external-cli-dispatch.md` § Dispatch choices + § Worker context + § Codex CLI | Whole file / § Fallback |
 | `references/delegate-new-chat.md` intro + § Stride task dispatch | § Switching models |
-| `references/verification.md` § Second opinion | § Switching models › Second opinion |
-| `references/startup-and-layout.md` § Layout | Whole file |
-| `scripts/tier_check.py` | § Tier set + § Values + § Pre-dispatch checks |
+| `references/verification.md` § Second opinion | § Switching models (second-opinion paragraph) |
+| `references/startup-and-layout.md` § Layout | Whole file / § Local event log |
+| `scripts/tier_check.py` | § Pre-dispatch checks |
 | `README.md` / `README-EN.md` | Whole file |
 | `<agent>-spec.md` on each agent's base branch (Model selection) | Whole file |
-| sibling `jeffrey-agent-check-skill/references/project-rules.md` § 8.5 | § Not configured here |
-| **Cites:** `SKILL.md` § Agent-specific spec index; `references/external-cli-dispatch.md` § Dispatch choices; `references/acceptance.md`; `references/workflow.md` § Standalone flow; `references/agent-shapes.md` § Translation; `references/conversation-norms.md` § Asking the user; `references/git-workflow.md` § Git workflow | Pointer |
+| sibling `jeffrey-agent-check-skill/references/project-rules.md` § 8.5 | § Tier set |
+| **Cites:** `references/workflow.md` § Standalone flow; `scripts/tier_check.py` (§ Pre-dispatch checks); `scripts/model_history.py` (§ Local event log) | Pointer / usage |
 
 ### requirements-interview.md
 | Referenced by | Scope |
@@ -161,7 +162,7 @@ Records **who references each tracked file** and whether the reference is to the
 | Referenced by | Scope |
 |---------------|-------|
 | `SKILL.md` § Situations table rows | Whole file |
-| `references/workflow.md` § Workflow step 2 + § Standalone flow step 3 | Whole file / § Task store |
+| `references/workflow.md` § Workflow step 2 | Whole file |
 | `references/startup-and-layout.md` § Layout | Whole file |
 | `references/agent-shapes.md` § Who does what | Whole file |
 | `README.md` / `README-EN.md` | Whole file |
@@ -186,9 +187,8 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/acceptance.md` | § Verification artifacts outlive the run |
 | `references/startup-and-layout.md` § Layout | Whole file |
 | `references/unattended-runs.md` § Earn the trust first | Whole file |
-| `references/tier-models.md` § Switching models › Second opinion | § Second opinion |
 | `README.md` / `README-EN.md` | Whole file |
-| **Cites:** `references/tier-models.md` § Switching models; `stride-toolbox` `run_checks.py`; `references/git-workflow.md` § Git workflow; sibling `jeffrey-agent-toolbox-skill` `references/desktop-app-recording.md` + `references/browser-capture.md` | Pointer |
+| **Cites:** `references/tier-models.md` § Switching models (second-opinion paragraph); `stride-toolbox` `run_checks.py`; `references/git-workflow.md` § Git workflow; sibling `jeffrey-agent-toolbox-skill` `references/desktop-app-recording.md` + `references/browser-capture.md` | Pointer |
 
 ### corrections.md
 | Referenced by | Scope |
@@ -244,6 +244,12 @@ Records **who references each tracked file** and whether the reference is to the
 
 ## scripts/
 
+### model_history.py
+| Referenced by | Scope |
+|---------------|-------|
+| `references/tier-models.md` § Local event log | `record` and `rank` usage |
+| `references/startup-and-layout.md` § Layout | Script inventory |
+
 ### preflight.py / test_preflight.py
 | Referenced by | Scope |
 |---------------|-------|
@@ -291,9 +297,9 @@ Records **who references each tracked file** and whether the reference is to the
 ### tier_check.py / test_tier_check.py
 | Referenced by | Scope |
 |---------------|-------|
-| `references/tier-models.md` § Pre-dispatch checks (C1-C5) | Whole file (usage and flags) |
+| `references/tier-models.md` § Pre-dispatch checks | Whole file (usage and flags) |
 | `references/startup-and-layout.md` § Start of conversation (step 5) + § Layout | Whole file |
 | `README.md` / `README-EN.md` | Whole file |
 | `opencode-spec.md` | Pointer |
 | `test_tier_check.py` | `tier_check.py` (tests) |
-| **Cites:** `references/tier-models.md` § Tier set + § Values + § Layering and merge; `<agent>-spec.md` § Tier configuration files + pool section | Pointer |
+| **Cites:** `references/tier-models.md` § Pre-dispatch checks; `<agent>-spec.md` model pool section | Pointer |
