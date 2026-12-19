@@ -39,4 +39,4 @@ The split lands as one pull request that creates the store. Every later change t
 
 ## Unchanged
 
-The tiers (`references/tier-models.md` § Tier set); pre-dispatch checks C1–C5 (§ Pre-dispatch checks there); the escalation chain `pure` → `advanced` → `fallback` (a round is a change plus a failed check, whatever the cause), and `design` never falling back (§ Fallback there); dispatch and parallelism (§ Switching models there); the Git workflow, task ids in every commit title and the epic/batch exception; locked check scripts, cumulative regression and the batch cap (`references/acceptance.md` § Acceptance and maintenance practices).
+The tiers, per-run recommendations, escalation and dispatch (`references/tier-models.md`); the Git workflow, task ids in every commit title and the epic/batch exception; locked check scripts and cumulative regression (`references/acceptance.md`).
