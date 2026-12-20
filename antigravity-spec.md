@@ -17,8 +17,14 @@ Antigravity-specific tool bindings and runtime behavior for `jeffrey-agent-workf
 ## Model selection & switching models
 
 - A running chat cannot switch its own model mid-conversation; model selection is set by the user through Antigravity's Model Selection menu when opening a chat.
-- `invoke_subagent` supports `Model` pinning with the four enum values `inherit`, `flash_lite`, `flash`, and `pro` (no arbitrary model slug parameter).
-- Only when the user explicitly invokes `/swarm`, the `swarm` tool supports pinning workers to specific models listed by `swarm` (`action: "models"`).
+- **All tasks that need splitting use `swarm` directly (no `/swarm` required).** For any work split into separate units (parallel subtasks, author + verifier splits, or delegated execution), this spec explicitly instructs the main chat (coordinator) to invoke the `swarm` tool directly rather than waiting for the user to type `/swarm`.
+- **Must pin `model` on every `swarm` worker.** Before spawning workers, call `swarm{action: "models"}` to inspect available models and live quota, then confirm the worker model per `references/tier-models.md`. Every `swarm{action: "add"}` call must pass `model` explicitly (an exact model name or display name from `models`) — never omit `model` or rely on inheriting the coordinator's model, even when the confirmed model matches the coordinator's.
+- **Swarm dispatch procedure:**
+  1. Name the swarm with `swarm{action: "title", title: "..."}`.
+  2. Spawn each split unit via `swarm{action: "add", name, brief, model, workspace}`: use `workspace: "share"` (or `"branch"`) for concurrent writers/builders and `workspace: "inherit"` for read-only workers or verifiers. Keep each brief self-contained (scope, forbidden paths, completion criteria).
+  3. Wait via `swarm_wait` and read results via `read_board`; the main chat (`advanced`) verifies artifacts and runs checks before accepting.
+  4. On quota exhaustion, switch the waiting worker's model via `swarm{action: "model", name, model}` rather than killing and re-adding. Land work from `share`/`branch` workspaces before calling `swarm{action: "kill", name}`.
+- **Why `invoke_subagent` is not used for split tasks:** `invoke_subagent` only accepts four tier aliases (`inherit`, `flash_lite`, `flash`, `pro`) without arbitrary model pinning, and `Model: "flash"` has been observed falling back to the parent model (`inherit`). Reserve `invoke_subagent` only for built-in specialist subagents that require it (such as `browser` or `image-generator`).
 
 ## New-chat delegation (`references/delegate-new-chat.md`)
 
