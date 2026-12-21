@@ -32,7 +32,7 @@ When the user asks to continue in a new **main** chat, keep the `advanced` respo
 ## Steps
 
 1. **Write the Handoff** to `<plans dir>/<task>.md` (the current agent app's plans directory). Give the executor everything it needs to work from the brief and files. Include limits on version bumps, DEVLOG, commit and push where the main chat retains those decisions.
-   - **When using a subagent:** send the Handoff to the subagent on the execution model. Use the task's assigned directory and record the run for follow-up. When it reports back, verify the checks and artifacts as in step 6 before accepting the work. Steps 2–5 apply only to a separate new chat.
+   - **When using the app's in-session execution carrier (subagent or managed worker pool):** follow the current app's spec for that carrier, send the Handoff on the confirmed execution model with the task's assigned directory or isolated workspace, and record the run for follow-up. When it reports back, verify the checks and artifacts as in step 6 before accepting the work. Steps 2–5 apply only to a separate new chat.
 2. **Open the prompt once.** Use the current agent app's new-chat procedure with a prompt like: read the plan file and execute its Handoff. Use full paths. Keep the prompt short; long text goes in the plan file.
 3. **Confirm the chat has started.** Where the app only pre-fills, tell the user to select the model and send, then wait for the user to confirm the chat was created. Where the app starts the chat itself, use the resulting session record.
 4. **Start the watcher in the background** after the chat starts. Watch the returned session, or use the opening time to identify a manually created chat. Notify on the turn-end event only.
