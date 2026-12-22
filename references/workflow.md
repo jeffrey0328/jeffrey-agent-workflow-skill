@@ -6,6 +6,7 @@
 | An executor encounters an open decision, or the main chat faces a judgment-dense question | § When a judgment comes up |
 | Starting work or adding scope, including deciding whether it is a short task | § Standalone flow |
 | Changes are verified and ready for a delivery decision | § Finish verified work |
+| Creating or submitting a 任务台 task: whether the user or the agent accepts it | § Who accepts |
 
 Both flows share the four tiers in `references/tier-models.md` (2026-11-26, four tiers since 2026-12-11): the main chat is `advanced` and plans, judges and accepts but does not execute; every task's execution is `pure`'s; a problem that fails twice moves up the chain in § Fallback there. They run in chats on a conversational app and in roles on a role-based app; only the carrier differs (`references/agent-shapes.md`).
 
@@ -17,11 +18,22 @@ Follow these stages in order, from the first requirements discussion through mer
 2. **Split into tasks.** From the agreed requirements, this skill and `stride-workbench` § Split into tasks and § Handoff and checks, make small tasks, each one a piece of work that one executor can finish and one check can accept. Project tasks go on the 任务台, or in the repository when the board is unavailable (`references/project-without-board.md`). Tasks carry no tier mark (2026-12-11). The main chat, which is the `advanced` tier, makes this plan itself: it writes every task's Handoff plan and script checks, and decides project-only check scripts immediately after the split. No further user confirmation is needed after the split: agreement on direction and answers to the decision questions suffice. Iterate an incorrect split, improving this skill and `stride-workbench` toward more automatic splitting.
 3. **Schedule independent work together and order the dependencies.** Apply the parallelism test and choose the dispatch route in `references/tier-models.md` § Switching models. For 任务台 project work, the main chat drives progress and associates each run with its task. The current app's spec covers dispatch and monitoring capabilities (`SKILL.md` § Agent-specific spec index). Board operations follow `stride-workbench` `references/dispatch.md`.
 4. **Execute.** Send the task to `pure` with the Handoff written during splitting; where the Handoff is missing, write it first. See `references/delegate-new-chat.md`. An executor encountering a decision not settled in the Handoff stops and reports; see § When a judgment comes up. Before an action whose undo is not obvious, make it reversible first: work on a branch (a worktree only as `references/git-workflow.md` § Git workflow allows), trial-run it and observe what it actually touches, back up what it would destroy, and leave a one-command rollback. Making an action reversible never turns a judgment call into an executor's decision — that still stops and reports.
-5. **Check, and move a stuck problem up.** Run a check pass after execution. The executor runs prepared scripts for script-settleable checks (`stride-toolbox` `run_checks.py`); the main chat then accepts the work itself: it re-runs the scripts and never takes an executor's "passed" as evidence, and it judges what scripts cannot cover. Where the project has a runnable surface, the check proves the change on the real artifact and the review reads the verification artifacts rather than the diff alone (`references/verification.md`). A problem the executor changed twice without a pass moves up: the main chat takes it over, and if it also fails two rounds it goes to `fallback` (`references/tier-models.md` § Fallback).
+5. **Check, and move a stuck problem up.** Run a check pass after execution. The executor runs prepared scripts for script-settleable checks (`stride-toolbox` `run_checks.py`); the main chat then checks the work itself (for a human-acceptance task this is only the gate before submitting, § Who accepts): it re-runs the scripts and never takes an executor's "passed" as evidence, and it judges what scripts cannot cover. Where the project has a runnable surface, the check proves the change on the real artifact and the review reads the verification artifacts rather than the diff alone (`references/verification.md`). A problem the executor changed twice without a pass moves up: the main chat takes it over, and if it also fails two rounds it goes to `fallback` (`references/tier-models.md` § Fallback).
 6. **Submit for review.** Submit only after checks pass. Project work is accepted on the 任务台; for other work the user agrees in conversation.
 7. **Close out verified work.** Follow § Finish verified work and the merge authority in `references/git-workflow.md` § Pull requests. After the merge, archive a separate task chat using the current app's spec.
 
 When the user raises a problem, treat it as feedback: record it, execute against it, check again and resubmit. For project feedback recording, use `stride-workbench` § Feedback.
+
+## Who accepts
+
+Set the 任务台 mode when the task is created and check it again before submitting (2026-11-14, restated 2026-12-22):
+
+| The task | Mode | Who accepts |
+|---|---|---|
+| Changes what the user sees or operates (interface, interaction, look), asks the user to watch or look at something, chooses a direction, or needs a device or environment only the user has | `agent_human` | The user. The agent submits and stops; it never calls `approve_task` |
+| Everything is settled by running a check and leaves the user nothing to look at (tests, build, sync, configuration, document completeness) | `agent_auto` | The main chat |
+
+A task with both kinds of work, such as a code change that also removes a tab, is `agent_human`.
 
 ## When a judgment comes up
 
