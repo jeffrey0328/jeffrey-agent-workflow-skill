@@ -66,7 +66,7 @@ A finished change the user can see or operate (a UI, a desktop app, a web page) 
    A test run records at machine speed, so it is not a demo: drive a paced script over the same isolated setup.
 5. **Record with the toolbox procedure.**
 6. **Read the video yourself before sending it.** Extract frames at the start, at each step and at the end, and read every one: only the app is on screen, no other window and nothing private; the result each caption promises is visible, including content a native view draws.
-7. **Hand it over:** the absolute path, and in plain words what the video shows and what it cannot show (the real frame rate, content that did not load). Wait for the user's verdict before installing or publishing. A 任务台 task whose video the user is asked to watch is set to human acceptance (`agent_human`) before it is submitted (2026-12-22): the user accepts it after watching, and an agent never accepts it for them.
+7. **Hand it over:** the absolute path, and in plain words what the video shows and what it cannot show (the real frame rate, content that did not load). Wait for the user's verdict before installing or publishing. For a 任务台 task, who accepts it and which mode it carries: `references/workflow.md` § Who accepts.
 8. **Clean up what the run created:** processes you started, by process id; the clean copy; caches; extracted frames. Keep the video. Ask the user before deleting any other temporary file (`references/git-workflow.md` § Git workflow).
 
 ## Formal verification (2026-12-07)
