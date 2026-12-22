@@ -52,9 +52,21 @@ A finished change the user can see or operate (a UI, a desktop app, a web page) 
 2. **Record the artifact the user will run:** the built or unpacked app with the change, not a dev server, started from a clean copy that holds only committed work, so the video shows the branch and not another session's unfinished edits. If a separate checkout is needed, follow `references/git-workflow.md` § Git workflow. If the recording needs another session's uncommitted changes, ask before using that checkout.
 3. **Isolate it.** Use a throw-away profile and data folder, so the video never shows or touches the user's installed app, background service, sign-in or data. Publishing and installing are the user's step after the review; do neither. A debugging port or any other change made only so the recording can run exists in the throw-away copy alone and never reaches a commit or a push.
 4. **Write the story before recording:** the start state, each action, the result; one caption per action in the user's language; the result held long enough to read. Decide it yourself; ask the user only for what the repository cannot show.
+   **Pace it like a person** (2026-12-22), in every video the user will watch, whatever records it:
+
+   | Moment | Time |
+   |---|---|
+   | Pointer travelling to a control, visibly, never jumping | 0.5–1.4 s |
+   | Resting on the control before the click | at least 0.5 s |
+   | After a click or key press, once the page has settled, before the next action | at least 1.5 s |
+   | A new page or dialog | at least 2 s |
+   | The final result | at least 3 s |
+   | Typing | about 110 ms per character |
+
+   A test run records at machine speed, so it is not a demo: drive a paced script over the same isolated setup.
 5. **Record with the toolbox procedure.**
 6. **Read the video yourself before sending it.** Extract frames at the start, at each step and at the end, and read every one: only the app is on screen, no other window and nothing private; the result each caption promises is visible, including content a native view draws.
-7. **Hand it over:** the absolute path, and in plain words what the video shows and what it cannot show (the real frame rate, content that did not load). Wait for the user's verdict before installing or publishing.
+7. **Hand it over:** the absolute path, and in plain words what the video shows and what it cannot show (the real frame rate, content that did not load). Wait for the user's verdict before installing or publishing. A 任务台 task whose video the user is asked to watch is set to human acceptance (`agent_human`) before it is submitted (2026-12-22): the user accepts it after watching, and an agent never accepts it for them.
 8. **Clean up what the run created:** processes you started, by process id; the clean copy; caches; extracted frames. Keep the video. Ask the user before deleting any other temporary file (`references/git-workflow.md` § Git workflow).
 
 ## Formal verification (2026-12-07)
