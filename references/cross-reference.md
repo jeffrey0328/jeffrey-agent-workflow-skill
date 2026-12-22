@@ -72,6 +72,8 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/configuration-updates.md` § Updating skills | § Standalone flow (short-task path) |
 | § Workflow step 7 + § Standalone flow step 4 (within this file) | § Finish verified work |
 | `references/project-without-board.md` § Task store | § Standalone flow |
+| `references/verification.md` § Demo video for acceptance | § Who accepts |
+| § Workflow step 5 (within this file) | § Who accepts |
 | `references/requirements-interview.md` intro | § Workflow step 1 |
 | `references/agent-shapes.md` § Unchanged in both shapes | § Workflow / § Standalone flow |
 | `README.md` / `README-EN.md` | Whole file |
