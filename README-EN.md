@@ -52,11 +52,11 @@ Per-machine values: `local.example.md` lists the keys; copy it to a git-ignored 
 
 ## How to use
 
-**Resident (default required)** — the skill loads on the first turn of every conversation without `@` or keywords, and keeps applying for the rest of the conversation. You can still say `/jeffrey-agent-workflow-skill` or `@jeffrey-agent-workflow-skill`.
+**On demand** — the skill loads for work that needs the operating workflow, such as requirements alignment, handoff, acceptance, or merging. You can also load it explicitly with `/jeffrey-agent-workflow-skill` or `@jeffrey-agent-workflow-skill`.
 
 | You say | What happens |
 |---------|--------------|
-| (any first message of a conversation) | The skill loads on its own; before using any skill it syncs that checkout first (one command), and re-reads when the sync changed the text |
+| “Hello” | The agent replies without loading the workflow skill |
 | “run this project from scratch” | Align requirements, settle decisions and split the work, then claim ready tasks; each goes through execution → checks → acceptance → merge |
 | “create a rule / skill that …” | Triage first, recommend, wait for your confirmation before any file |
 | “hand this to a new chat” | Handoff file, pre-filled prompt for you to send |
