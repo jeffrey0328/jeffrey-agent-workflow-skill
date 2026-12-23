@@ -16,7 +16,7 @@ Records **who references each tracked file** and whether the reference is to the
 ### startup-and-layout.md
 | Referenced by | Scope |
 |---------------|-------|
-| `SKILL.md` § Situations table rows + § Always apply item 1 | Matching sections |
+| `SKILL.md` § Situations table rows + § Once loaded item 1 | Matching sections |
 | `references/git-workflow.md` § Git workflow (flags and moves) | § Start of conversation |
 | `references/external-cli-dispatch.md` § Branch discipline + § Worker context | § Start of conversation |
 | `references/configuration-updates.md` § Updating skills (canonical checkout) | § Install paths |
@@ -27,7 +27,7 @@ Records **who references each tracked file** and whether the reference is to the
 ### git-workflow.md
 | Referenced by | Scope |
 |---------------|-------|
-| `SKILL.md` § Situations table rows + § Always apply item 1 | Matching sections |
+| `SKILL.md` § Situations table rows + § Once loaded item 1 | Matching sections |
 | `references/workflow.md` § Workflow steps 4 and 7 + § Standalone flow step 4 + § Finish verified work | § Git workflow / § Pull requests |
 | `references/verification.md` § Demo video for acceptance | § Git workflow |
 | `references/configuration-updates.md` § Updating skills | § Privacy in committed content |
@@ -41,7 +41,7 @@ Records **who references each tracked file** and whether the reference is to the
 ### configuration-updates.md
 | Referenced by | Scope |
 |---------------|-------|
-| `SKILL.md` § Situations table rows + § Always apply item 5 | Matching sections |
+| `SKILL.md` § Situations table rows + § Once loaded item 5 | Matching sections |
 | `references/agent-shapes.md` § Who does what | § Memory updates |
 | `references/startup-and-layout.md` § Layout | Whole file |
 | `references/workflow.md` § Standalone flow step 3 | § Updating skills / § Memory updates |
@@ -52,7 +52,7 @@ Records **who references each tracked file** and whether the reference is to the
 ### conversation-norms.md
 | Referenced by | Scope |
 |---------------|-------|
-| `SKILL.md` § Situations table rows + § Always apply items 2-3 | Matching sections |
+| `SKILL.md` § Situations table rows + § Once loaded items 2-3 | Matching sections |
 | `references/workflow.md` § Workflow step 1 + § When a judgment comes up + § Standalone flow | § Asking the user |
 | `references/requirements-interview.md` § Lead with knowledge + § Rounds | § Asking the user / § Language |
 | `references/tier-models.md` § Recommendation order | § Asking the user |
@@ -255,7 +255,7 @@ Records **who references each tracked file** and whether the reference is to the
 ### preflight.py / test_preflight.py
 | Referenced by | Scope |
 |---------------|-------|
-| `SKILL.md` § Always apply item 1 | Whole file (usage) |
+| `SKILL.md` § Once loaded item 1 | Whole file (usage) |
 | `references/startup-and-layout.md` § Start of conversation + § Layout | Whole file (usage, flags) |
 | `test_preflight.py` | `preflight.py` (tests) |
 | **Cites:** `scripts/git_state.py` (`check`, `git`, `MOVES`) | Import |
@@ -290,7 +290,7 @@ Records **who references each tracked file** and whether the reference is to the
 ### check_reply.py / test_check_reply.py
 | Referenced by | Scope |
 |---------------|-------|
-| `SKILL.md` § Always apply item 2 | Whole file (usage) |
+| `SKILL.md` § Once loaded item 2 | Whole file (usage) |
 | `references/conversation-norms.md` § Language | Whole file |
 | `references/startup-and-layout.md` § Layout | Whole file |
 | `memory/pitfalls.md` | Whole file |

@@ -2,7 +2,7 @@
 
 This repository is the **jeffrey-agent-workflow-skill** skill (`name: jeffrey-agent-workflow-skill`).
 
-This skill is **default required**. The global instruction line in the user config home loads it before the first action of every conversation, and the skill description names the same precondition; keep both in step when the trigger changes. Do not wait for the user to name it.
+The skill's load triggers live in the YAML `description` of `SKILL.md`. Keep any global instruction that points to this skill in step with those triggers.
 
 Spoken names for this skill live in the YAML `description` of `SKILL.md`. Do not duplicate them here.
 
