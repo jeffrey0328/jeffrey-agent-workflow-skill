@@ -1,9 +1,8 @@
 ---
 name: jeffrey-agent-workflow-skill
 description: >-
-  Load before acting in every conversation and before using any other skill
-  (sync that skill's checkout first); reload when the work changes stage.
-  Covers the user's operating workflow: aligning requirements and splitting
+  Load on request or for work that needs the user's operating workflow; sync
+  this skill's checkout before applying it. Covers aligning requirements and splitting
   tasks, dispatching to a chat, subagent or external CLI, model tiers and
   fallback, verifying a change and recording a demo video, Git, commit, merge
   and pull requests, writing project rules and AGENTS.md, building a library,
@@ -17,9 +16,9 @@ description: >-
 
 The user's shared operating workflow. Read **every** item in the matching row; if two rows match, read both. Reload this hub when the work changes stage.
 
-## Always apply
+## Once loaded
 
-1. **Sync first.** Before acting on a skill's text, sync its checkout: `python scripts/preflight.py --agent <agent> --skill <dir>`; on the first turn also the project repo. Re-read if the text changed. Rule: `references/startup-and-layout.md` § Start of conversation.
+1. **Sync first.** Before acting on a skill's text, sync its checkout: `python scripts/preflight.py --agent <agent> --skill <dir>`; sync the project checkout before relying on its rules. Re-read if the text changed. Rule: `references/startup-and-layout.md` § Start of conversation.
 2. **Chinese prose, report shape.** Replies are Simplified Chinese with no English words in prose. A report after a change or decision: what changed, then what is different in practice (benefit, risk, what to accept). Run `python scripts/check_reply.py --report <file>` on the draft; fix every finding. Rule: `references/conversation-norms.md` § Language.
 3. **Cards for every question with options.** Any yes/no or preset question, including a closing one, goes on a question card carrying its own context. Never ask what the user already answered. Rule: `references/conversation-norms.md` § Asking the user.
 4. **No guessed judgment.** Stop and report up the chain; the main chat judges, the user last. Rule: `references/workflow.md` § When a judgment comes up.
