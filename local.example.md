@@ -11,4 +11,4 @@ BUN_PATH=
 
 `BUN_PATH` is the absolute path of a `bun` executable on this machine when `bun` is not on the shell's PATH (the repository's `packageManager` names the version). Call it by that path for installs, checks and tests; do not change the PATH or install another copy.
 
-The common library root key `COMMON_LIBRARY_ROOT` moved to `jeffrey-design-taste-skill/local.example.md` with the library layout (`references/library-structure.md`).
+`COMMON_LIBRARY_ROOT=<LIBRARY_ROOT>` and `DESIGN_LIBRARY_PATH=<LIBRARY_FOLDER>` locate the shared library root and the user's existing design library. Set them in `local.md` only; see `references/library-structure.md`.
