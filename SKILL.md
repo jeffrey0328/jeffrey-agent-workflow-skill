@@ -37,7 +37,8 @@ The user's shared operating workflow. Read **every** item in the matching row; i
 | acceptance, demo video, verification, review by artifacts, formal proof | `references/verification.md` · `references/acceptance.md` · `references/tier-models.md` § Fallback |
 | commit, merge, pull request, branch, trunk sync, worktree | `references/git-workflow.md` · `references/startup-and-layout.md` § Start of conversation |
 | project rules, AGENTS.md, .mdc, migrating project rules | `jeffrey-agent-check-skill/references/project-rules.md` · `jeffrey-agent-check-skill/references/content-boundaries.md` § Rule vs Skill triage · `jeffrey-agent-check-skill/references/repo-exploration.md` |
-| a library, filing an entry, a principle | `jeffrey-design-taste-skill/references/library.md` · `jeffrey-design-taste-skill/references/library-structure.md` |
+| an unclear request in any field | `references/requirements-interview.md` |
+| a library, filing an entry, proposing a reusable design principle | `references/library.md` · `references/library-structure.md` |
 | unattended runs, working while away, event automation | `references/unattended-runs.md` · `references/verification.md` § Prove the real artifact |
 | a correction, a recurring review comment, the same mistake again | `references/corrections.md` · `jeffrey-agent-check-skill/references/de-prose-audit.md` |
 | installing an external skill or plugin | `references/configuration-updates.md` § Installing external skills and plugins · `jeffrey-agent-check-skill/references/memory-norms.md` § Write |
