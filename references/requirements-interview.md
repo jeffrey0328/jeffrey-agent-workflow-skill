@@ -10,7 +10,7 @@ The agent-initiated questioning flow behind `references/workflow.md` § Workflow
 
 ## Start
 
-The agent starts the interview itself, right after the user's first message on the work. The user does not have to ask for questions.
+Start from the actual request and available evidence. Identify what outcome is wanted, who or what depends on it, and what observable result would count as done. These are lenses, not a questionnaire: if the request already settles them, act without an interview. For “rename this column to Amount”, the requested edit is also the acceptance condition.
 
 ## Lead with knowledge
 
@@ -20,13 +20,13 @@ When a domain skill exists, it supplies the topics to cover; this flow supplies 
 
 ## Rounds
 
-1. Batch every open decision into one round of cards (`references/conversation-norms.md` § Asking the user): each card names its subject and background, options are short and genuinely different, free input stays possible.
+1. Work from the broadest unresolved decision to its consequences. If the goal itself is unclear, ask one focused open question in the user's terms. Offer a card when there are real alternatives; show what each would change for the user. Group independent decisions in one round and defer questions that depend on an earlier answer (`references/conversation-norms.md` § Asking the user).
 2. Ask only what is unset. Check this conversation and memory first; a settled answer is never asked again.
 3. Ask the decisions that belong to the user: scope, trade-offs the user would feel, anything that needs the user's environment. Settle technical details yourself and record them.
 4. Offer only real options; an option with no mechanism behind it is padding and is left out.
 5. A topic the user defers is closed; do not raise its details again in the same round.
-6. Restate a requirement in the user's words before acting on it.
+6. Where words alone obscure the choice, use a small example or contrast: for a report, “a decision in the meeting or a reference afterwards?”; for a data change, “skip duplicates or update the existing record?”. Use the user's actual context rather than these examples verbatim.
 
 ## Stop and confirm
 
-Stop when every decision that execution would otherwise guess is settled. Then summarize the agreed understanding in the user's words and let the user correct it; the user's latest wording wins over earlier text. The agreed understanding is the input to the split (`references/workflow.md` § Workflow step 2). The interview writes nothing durable.
+Stop when further answers would not change the deliverable or its acceptance. For a material choice, briefly restate the user's goal, boundary and completion condition, distinguishing their words from any inference. Confirm an inference if getting it wrong changes the outcome; do not request a second approval for an explicit choice. Use the result for execution, or for the task split when one is needed. The interview writes nothing durable.
