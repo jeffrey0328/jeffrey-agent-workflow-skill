@@ -9,9 +9,13 @@ Records **who references each tracked file** and whether the reference is to the
 - **Before editing** any file listed below (rename, move, delete, or rename/remove a `##` / `§` heading that appears in the Scope column), **read this record first** and update every listed referencer.
 - **After editing**, keep this record in sync.
 - **Scope of tracking:** all `references/*.md`, `scripts/*`, `examples/*`, and `kind.txt`. `SKILL.md` / `README.md` / `README-EN.md` appear as **referencers** only.
-- Files that moved to another skill are tracked in that skill's map: project rules, repo exploration and their examples in `jeffrey-agent-check-skill/references/cross-reference.md`; the library layout in `jeffrey-design-taste-skill/references/cross-reference.md`.
+- Project rules, repo exploration and their examples are tracked in `jeffrey-agent-check-skill/references/cross-reference.md`.
 
 ## references/
+
+### library.md and library-structure.md
+
+The hub routes library requests here. Both design skills' update loops point to `library.md` for consent to file a principle. `library.md` and `local.example.md` point to `library-structure.md` for layout and local bindings.
 
 ### startup-and-layout.md
 | Referenced by | Scope |
@@ -119,7 +123,6 @@ Records **who references each tracked file** and whether the reference is to the
 | `references/update-loop.md` (domains it watches) | Whole file |
 | `README.md` / `README-EN.md` | Whole file |
 | `<agent>-spec.md` (external-CLI section; Model selection) | Pointer; § Dispatch choices + § Worker context |
-| sibling `jeffrey-design-taste-skill/references/flow.md` | Pointer |
 | sibling `jeffrey-agent-check-skill/references/common.md` § Agent-app names | § Agent-app names reference |
 | **Cites:** sibling `jeffrey-agent-check-skill/references/common.md` § Agent-app names; the current agent app's spec; `references/git-workflow.md` § Git workflow + § Pull requests; `references/startup-and-layout.md` § Start of conversation; `stride-workbench` § Handoff and checks; `references/tier-models.md`; `references/external-worker.md`; `jeffrey-agent-check-skill` | Pointer |
 
