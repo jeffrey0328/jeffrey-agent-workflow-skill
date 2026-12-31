@@ -1,6 +1,6 @@
 # Hand off execution
 
-Use this when a plan is settled and the work is ready for `pure` execution. Choose the dispatch route in `references/tier-models.md` § Switching models. The Handoff and verification apply regardless of route; the opening and watching steps below apply when using a new chat. For board dispatch, also follow `stride-workbench` `references/dispatch.md` for board operations.
+Use this when a plan is settled and the work is ready for `pure` execution or `design` work. Choose the dispatch route in `references/tier-models.md` § Switching models. The Handoff and verification apply regardless of route; the opening and watching steps below apply when using a new chat. For board dispatch, also follow `stride-workbench` `references/dispatch.md` for board operations.
 
 ## When to delegate
 
