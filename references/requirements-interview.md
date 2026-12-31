@@ -1,6 +1,6 @@
 # Requirements interview
 
-The agent-initiated questioning flow behind `references/workflow.md` § Workflow step 1. Read when the user states an idea or request whose real need is not yet clear: a product, a feature, a change, a document, a design, anything. A request that is already an explicit, single edit needs no interview.
+The agent-initiated questioning flow behind `references/workflow.md` § Workflow step 1. Every time the user raises a request, at any point in a conversation (opening message, added scope, feedback on delivered work), first judge whether what the user wants can be determined from it. When it cannot, whether it is a product, a feature, a change, a document, a design or anything else, interview by this file and keep asking until it can. A request that is already clear, such as an explicit single edit, needs no interview.
 
 | When | Read |
 |------|------|
@@ -29,4 +29,4 @@ When a domain skill exists, it supplies the topics to cover; this flow supplies 
 
 ## Stop and confirm
 
-Stop when further answers would not change the deliverable or its acceptance. For a material choice, briefly restate the user's goal, boundary and completion condition, distinguishing their words from any inference. Confirm an inference if getting it wrong changes the outcome; do not request a second approval for an explicit choice. Use the result for execution, or for the task split when one is needed. The interview writes nothing durable.
+Stop when the agent can state what the user wants without guessing and further answers would not change the deliverable or its acceptance. For a material choice, briefly restate the user's goal, boundary and completion condition, distinguishing their words from any inference. Confirm an inference if getting it wrong changes the outcome; do not request a second approval for an explicit choice. Use the result for execution, or for the task split when one is needed. The interview writes nothing durable.
