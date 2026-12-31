@@ -31,7 +31,7 @@ Global rule. When a question has a yes/no answer or a small set of likely answer
 
 ### Never make the user repeat
 
-**Never make the user repeat (2026-11-21).** Before asking, check this conversation and memory (start with the profile `user-decision-language-profile`) for an answer the user already gave; a settled question is never asked again. Batch every open decision into one card round instead of serial single questions. Only ask what is genuinely the user's to decide and still unsettled; technical details the agent settles itself. A pick the user has declared is made fresh every time is not a settled question: the provider of a dispatched model is asked before every dispatch by the user's standing choice (2026-12-15, `references/tier-models.md` § Pre-dispatch checks, C5).
+**Never make the user repeat (2026-11-21).** Before asking, check this conversation and memory (start with the profile `user-decision-language-profile`) for an answer the user already gave; a settled question is never asked again. Batch every open decision into one card round instead of serial single questions. Only ask what is genuinely the user's to decide and still unsettled; technical details the agent settles itself. A pick the user has declared is made fresh every time is not a settled question: the provider of a dispatched model is asked before every dispatch by the user's standing choice (2026-12-15, `references/tier-models.md` § Recommendation order).
 
 ### Options carry cost, no steering
 
@@ -51,7 +51,7 @@ The rules in this section are enforced by `scripts/check_reply.py` (run it on th
 
 Global rule. One conversation does one thing, or a few related things. Compare every new message from the user with what this conversation has already done. The first message of a conversation is never unrelated.
 
-- **No connection to this conversation** (different project, topic, and files; nothing carries over): it goes to a new chat, never into this one; small tasks follow the same rule (2026-11-25). Open it with the current agent app's new-chat procedure (`references/delegate-new-chat.md` § Agent-specific procedure), prompt `<the user's message, plus any path the user gave>`; where that procedure only pre-fills, tell the user to create the chat and send it.
+- **No connection to this conversation** (different project, topic, and files; nothing carries over): it goes to a new chat, never into this one; small tasks follow the same rule (2026-11-25). Have the user pick its model and thinking level first (`references/tier-models.md` § Recommendation order), then open it with the current agent app's new-chat procedure (`references/delegate-new-chat.md` § Agent-specific procedure), prompt `<the user's message, plus any path the user gave>`; where that procedure only pre-fills, tell the user to create the chat and send it.
 - **Related** (same project, files, or goal; or a quick follow-up on what was just done): carry on here. When unsure whether there is a connection, ask on the card (see § Asking the user) whether it goes to a new chat.
 
 ## Announcing a new chat

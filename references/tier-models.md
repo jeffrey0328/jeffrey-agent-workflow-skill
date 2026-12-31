@@ -10,12 +10,12 @@ The four work tiers describe the duty being performed. They do not name a fixed 
 | --- | --- |
 | `advanced` | The main chat plans, settles requirements, makes judgments, dispatches work, accepts results, and writes skills, rules and memory. |
 | `pure` | Execution follows a settled Handoff, changes the allowed files, runs the prepared checks, and reports the result. |
-| `design` | Image generation and revisions within the same generation session. It does not enter the failure escalation chain. |
+| `design` | Clickable interactive prototype pages built for the web, for the user to try and settle a design; image generation and image revisions. It does not enter the failure escalation chain. |
 | `fallback` | A fresh model choice after `advanced` has also failed two rounds on the same problem. |
 
 There is no global or project model assignment for these tiers. The tier is selected from the work being done, and the model is recommended for that dispatch.
 
-Task descriptions remain free of tier marks. Design here means image generation; implementing a design is ordinary execution. Planning, checking results, and writing skills, rules or memory stay with the main chat. Standalone work follows `references/workflow.md` § Standalone flow.
+Task descriptions remain free of tier marks. Design here means those prototypes and images; building a settled design into the product is ordinary execution. Planning, checking results, and writing skills, rules or memory stay with the main chat. Standalone work follows `references/workflow.md` § Standalone flow.
 
 ## Recommendation inputs
 
@@ -41,7 +41,7 @@ History breaks ties between equally suitable candidates. It never overrides a wo
 
 When no exact match exists, show the closest candidates with the mismatch stated and let the user choose. Do not silently change the work tier or thinking level.
 
-The user confirms the model, provider and thinking level on one card before each new run. List the same model through different providers as separate choices. Honor an explicit choice for this run without asking twice. The recommendation never changes a running chat's model.
+Every new run outside the main chat (subagent, new chat, external CLI job or any other carrier) starts this way: the main chat recommends, and the user confirms the model, provider and thinking level on a card before it starts. A follow-up in an existing run keeps its choice until the user asks to switch. When several runs start together, similar pieces of one job split by module share one question; where the work differs and the main chat cannot tell that one choice fits all, each run gets its own question on the same card. List the same model through different providers as separate choices. Honor an explicit choice for this run without asking twice. The recommendation never changes a running chat's model.
 
 ## Pre-dispatch checks
 
@@ -56,7 +56,7 @@ When the real request reports that the model or subscription is unavailable:
 1. Append an `unavailable` event with the provider, model, work tier, thinking level and failure class.
 2. Remove that provider and model identity from the current candidate list for this retry.
 3. Recommend again using the same work tier and thinking level.
-4. Ask the user to choose again. Keep authentication, permission, quota, rate-limit, network and provider-service failures distinct. Exclude a confirmed unusable combination for this retry only. Ordinary transient failures do not change historical preference. An existing image-generation session is resumed unless the user requests a switch.
+4. Ask the user to choose again. Keep authentication, permission, quota, rate-limit, network and provider-service failures distinct. Exclude a confirmed unusable combination for this retry only. Ordinary transient failures do not change historical preference. An existing `design` run is resumed unless the user requests a switch.
 
 After two failed execution rounds on the same problem, the escalation chain remains `pure` → `advanced` → `fallback`. This failure escalation is separate from a provider-unavailable retry: an unavailable provider does not count as an implementation round unless the work itself changed and its check failed.
 
@@ -78,7 +78,7 @@ Do not record prompts, message bodies, code, credentials, tokens, absolute machi
 
 ## Main chat
 
-The main chat is the `advanced` duty. Its current model is fixed when the chat opens by the application; this recommendation rule does not change it during the chat. The main chat may use the recommendation process when opening a new chat or assigning a subagent, subject to the current app's model pool and dispatch capabilities.
+The main chat is the `advanced` duty. Its current model is fixed when the chat opens by the application; this recommendation rule does not change it during the chat. Runs it starts outside itself follow § Recommendation order, subject to the current app's model pool and dispatch capabilities.
 
 ## Dispatch choices
 
@@ -93,7 +93,7 @@ One round is an execution model changing something and running the acceptance ch
 3. After two failed `advanced` rounds, start a fresh `fallback` run with the complete failure brief.
 4. After two failed `fallback` rounds, stop and ask the user to decide.
 
-Image generation stays in its generation session and does not use this escalation chain.
+`design` work does not use this escalation chain: the subagent or generation session that made a prototype or image revises it, and the model changes only when the user asks.
 
 The two-round count belongs to the same problem and resets at each escalation step. For standalone work without an acceptance script, a failure declared by the user counts as one round. The fresh fallback run receives the Handoff, earlier failure logs, check output and diffs, and first explains the earlier failures. Record the failed run identifiers in the task notes, separate from recommendation history.
 
