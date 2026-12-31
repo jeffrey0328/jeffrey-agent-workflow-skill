@@ -159,7 +159,7 @@ The hub routes library requests here. Both design skills' update loops point to 
 ### requirements-interview.md
 | Referenced by | Scope |
 |---------------|-------|
-| `SKILL.md` § Situations table rows; `references/workflow.md` § Workflow step 1; `references/startup-and-layout.md` § Layout | Whole file |
+| `SKILL.md` § Situations table rows + § Once loaded item 4; `references/workflow.md` § Workflow step 1; `references/startup-and-layout.md` § Layout | Whole file |
 | `README.md` / `README-EN.md` | Whole file |
 | sibling `jeffrey-product-dev-skill/references/intake.md` | Whole file |
 | **Cites:** `references/conversation-norms.md` § Asking the user + § Language; `references/workflow.md` § Workflow step 2; sibling `jeffrey-product-dev-skill/references/intake.md` | Pointer |
