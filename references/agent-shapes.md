@@ -24,7 +24,7 @@ Which shape the current agent app is, and how it creates a role and pins its mod
 | Execution run associated with a task | Record the role session or call that holds the task so acceptance and feedback can find it |
 | `advanced` takes a problem over after two failed `pure` rounds | The human-facing role fixes it itself; no new role |
 | Fallback re-dispatch in a new chat | A fresh `fallback` role session with the re-dispatch brief; the failed roles' session ids go in the task notes |
-| `design` revision continues the generation session | The `design` role keeps that task's generation session |
+| `design` revision continues the same subagent or generation session | The `design` role keeps that task's session |
 | Every new chat is announced (`references/conversation-norms.md` § Announcing a new chat) | Every role created or assigned is announced: which role, which task, which model |
 
 ## Who does what

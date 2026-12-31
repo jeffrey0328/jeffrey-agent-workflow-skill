@@ -19,7 +19,7 @@ A repo whose `.tasks/` holds `T` rows while the project is on the board is a con
 
 The task list lives in the project repo, in `.tasks/`, tracked on the trunk like `.stride/` (`references/git-workflow.md` § Git workflow, project trunk content). Project-repo file rules apply: English text.
 
-- `.tasks/index.md` — one table, one row per task: id (`T1`, `T2`, … for split tasks — the task id in branch names and commit titles; `S` ids below), title, status (`todo` / `in progress` / `in review` / `accepted`), branch, check script path. There is no tier column (2026-12-11): every task's execution is `pure`'s. A column or mark left in an existing store is ignored.
+- `.tasks/index.md` — one table, one row per task: id (`T1`, `T2`, … for split tasks — the task id in branch names and commit titles; `S` ids below), title, status (`todo` / `in progress` / `in review` / `accepted`), branch, check script path. There is no tier column (2026-12-11): every task's execution is `pure`'s, apart from `design` work. A column or mark left in an existing store is ignored.
 - `.tasks/<id>.md` — the task's Handoff plan, its task notes (decisions, feedback, the dispatch record of `references/acceptance.md` § Acceptance and maintenance practices: model, rounds on each step of the escalation chain) and its acceptance summary.
 
 The split lands as one pull request that creates the store. Every later change to a task's row or file rides in that task's own branch and pull request, so the store on the trunk changes only through merges.
