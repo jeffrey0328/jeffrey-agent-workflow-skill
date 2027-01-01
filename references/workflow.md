@@ -56,6 +56,8 @@ Before editing or dispatching, decide whether the outcome can be checked as one 
 
 ### Steps
 
+**Capabilities others have already built.** When the request is such a capability, find existing solutions first, judge from the findings, then execute. Split the duties by what a wrong execution would cost: for a small, contained change a mid-size model finds and judges and a small model executes; for work that touches charges, privacy or several modules a small model finds, the main chat judges and a mid-size model executes. Have a top model write a plan only when design judgment remains after the findings, and confirm that with the user first.
+
 Before executing either flow, inspect the work for independent units and apply `references/tier-models.md` § Switching models. If permitted and useful, dispatch bounded independent units concurrently without waiting for a reminder. A short task still has one acceptance verdict; parallel work inside it stays on the same checklist. Keep dependent or tightly coupled work serial.
 
 1. **The main chat works out the how-to (first).** The user states what is wanted and its requirements even for ad-hoc work; the main chat, as the `advanced` tier, settles every decision the execution would otherwise make, from that plus its own questions (`references/tier-models.md` § Tier set, Which tier applies). There is no tier to judge any more (2026-12-11): everything that changes something is carried out by `pure`, except clickable prototypes and image generation, which are `design`. Where right or wrong is objectively checkable, the main chat writes a locked acceptance script now.
