@@ -5,6 +5,7 @@ opencode-specific tool bindings and runtime behavior for `jeffrey-agent-workflow
 ## Asking the user
 
 - The question card is the `question` tool. It takes a `questions` array; each question has `question`, a short `header`, `options` (each a `label` and a `description`) and optional `multiple`. A "Type your own answer" option is added automatically, so no free-form option is listed. Source: the tool's own definition in the session.
+- Text written before a `question` call in the same reply was not seen by the user (observed 2027-01-02 in the desktop app: a restatement sent that way was reported unseen twice). For a restatement (`references/requirements-interview.md` § Stop and confirm): start a short background wait with the shell tool (`background: true`, about 40 seconds), then end the reply with the restatement; the completion notice opens a new turn, in which only the card is sent. The two-turn route was used once on 2027-01-02 and the user confirmed the card.
 
 ## Paths
 
