@@ -66,7 +66,7 @@ The hub routes library requests here. Both design skills' update loops point to 
 | `references/external-cli-dispatch.md` § Worker context | § Announcing a new chat |
 | `references/update-loop.md` (domains it watches) | Whole file |
 | sibling `jeffrey-agent-check-skill/references/preferences.md` § Working style; `skill-authoring.md` § Post-write user brief | § Asking the user / § Language / § Unrelated input / § Announcing a new chat |
-| **Cites:** `<agent>-spec.md` § Dispatch window (where present); `stride-workbench`; `references/delegate-new-chat.md` § Agent-specific procedure; `references/tier-models.md` § Recommendation order | § Suspended content / § Asking the user / § Language / § Unrelated input / § Announcing a new chat / § Research and evidence |
+| **Cites:** `<agent>-spec.md` § Dispatch window (where present); `stride-workbench`; `references/delegate-new-chat.md` § Agent-specific procedure; `references/tier-models.md` § Recommendation order; sibling `jeffrey-human-like-skill/references/flow.md` § Terms | § Suspended content / § Asking the user / § Language / § Unrelated input / § Announcing a new chat / § Research and evidence |
 
 ### workflow.md
 | Referenced by | Scope |
