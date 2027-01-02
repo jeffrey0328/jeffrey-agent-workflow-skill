@@ -33,9 +33,9 @@ Global rule. When a question has a yes/no answer or a small set of likely answer
 
 **Never make the user repeat (2026-11-21).** Before asking, check this conversation and memory (start with the profile `user-decision-language-profile`) for an answer the user already gave; a settled question is never asked again. Batch every open decision into one card round instead of serial single questions. Only ask what is genuinely the user's to decide and still unsettled; technical details the agent settles itself. A pick the user has declared is made fresh every time is not a settled question: the provider of a dispatched model is asked before every dispatch by the user's standing choice (2026-12-15, `references/tier-models.md` § Recommendation order).
 
-### Options carry cost, no steering
+### Options carry benefit and cost, no steering
 
-**Options carry cost, no steering.** List the options with their cost or tradeoff and let the user pick; do not mark a recommended option or argue for one. Name the home in plain words (which skill, memory, or rule) and say what the content is — not a reference file name.
+**Options carry benefit and cost, no steering.** Every option that is a choice between courses says in plain words what the user gains by it and what the user has to accept; an option with nothing to accept says so in a few words. Let the user pick; do not mark a recommended option or argue for one. Name the home in plain words (which skill, memory, or rule) and say what the content is — not a reference file name.
 
 ## Language
 
